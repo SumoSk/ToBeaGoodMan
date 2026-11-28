@@ -48,6 +48,8 @@ for(const viewport of [{width:1366,height:768},{width:390,height:844},{width:375
  for(const a of bounds.answers){assert.ok(a.top>=bounds.stage.top);assert.ok(a.bottom<=bounds.stage.bottom,JSON.stringify({viewport,bounds}));}
  await stage.locator(".vn-full-toggle").click();
  await page.locator(".studio-game-dialog .flow-preview-bar").getByRole("button",{name:"ปิด",exact:true}).click();
+ await page.locator(".studio-game-dialog").waitFor({state:"detached"});
+ console.log("Player viewport passed",viewport);
 }
 console.log("Player: desktop and iPhone viewport choices, result order and real rewards passed");
 
