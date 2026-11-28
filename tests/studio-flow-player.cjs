@@ -1,7 +1,8 @@
 const {chromium}=require("playwright"),assert=require("node:assert/strict");
 (async()=>{const browser=await chromium.launch({headless:true});try{
 const page=await browser.newPage();
-await page.goto("http://127.0.0.1:8765/studio-flow.css");
+await page.route("**/player-test",route=>route.fulfill({contentType:"text/html; charset=utf-8",body:'<html><head><meta charset="utf-8"></head><body></body></html>'}));
+await page.goto("http://127.0.0.1:8765/player-test");
 await page.setContent('<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"></head><body style="margin:0"></body></html>');
 await page.addStyleTag({url:"http://127.0.0.1:8765/studio-flow.css"});
 await page.addScriptTag({url:"http://127.0.0.1:8765/studio-flow.js"});
@@ -22,7 +23,7 @@ for(const viewport of [{width:1366,height:768},{width:390,height:844},{width:375
    {id:"evidence",name:"หลักฐานที่ได้",type:"list",initial:[]}
   );
   for(const node of g.nodes.filter(n=>!n.play.end)){
-   node.title="เรื่องราวในค่ำคืนนี้";
+   node.play.kind="question";node.title="เรื่องราวในค่ำคืนนี้";
    node.play.text="คุณพบเอกสารสำคัญบนโต๊ะ และต้องตัดสินใจว่าจะทำอย่างไรต่อไป";
    node.play.choices=Array.from({length:4},(_,i)=>({id:"c"+i,label:["ตรวจสอบเอกสารอย่างละเอียด","ชวนคุยเพื่อสอบถามข้อมูล","เก็บหลักฐานไว้ก่อน","เดินออกจากห้อง"][i],result:"คุณได้รับข้อมูลใหม่ พร้อมเบาะแสที่ช่วยให้เข้าใจเรื่องราวมากขึ้น",effects:[{variable:"intelligence",op:"add",value:5},{variable:"public_cash",op:"add",value:-100},{variable:"evidence",op:"append",value:"จดหมายลับ"}]}));
   }
