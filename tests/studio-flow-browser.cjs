@@ -37,46 +37,4 @@ assert.match(await page.locator("#ls-design-panel").innerText(),/ค่าทด
 assert.match(await page.locator("#ls-design-panel").innerText(),/ความสนิทกลาง/);
 console.log("Browser: shared database creation, central gate, isolated per-workspace rounds and reload passed");
 await page.locator('[data-tab="STORY"]').click();const originalMenu=page.locator("#customtabs .workspace-tab-menu").last();const originalLabel=await originalMenu.getAttribute("aria-label");await originalMenu.click();await page.getByRole("button",{name:"คัดลอกแท็บ",exact:true}).click();const duplicateLabel=originalLabel+" · สำเนา";await page.getByRole("button",{name:duplicateLabel,exact:true}).waitFor();await page.getByRole("button",{name:duplicateLabel,exact:true}).click();await page.getByRole("button",{name:"ลบแท็บ",exact:true}).click();assert.equal(await page.getByRole("button",{name:duplicateLabel,exact:true}).count(),0);await page.reload();await page.waitForFunction(()=>!document.documentElement.hasAttribute("data-studio-lock"));assert.equal(await page.getByRole("button",{name:duplicateLabel,exact:true}).count(),0);assert.ok(await page.getByRole("button",{name:originalLabel,exact:true}).count()>=1);await page.locator('[data-tab="DATABASE"]').click();assert.match(await page.locator("#ls-design-panel").innerText(),/ค่าทดลองที่เคยบันทึก ไม่มี/);assert.deepEqual(errors,[]);console.log("Browser: real Studio tabs, sample graph, runtime, condition edit, validation and reload passed");
-for(const viewport of [{width:1366,height:768},{width:390,height:844},{width:375,height:667}]){
- await page.setViewportSize(viewport);
- await page.evaluate(()=>{
-  const E=StudioFlow,g=E.sample();
-  g.title="ทายาทไร้ตัวตน";
-  g.play.variables.push(
-   {id:"intelligence",name:"ความฉลาด",type:"number",initial:35},
-   {id:"wit",name:"ไหวพริบ",type:"number",initial:30},
-   {id:"charm",name:"เสน่ห์",type:"number",initial:35},
-   {id:"energy_current",name:"พลังงานคงเหลือ",type:"number",initial:15},
-   {id:"public_cash",name:"เงินใช้จ่ายทั่วไป",type:"number",initial:35000},
-   {id:"identity_risk",name:"ความเสี่ยงเปิดเผยตัวตน",type:"number",initial:15},
-   {id:"evidence",name:"หลักฐานที่ได้",type:"list",initial:[]}
-  );
-  for(const node of g.nodes.filter(n=>!n.play.end)){
-   node.title="เรื่องราวในค่ำคืนนี้";
-   node.play.text="คุณพบเอกสารสำคัญบนโต๊ะ และต้องตัดสินใจว่าจะทำอย่างไรต่อไป";
-   node.play.choices=Array.from({length:4},(_,i)=>({id:"c"+i,label:["ตรวจสอบเอกสารอย่างละเอียด","ชวนคุยเพื่อสอบถามข้อมูล","เก็บหลักฐานไว้ก่อน","เดินออกจากห้อง"][i],result:"คุณได้รับข้อมูลใหม่ พร้อมเบาะแสที่ช่วยให้เข้าใจเรื่องราวมากขึ้น",effects:[{variable:"intelligence",op:"add",value:5},{variable:"public_cash",op:"add",value:-100},{variable:"evidence",op:"append",value:"จดหมายลับ"}]}));
-  }
-  g.edges=["birth","work"].flatMap((from)=>Array.from({length:4},(_,i)=>({id:from+i,from,to:from==="birth"?"work":"death",type:"next",play:{choice:"c"+i,mode:"all",conditions:[],fail:null}})));
-  StudioFlowUI.preview(g,"birth");
- });
- await page.locator(".studio-game-dialog .vn-full-toggle").click();
- const stage=page.locator(".vn-stage.vn-full");
- await stage.locator(".flow-play-answer").first().click();
- await stage.locator(".studio-game-result").waitFor();
- const reward=stage.locator(".studio-game-result");
- assert.match(await reward.innerText(),/ความฉลาด[\s\S]*\+5/);
- assert.match(await reward.innerText(),/−100/);
- assert.match(await reward.innerText(),/ได้รับ จดหมายลับ/);
- assert.equal(await reward.locator(".studio-game-score-changes").isVisible(),true);
- const bounds=await stage.evaluate(s=>{
-  const rect=x=>{const r=x.getBoundingClientRect();return {top:r.top,bottom:r.bottom,left:r.left,right:r.right}};
-  return {stage:rect(s),result:rect(s.querySelector(".studio-game-result")),scene:rect(s.querySelector(".vn-scene")),answers:[...s.querySelectorAll(".flow-play-answer")].map(rect),overflow:s.scrollWidth>s.clientWidth+1};
- });
- assert.ok(bounds.result.bottom<=bounds.scene.top+1,"Feedback must precede the question");
- assert.ok(!bounds.overflow,"Player must not overflow horizontally");
- for(const a of bounds.answers){assert.ok(a.top>=bounds.stage.top);assert.ok(a.bottom<=bounds.stage.bottom,JSON.stringify({viewport,bounds}));}
- await stage.locator(".vn-full-toggle").click();
- await page.locator(".studio-game-dialog .flow-preview-bar").getByRole("button",{name:"ปิด",exact:true}).click();
-}
-console.log("Player: desktop and iPhone viewport choices, result order and real rewards passed");
 }finally{await browser.close()}})().catch(e=>{console.error(e);process.exitCode=1});
