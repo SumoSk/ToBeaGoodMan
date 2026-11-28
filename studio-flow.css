@@ -135,3 +135,18 @@ dialog.vn-full-dialog::backdrop,dialog.studio-game-dialog.vn-full-owner::backdro
 .vn-scene-empty{aspect-ratio:16/6;min-height:84px;max-height:200px;display:grid;align-content:center;justify-items:center;gap:4px;background:radial-gradient(ellipse at center,#302a23,#15181d 75%);color:#8d806a}
 .vn-scene-empty span{font-size:32px;color:#ac9362}.vn-scene-empty small{font-size:11px}
 @media(max-width:767px){.flow-game.vn-stage.vn-full,.flow-game.vn-stage:fullscreen{padding:max(8px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))}.vn-stage.vn-full .vn-scene-image{max-height:45dvh}.vn-stage .vn-full-toggle{min-height:40px}}
+
+/* Immersive player view: no authoring controls, no raw state or debug output. */
+.vn-stage.vn-full .vn-creator-only,.vn-stage.vn-full .studio-game-debug,.vn-stage.vn-full .studio-game-groups,.vn-stage.vn-full .studio-game-profile-head small{display:none!important}
+.vn-stage.vn-full .studio-game-result:has(> small:only-child){display:none}
+.vn-stage.vn-full .studio-game-result:has(> .vn-creator-only):not(:has(> p)){display:none}
+.vn-stage.vn-full .studio-game-mast{padding-bottom:8px;min-height:44px}
+.vn-stage.vn-full .vn-full-toggle{width:40px;min-height:40px;font-size:20px;line-height:1;padding:0;background:#212124;border-color:#766448;color:#d9bd86}
+.vn-stage.vn-full .vn-controls{order:3;margin-left:0}.vn-stage.vn-full .studio-game-meta{margin-left:auto}
+.vn-stage.vn-full .vn-body{min-height:0}
+.vn-stage.vn-full .vn-main{gap:12px}.vn-stage.vn-full .vn-scene-image{object-fit:contain}
+.vn-stage.vn-full .vn-nav{position:sticky;bottom:0;margin-top:14px;box-shadow:0 -6px 14px #12151a99}
+.vn-stage.vn-full .vn-nav button{min-height:44px}
+.vn-stage.vn-full .vn-side .studio-game-profile{margin:0}
+@media(min-width:900px){.vn-stage.vn-full .vn-body{grid-template-columns:minmax(220px,22%) minmax(0,1fr)}.vn-stage.vn-full .vn-scene-image{max-height:58dvh}.vn-stage.vn-full .vn-prose{padding:14px 20px}}
+@media(max-width:767px){.vn-stage.vn-full .studio-game-brand{font-size:15px}.vn-stage.vn-full .studio-game-meta{font-size:11px}.vn-stage.vn-full .vn-full-toggle{width:44px;height:44px}.vn-stage.vn-full .vn-nav button{font-size:10px}.vn-stage.vn-full .vn-scene-image{max-height:45dvh}}
