@@ -119,3 +119,19 @@
 .studio-game-dialog{width:min(1350px,calc(100vw - 20px));max-width:none}.studio-game-dialog .vn-stage{max-width:1280px}.studio-game-dialog .vn-stage[data-layout="phone"]{max-width:460px}
 @container (max-width:750px){.vn-stage:not([data-layout="pc"]) .vn-body{display:flex;flex-direction:column}.vn-stage:not([data-layout="pc"]) .vn-side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;gap:8px}.vn-stage:not([data-layout="pc"]) .vn-side>:only-child{grid-column:1/-1}.vn-stage:not([data-layout="pc"]) .vn-main{width:100%}.vn-stage:not([data-layout="pc"]) .vn-answers{grid-template-columns:1fr}.vn-stage:not([data-layout="pc"]) .vn-portrait{max-height:100px;aspect-ratio:4/3;object-fit:contain}.vn-stage:not([data-layout="pc"]) .vn-hud-item{flex-wrap:wrap;gap:3px}.vn-stage:not([data-layout="pc"]) .vn-hud-item strong{font-size:13px}.vn-stage:not([data-layout="pc"]) .vn-hud-item small{font-size:10px}.vn-stage:not([data-layout="pc"]) .vn-nav button{font-size:11px}}
 @media(max-width:767px){.flow-game.vn-stage{padding:8px;margin:5px auto}.studio-game-dialog{width:calc(100vw - 10px);padding:5px}.vn-stage .vn-prose{padding:10px 12px}.vn-stage .studio-game-story{font-size:14px}.vn-stage .vn-panel{padding:8px}.vn-stage .vn-nav button{min-height:44px}.vn-stage .vn-answers .flow-play-answer{min-height:48px}}
+
+/* Full-screen preview: native desktop fullscreen and viewport dialog on iOS. */
+dialog.vn-full-dialog,dialog.studio-game-dialog.vn-full-owner{position:fixed!important;inset:0!important;width:100%!important;height:100%!important;height:100dvh!important;max-width:none!important;max-height:none!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:#12151a!important;overflow:hidden!important;box-sizing:border-box}
+dialog.vn-full-dialog::backdrop,dialog.studio-game-dialog.vn-full-owner::backdrop{background:#12151a}
+.studio-game-dialog.vn-full-owner>.flow-preview-bar,.studio-game-dialog.vn-full-owner>.flow-preview-setup,.studio-game-dialog.vn-full-owner>.flow-note{display:none!important}
+.studio-game-dialog.vn-full-owner>.flow-preview-body{width:100%;height:100%;margin:0;padding:0;overflow:hidden}
+.flow-game.vn-stage.vn-full,.flow-game.vn-stage:fullscreen{width:100%!important;max-width:none!important;height:100%;height:100dvh;max-height:none!important;margin:0!important;border:0;border-radius:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;background:#12151a;padding:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));box-sizing:border-box}
+.flow-game.vn-stage.vn-full[data-layout="phone"]{max-width:460px!important;margin:0 auto!important}
+.vn-stage.vn-full .studio-game-mast{position:sticky;top:0;z-index:5;background:#12151a}
+.vn-stage.vn-full .vn-scene-image{max-height:64dvh}
+.vn-stage.vn-full .vn-nav{bottom:0}
+.vn-stage.vn-full .studio-game-debug{margin-bottom:12px}
+.vn-stage .vn-body[hidden]{display:none!important}
+.vn-scene-empty{aspect-ratio:16/6;min-height:84px;max-height:200px;display:grid;align-content:center;justify-items:center;gap:4px;background:radial-gradient(ellipse at center,#302a23,#15181d 75%);color:#8d806a}
+.vn-scene-empty span{font-size:32px;color:#ac9362}.vn-scene-empty small{font-size:11px}
+@media(max-width:767px){.flow-game.vn-stage.vn-full,.flow-game.vn-stage:fullscreen{padding:max(8px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))}.vn-stage.vn-full .vn-scene-image{max-height:45dvh}.vn-stage .vn-full-toggle{min-height:40px}}
