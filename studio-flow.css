@@ -291,3 +291,44 @@ dialog.vn-full-dialog::backdrop,dialog.studio-game-dialog.vn-full-owner::backdro
  .flow-game.vn-stage:is(.vn-full,:fullscreen) .vn-answers{grid-template-columns:1fr 1fr}
  .flow-game.vn-stage:is(.vn-full,:fullscreen) .vn-side .vn-person{margin-top:7px}
 }
+
+/* Readable Thai typography, refined frames and prominent decision feedback. */
+.flow-game.vn-stage{font-family:"Leelawadee UI","Noto Sans Thai",Tahoma,system-ui,sans-serif;-webkit-font-smoothing:antialiased;--game-gold:#ead39d}
+.vn-stage button,.vn-stage select{font-family:inherit}
+.vn-stage .studio-game-brand{font-family:Georgia,"Leelawadee UI",Tahoma,serif;letter-spacing:.025em}
+.vn-stage .vn-panel,.vn-stage .vn-scene{border-color:#b49c69;box-shadow:inset 0 0 0 1px #f0d69812,0 5px 18px #0004}
+.vn-stage .vn-panel{background:linear-gradient(145deg,#2b2921,#1b1d20 75%)}
+.vn-stage .vn-side>.vn-hud{grid-column:1/-1;grid-row:auto;display:grid;grid-template-columns:1fr 1fr;gap:12px 8px;margin:0;padding:13px 10px;border:1px solid #b49c69;border-radius:9px;background:linear-gradient(145deg,#2c2c30,#171b22);box-shadow:inset 0 1px #ead39d22,0 4px 16px #0004}
+.vn-stage .vn-side .vn-hud-item{display:grid;grid-template-columns:auto 1fr;gap:2px 7px;justify-content:start}
+.vn-stage .vn-side .vn-hud-item>span{grid-column:1;grid-row:1/3;font-size:25px}
+.vn-stage .vn-side .vn-hud-item small{position:static;clip-path:none;width:auto;height:auto;overflow:visible;grid-column:2;grid-row:1;font-size:12px;color:#d3cbbd}
+.vn-stage .vn-side .vn-hud-item strong{grid-column:2;grid-row:2;font-size:22px;line-height:1.2;font-weight:600}
+.vn-stage .vn-main>.studio-game-result{position:relative;border:1px solid #ddbf78;border-left:4px solid #f4d995;border-radius:9px;padding:13px 17px;background:linear-gradient(115deg,#554326,#302a20 70%,#26241f);box-shadow:inset 0 1px #fff0bd25,0 4px 16px #0004;color:#fff8e9}
+.vn-stage .vn-main>.studio-game-result>small:first-child{display:block;font-size:13px;font-weight:600;letter-spacing:.025em;color:#efd495;line-height:1.5}
+.vn-stage .vn-main>.studio-game-result>p{font-size:18px;font-weight:500;line-height:1.65;margin:6px 0 0;color:#fff8ee;text-shadow:0 1px 2px #0006}
+.vn-stage .vn-prose h2{font-weight:600;letter-spacing:0}
+.vn-stage .vn-answers .flow-play-answer{font-weight:500;border-color:#d9be83;box-shadow:inset 0 0 0 2px #211f1a,inset 0 0 0 3px #c2a97477,0 3px 9px #0005}
+.flow-game.vn-stage:is(.vn-full,:fullscreen) .vn-main>.studio-game-result{flex:0 0 auto;box-sizing:border-box;max-height:18dvh;overflow:auto;padding:10px 15px;scrollbar-width:thin;scrollbar-color:#b49c69 #302a20}
+.flow-game.vn-stage:is(.vn-full,:fullscreen) .vn-main>.studio-game-result>p{font-size:18px;line-height:1.6}
+.flow-game.vn-stage:is(.vn-full,:fullscreen) .vn-main>.studio-game-result>small:first-child{font-size:13px}
+@media(min-width:1000px){
+ .flow-game.vn-stage:is(.vn-full,:fullscreen)>.studio-game-mast{grid-template-columns:minmax(0,1fr) auto;padding-right:48px}
+ .flow-game.vn-stage:is(.vn-full,:fullscreen) .studio-game-meta{grid-column:2;grid-row:1}
+ .flow-game.vn-stage:is(.vn-full,:fullscreen) .vn-side>.vn-hud{grid-column:1;grid-row:auto}
+}
+@container(max-width:750px){
+ .vn-stage:not([data-layout="pc"]) .vn-side>.vn-hud{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:6px}
+ .vn-stage:not([data-layout="pc"]) .vn-side .vn-hud-item{gap:2px 4px}
+ .vn-stage:not([data-layout="pc"]) .vn-side .vn-hud-item>span{font-size:18px}
+ .vn-stage:not([data-layout="pc"]) .vn-side .vn-hud-item small{font-size:10px;white-space:nowrap}
+ .vn-stage:not([data-layout="pc"]) .vn-side .vn-hud-item strong{font-size:17px}
+}
+@media(max-width:800px){
+ .flow-game.vn-stage:is(.vn-full,:fullscreen) .vn-side{max-height:158px}
+ .flow-game.vn-stage:is(.vn-full,:fullscreen) .vn-side>.vn-hud{grid-column:1/-1;grid-row:auto;min-height:0}
+ .flow-game.vn-stage:is(.vn-full,:fullscreen) .vn-main>.studio-game-result{max-height:16dvh;padding:8px 11px}
+ .flow-game.vn-stage:is(.vn-full,:fullscreen) .vn-main>.studio-game-result>small:first-child{font-size:12px}
+ .flow-game.vn-stage:is(.vn-full,:fullscreen) .vn-main>.studio-game-result>p{font-size:16px;line-height:1.55;margin-top:3px}
+ .flow-game.vn-stage:is(.vn-full,:fullscreen) .studio-game-story{font-size:15px;line-height:1.6}
+ .flow-game.vn-stage:is(.vn-full,:fullscreen) .vn-answers .flow-play-answer{font-size:15px}
+}
