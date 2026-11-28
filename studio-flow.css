@@ -239,3 +239,55 @@ dialog.vn-full-dialog::backdrop,dialog.studio-game-dialog.vn-full-owner::backdro
  .vn-stage.vn-full .vn-scene-image{max-height:none}
 }
 @media(prefers-reduced-motion:reduce){.vn-stage *{transition:none!important;scroll-behavior:auto!important}}
+
+/* Fullscreen uses a fixed viewport budget; choices never sit below the scene. */
+.flow-game.vn-stage:is(.vn-full,:fullscreen){display:flex;flex-direction:column;overflow:hidden!important;gap:10px}
+.flow-game.vn-stage:is(.vn-full,:fullscreen)>.studio-game-mast{flex:0 0 auto;margin:0;padding-bottom:8px}
+.flow-game.vn-stage:is(.vn-full,:fullscreen)>.vn-body{flex:1 1 0;min-height:0;margin:0;overflow:hidden;align-items:stretch}
+.flow-game.vn-stage:is(.vn-full,:fullscreen) .vn-main{display:flex;flex-direction:column;min-height:0;gap:8px;overflow:hidden}
+.flow-game.vn-stage:is(.vn-full,:fullscreen) .vn-side{min-height:0;overflow:auto;align-content:start}
+.flow-game.vn-stage:is(.vn-full,:fullscreen) .vn-scene,
+.flow-game.vn-stage:is(.vn-full,:fullscreen) .vn-scene.vn-has-image{flex:1 1 0;min-height:0;height:auto;display:flex;flex-direction:column;justify-content:flex-end}
+.flow-game.vn-stage:is(.vn-full,:fullscreen) .vn-scene-image{position:absolute;inset:0;width:100%;height:100%;max-height:none;object-fit:cover}
+.flow-game.vn-stage:is(.vn-full,:fullscreen) .vn-prose{flex:0 1 auto;min-height:0;max-height:75%;overflow:auto;overscroll-behavior:contain;width:100%;box-sizing:border-box;padding:22px 18px 12px;background:linear-gradient(0deg,#191811fa,#211e17eb 85%,#211e1780)}
+.flow-game.vn-stage:is(.vn-full,:fullscreen) .vn-scene:not(.vn-has-image) .vn-prose{max-height:100%}
+.flow-game.vn-stage:is(.vn-full,:fullscreen) .vn-prose h2{font-size:clamp(18px,2vw,26px)!important;margin:0 0 6px;padding-bottom:6px}
+.flow-game.vn-stage:is(.vn-full,:fullscreen) .studio-game-story{font-size:clamp(14px,1.3vw,18px);line-height:1.55}
+.flow-game.vn-stage:is(.vn-full,:fullscreen) .vn-answers{flex:0 0 auto;gap:7px}
+.flow-game.vn-stage:is(.vn-full,:fullscreen) .vn-answers .flow-play-answer{min-height:46px;padding:6px 12px;font-size:clamp(14px,1.4vw,19px);line-height:1.4}
+.flow-game.vn-stage:is(.vn-full,:fullscreen) .studio-game-letter{font-size:26px}
+.flow-game.vn-stage:is(.vn-full,:fullscreen) .studio-game-result{flex:0 0 auto;max-height:10dvh;overflow:auto;padding:5px 10px}
+.flow-game.vn-stage:is(.vn-full,:fullscreen)>.vn-nav{flex:0 0 auto;position:relative;margin-top:0;padding-top:0}
+.flow-game.vn-stage:is(.vn-full,:fullscreen) .vn-nav button{min-height:40px}
+.flow-game.vn-stage:is(.vn-full,:fullscreen)>.vn-extra{flex:1 1 0;min-height:0;overflow:auto;margin:0}
+@media(max-width:800px){
+ .flow-game.vn-stage:is(.vn-full,:fullscreen){gap:7px;padding-top:max(7px,env(safe-area-inset-top))}
+ .flow-game.vn-stage:is(.vn-full,:fullscreen)>.studio-game-mast{gap:5px;grid-template-columns:minmax(0,1fr) auto;padding-bottom:6px}
+ .flow-game.vn-stage:is(.vn-full,:fullscreen) .studio-game-brand{font-size:14px!important;line-height:1.3;grid-column:1;grid-row:1;padding-right:0}
+ .flow-game.vn-stage:is(.vn-full,:fullscreen) .vn-controls{position:static;grid-column:2;grid-row:1}
+ .flow-game.vn-stage:is(.vn-full,:fullscreen) .vn-full-toggle{height:28px;min-height:28px;width:28px}
+ .flow-game.vn-stage:is(.vn-full,:fullscreen) .studio-game-meta{grid-column:1;grid-row:2;padding:2px 7px;font-size:11px}
+ .flow-game.vn-stage:is(.vn-full,:fullscreen) .vn-hud{grid-column:1/-1;grid-row:3;min-height:28px;padding:3px 6px}
+ .flow-game.vn-stage:is(.vn-full,:fullscreen) .vn-hud-item>span{font-size:18px}
+ .flow-game.vn-stage:is(.vn-full,:fullscreen) .vn-hud-item strong{font-size:16px}
+ .flow-game.vn-stage:is(.vn-full,:fullscreen)>.vn-body{display:flex;flex-direction:column;gap:7px}
+ .flow-game.vn-stage:is(.vn-full,:fullscreen) .vn-side{flex:0 0 auto;max-height:108px;display:grid;grid-template-columns:1fr 1fr;gap:7px}
+ .flow-game.vn-stage:is(.vn-full,:fullscreen) .vn-side .vn-panel{padding:6px}
+ .flow-game.vn-stage:is(.vn-full,:fullscreen) .vn-side .vn-portrait{max-height:90px}
+ .flow-game.vn-stage:is(.vn-full,:fullscreen) .vn-summary-row{padding-top:4px;margin-top:4px}
+ .flow-game.vn-stage:is(.vn-full,:fullscreen) .vn-meter{margin:3px 0}
+ .flow-game.vn-stage:is(.vn-full,:fullscreen) .vn-main{flex:1 1 0;width:100%;gap:7px}
+ .flow-game.vn-stage:is(.vn-full,:fullscreen) .vn-prose{max-height:78%;padding:14px 11px 8px}
+ .flow-game.vn-stage:is(.vn-full,:fullscreen) .vn-prose h2{font-size:18px!important}
+ .flow-game.vn-stage:is(.vn-full,:fullscreen) .studio-game-story{font-size:14px;line-height:1.5}
+ .flow-game.vn-stage:is(.vn-full,:fullscreen) .vn-answers{grid-template-columns:1fr;gap:6px}
+ .flow-game.vn-stage:is(.vn-full,:fullscreen) .vn-answers .flow-play-answer{min-height:44px;font-size:14px;padding:5px 10px}
+ .flow-game.vn-stage:is(.vn-full,:fullscreen) .studio-game-letter{font-size:24px;flex-basis:25px}
+ .flow-game.vn-stage:is(.vn-full,:fullscreen) .vn-nav button{min-height:36px;font-size:11px}
+}
+@media(max-height:500px) and (orientation:landscape){
+ .flow-game.vn-stage:is(.vn-full,:fullscreen)>.vn-body{display:grid;grid-template-columns:180px minmax(0,1fr)}
+ .flow-game.vn-stage:is(.vn-full,:fullscreen) .vn-side{display:block;max-height:none;overflow:auto}
+ .flow-game.vn-stage:is(.vn-full,:fullscreen) .vn-answers{grid-template-columns:1fr 1fr}
+ .flow-game.vn-stage:is(.vn-full,:fullscreen) .vn-side .vn-person{margin-top:7px}
+}
