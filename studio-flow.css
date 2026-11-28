@@ -382,3 +382,7 @@ dialog.vn-full-dialog::backdrop,dialog.studio-game-dialog.vn-full-owner::backdro
  .vn-stage .studio-game-score-row .studio-game-score-total{font-size:11px}
  .flow-game.vn-stage:is(.vn-full,:fullscreen) .vn-answers .flow-play-answer{font-size:15px;line-height:1.45;min-height:44px}
 }
+
+/* Keep mobile preview controls inside their own header, below the dialog bar. */
+.vn-stage .studio-game-mast{position:relative}
+.vn-stage:not(.vn-full) .vn-controls{position:static;grid-column:2;grid-row:1;align-self:start}
