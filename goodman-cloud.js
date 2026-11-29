@@ -156,7 +156,9 @@ const studio={
  async read(id){const r=await adminApi("read",{id});if(!r)throw Error("ไม่พบโปรเจกต์");return r},
  async history(id){return adminApi("history",{id})},
  async revision(id,revision){const r=await adminApi("revision",{id,revision});if(!r)throw Error("ไม่พบเวอร์ชัน");return r},
- async save(id,revision,title,payload){return adminApi("save",{id,revision,title,payload})}
+ async save(id,revision,title,payload){return adminApi("save",{id,revision,title,payload})},
+ async rename(id,revision,title){return adminApi("rename",{id,revision,title})},
+ async remove(id,revision){return adminApi("delete",{id,revision})}
 };
 root.GoodmanCloud={developer,player,studio,isAdmin,modal,action,node};
 document.addEventListener("DOMContentLoaded",()=>guard().catch(()=>{if(document.documentElement.hasAttribute("data-studio-lock"))location.replace("index.html")}));
