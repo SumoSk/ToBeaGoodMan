@@ -631,3 +631,10 @@ dialog.vn-full-dialog::backdrop,dialog.studio-game-dialog.vn-full-owner::backdro
 .flow-game.vn-stage:is(.vn-full,:fullscreen):not([data-layout="pc"]) .vn-answers .studio-game-letter{font-size:17px;flex-basis:15px}
 .flow-game.vn-stage:is(.vn-full,:fullscreen):not([data-layout="pc"]) .vn-nav button{min-height:36px;font-size:10px}
 }
+
+/* GOODMAN_RESTORE_DIALOGUE_V40: readable reply, compact feedback, no lost story text. */
+.vn-stage .vn-reading>.studio-game-result>p.vn-result-dialogue{white-space:pre-wrap;overflow-wrap:anywhere;margin:0;font-size:15px;line-height:1.55;font-weight:400}
+.vn-stage .vn-reading>.studio-game-result>p.vn-result-dialogue+.studio-game-score-changes{margin-top:5px;padding-top:4px;border-top:1px solid #e9cf9426}
+.flow-game.vn-stage[data-layout="phone"] .vn-reading>.studio-game-result>p.vn-result-dialogue{font-size:13px;line-height:1.5}
+@container(max-width:750px){.flow-game.vn-stage:not([data-layout="pc"]) .vn-reading>.studio-game-result>p.vn-result-dialogue{font-size:13px;line-height:1.5}}
+@media(max-width:800px){.flow-game.vn-stage:not([data-layout="pc"]) .vn-reading>.studio-game-result>p.vn-result-dialogue{font-size:13px;line-height:1.5}}
