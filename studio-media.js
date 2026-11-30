@@ -1,0 +1,18 @@
+/* Local-first originals; graph stores short stable references until a cloud save. */
+(function(root){"use strict";
+const prefix="goodman-local:",keys=new Set(["sceneImage","sceneVideo","portrait"]),urls=new Map();
+const isLocal=s=>typeof s==="string"&&/^goodman-local:[0-9a-f-]{36}$/.test(s);
+let dbPromise;
+function db(){return dbPromise??=new Promise((resolve,reject)=>{const r=indexedDB.open("goodman-local-media-v1",1);r.onupgradeneeded=()=>r.result.createObjectStore("media",{keyPath:"id"});r.onsuccess=()=>{r.result.onversionchange=()=>{r.result.close();dbPromise=null};resolve(r.result)};r.onerror=()=>{dbPromise=null;reject(r.error||Error("เปิดคลังสื่อในเครื่องไม่ได้"))};r.onblocked=()=>reject(Error("คลังสื่อถูกล็อกโดยแท็บอื่น"))})}
+async function get(id){const d=await db();return new Promise((resolve,reject)=>{const r=d.transaction("media","readonly").objectStore("media").get(id);r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}
+async function put(row){const d=await db();return new Promise((resolve,reject)=>{const tx=d.transaction("media","readwrite");tx.objectStore("media").put(row);tx.oncomplete=()=>resolve(row);tx.onabort=()=>reject(tx.error||Error("บันทึกไฟล์ในเครื่องไม่สำเร็จ"));tx.onerror=()=>{}})}
+async function stage(file,kind){const video=kind==="videos";if(!["scenes","characters","videos"].includes(kind)||!file||file.size===0||file.size>(video?20000000:8000000)||!(video?["video/mp4"]:["image/jpeg","image/png","image/webp"]).includes(file.type))throw Error(video?"เลือก MP4 ไม่เกิน 20 MB":"เลือก JPG / PNG / WebP ไม่เกิน 8 MB");const id=prefix+crypto.randomUUID();await put({id,kind,name:file.name||"media",file,created:Date.now(),cloudUrl:null});return id}
+async function resolve(ref){if(!isLocal(ref))return ref;const row=await get(ref);if(!row)throw Error("ไม่พบไฟล์ต้นฉบับในเครื่องนี้");if(!urls.has(ref))urls.set(ref,URL.createObjectURL(row.file));return urls.get(ref)}
+function visit(value,fn){if(!value||typeof value!=="object")return;if(Array.isArray(value)){for(const v of value)visit(v,fn);return}for(const [k,v] of Object.entries(value)){if(keys.has(k)&&typeof v==="string")fn(value,k,v);else if(v&&typeof v==="object")visit(v,fn)}}
+function refs(payload){const set=new Set();visit(payload,(_,k,v)=>{if(isLocal(v))set.add(v)});return [...set]}
+function replace(payload,map){visit(payload,(o,k,v)=>{if(map.has(v))o[k]=map.get(v)});return payload}
+async function prepare(payload,upload,progress=()=>{}){const result=JSON.parse(JSON.stringify(payload)),ids=refs(result),map=new Map();for(const [i,id] of ids.entries()){progress(i+1,ids.length);const row=await get(id);if(!row)throw Error("ไม่พบต้นฉบับในเครื่อง · "+id);let url=row.cloudUrl;if(!url){url=await upload(row.file,row.kind);if(typeof url!=="string"||!url.startsWith("https://"))throw Error("ไม่ได้รับลิงก์ Cloudinary");await put({...row,cloudUrl:url})}map.set(id,url)}return {payload:replace(result,map),map}}
+function savedAssets(payload){const found=[];visit(payload,(_,k,v)=>{try{const u=new URL(v);if(u.protocol!=="https:"||u.username||u.password)return;if(u.hostname==="res.cloudinary.com"&&!u.pathname.includes("/goodman/"))return;found.push({url:u.href,kind:k==="sceneVideo"?"videos":k==="portrait"?"characters":"scenes"})}catch(_){}});return found}
+async function library(cloud,kind){const rows=await cloud.list(),found=new Map();let skipped=0;for(const r of rows){try{const p=await cloud.read(r.project_id);for(const a of savedAssets(p.payload)){if((kind==="videos")!==(a.kind==="videos"))continue;if(!found.has(a.url))found.set(a.url,{...a,title:r.title})}}catch(_){skipped++}}return {items:[...found.values()],skipped}}
+root.StudioMedia={isLocal,stage,resolve,refs,replace,prepare,savedAssets,library};
+})(globalThis);
