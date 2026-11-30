@@ -109,7 +109,7 @@ function openStudio(){root.location.href="story-map.html?v=20261130-home"}
 async function developer(){if(!(await isAdmin())){pinDialog(openStudio);return}openStudio()}
 async function guard(){
  const path=location.pathname.split("/").pop(), lab=new URLSearchParams(location.search).get("storylab")==="1";
- const locked=["story-map.html","story-lab.html","story-current-map.html"].includes(path)||lab;
+ const locked=path==="story-map.html"||lab;
  if(locked){if(await isAdmin()){document.documentElement.removeAttribute("data-studio-lock");return}
   if(window.parent!==window){document.body.replaceChildren(node("p","ต้องเข้าสู่ระบบผู้พัฒนา"));document.documentElement.removeAttribute("data-studio-lock");return}
   location.replace("index.html");return;
