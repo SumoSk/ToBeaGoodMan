@@ -6,7 +6,7 @@ const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
 const w = {};
 const scripts = [...html.matchAll(/<script src="([^"]+)"/g)].map(x=>x[1]);
 const tags=[...html.matchAll(/<script(?: src="([^"]+)")?>([\s\S]*?)<\/script>/g)];
-for(const tag of tags.slice(0,-1))new Function("window",tag[1]?fs.readFileSync(path.join(root,tag[1]),"utf8"):tag[2])(w);
+for(const tag of tags.slice(0,-1))new Function("window",tag[1]?fs.readFileSync(path.join(root,tag[1].split(/[?#]/)[0]),"utf8"):tag[2])(w);
 const inline = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].at(-1)[1];
 const element=()=>({children:[],style:{},value:"",textContent:"",className:"",append(...v){this.children.push(...v);if(this.tag==="select"&&!this.value)this.value=this.children[0]?.value||""},replaceChildren(...v){this.children=v},setAttribute(){},scrollIntoView(){}});
 const document={getElementById:()=>element(),createElement:tag=>({...element(),tag})};

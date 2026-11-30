@@ -1,7 +1,7 @@
 const fs=require("node:fs"),path=require("node:path"),assert=require("node:assert/strict");
 const root=path.resolve(__dirname,".."),html=fs.readFileSync(path.join(root,"index.html"),"utf8");
 const w={};const tags=[...html.matchAll(/<script(?: src="([^"]+)")?>([\s\S]*?)<\/script>/g)];
-for(const tag of tags.slice(0,-1))new Function("window",tag[1]?fs.readFileSync(path.join(root,tag[1]),"utf8"):tag[2])(w);
+for(const tag of tags.slice(0,-1))new Function("window",tag[1]?fs.readFileSync(path.join(root,tag[1].split(/[?#]/)[0]),"utf8"):tag[2])(w);
 const storageCalls=[];const storage={getItem(){storageCalls.push("read");throw Error("lab read player save")},setItem(){storageCalls.push("write");throw Error("lab wrote player save")}};
 const document={getElementById:()=>({scrollIntoView(){}})};
 new Function("window","document","localStorage","location","confirm",tags.at(-1)[2])(w,document,storage,{search:"?storylab=1"},()=>true);
@@ -13,7 +13,7 @@ assert(lab.includes('src="index.html?storylab=1"'));assert(!html.includes('btn("
 console.log("Story Lab: 25 decisions × 2, deterministic trace, zero player storage accesses, UI syntax passed.");
 
 const catalogWindow={};
-for(const tag of tags.slice(0,-1))new Function("window",tag[1]?fs.readFileSync(path.join(root,tag[1]),"utf8"):tag[2])(catalogWindow);
+for(const tag of tags.slice(0,-1))new Function("window",tag[1]?fs.readFileSync(path.join(root,tag[1].split(/[?#]/)[0]),"utf8"):tag[2])(catalogWindow);
 new Function("window","document","localStorage","location","confirm",tags.at(-1)[2])(catalogWindow,document,storage,{search:"?storylab=1&storymap=1"},()=>true);
 assert(typeof catalogWindow.STORY_MAP_SOURCE==="function");const catalog=catalogWindow.STORY_MAP_SOURCE();
 assert(catalog.events.length>100);assert.equal(new Set(catalog.events.map(e=>e.id)).size,catalog.events.length);assert(catalog.events.every(e=>Array.isArray(e.choices)));assert(Object.keys(catalog.stats).length>10);
