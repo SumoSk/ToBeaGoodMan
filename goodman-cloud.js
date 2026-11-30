@@ -105,13 +105,8 @@ function pinDialog(done){
  m.d.addEventListener("keydown",e=>{if(/^[0-9]$/.test(e.key)){e.preventDefault();digit(e.key)}else if(e.key==="Backspace"){e.preventDefault();erase()}});
  m.close.textContent="×";m.close.setAttribute("aria-label","ปิด");display();
 }
-async function developer(){
- if(!(await isAdmin())){pinDialog(developer);return}
- const m=modal("ADMIN");m.body.append(node("p","TO BE A GOOD MAN."));
- action(m.body,"ทดสอบเกม",()=>{root.location.href="story-lab.html"},m);
- action(m.body,"Life Story Studio",()=>{root.location.href="story-map.html?v=20261128-4"},m);
- action(m.body,"ออกจากระบบผู้พัฒนา",async()=>{await logoutAdmin();m.d.close()},m);
-}
+function openStudio(){root.location.href="story-map.html?v=20261130-home"}
+async function developer(){if(!(await isAdmin())){pinDialog(openStudio);return}openStudio()}
 async function guard(){
  const path=location.pathname.split("/").pop(), lab=new URLSearchParams(location.search).get("storylab")==="1";
  const locked=["story-map.html","story-lab.html","story-current-map.html"].includes(path)||lab;
@@ -160,6 +155,7 @@ const studio={
  async rename(id,revision,title){return adminApi("rename",{id,revision,title})},
  async remove(id,revision){return adminApi("delete",{id,revision})}
 };
-root.GoodmanCloud={developer,player,studio,isAdmin,modal,action,node};
+async function published(){const rows=await request("/rest/v1/studio_published?select=project_id,revision,payload&limit=2");if(!Array.isArray(rows)||!rows.length)throw Error("ยังไม่มีเซฟหลักที่เผยแพร่ กรุณากลับมาใหม่เมื่อเกมพร้อม");if(rows.length!==1)throw Error("ยังไม่ได้กำหนดเซฟหลักเพียงรายการเดียว");return rows[0]}
+root.GoodmanCloud={developer,player,studio,isAdmin,modal,action,node,published};
 document.addEventListener("DOMContentLoaded",()=>guard().catch(()=>{if(document.documentElement.hasAttribute("data-studio-lock"))location.replace("index.html")}));
 })(window);
