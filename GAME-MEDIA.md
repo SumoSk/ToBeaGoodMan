@@ -7,3 +7,6 @@ Use a Cloudinary product environment/account dedicated to the game, NOT the clin
 
 ## Privacy
 Uploaded images use standard public Cloudinary delivery URLs. Anyone with the URL can see them even before a story is published. Do not upload private draft assets through this option if they must remain confidential; use embedded images or a separately secured storage design. Project and draft permissions remain unchanged. There is no remote image deletion or listing endpoint.
+
+## Video scenes
+Each playable node may include `play.sceneVideo` (direct HTTPS MP4 URL), `videoAutoplay` and `videoLoop` (default true). `sceneImage` remains a poster and fallback. Video is muted initially and uses native controls and inline playback; reduced-motion preferences disable autoplay. Media-only edits do not invalidate preview round signatures. Cloudinary uploads accept MP4 up to 20 MB via the dedicated game endpoint and use `goodman/videos/` public IDs. Larger or already-hosted files may use a direct HTTPS MP4 URL. Uploading does not apply incoming resizing or format conversion to originals. Existing local image compression remains available. All remote media URLs are public by design. Browser/Cloudinary plan limits may impose smaller limits.
