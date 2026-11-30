@@ -689,3 +689,6 @@ dialog.vn-full-dialog::backdrop,dialog.studio-game-dialog.vn-full-owner::backdro
 .cutscene-editor input[type=checkbox]{width:auto!important;min-width:0!important;margin-right:8px}.cutscene-editor summary{cursor:pointer;color:#e4c58e}
 
 .studio-media-library{max-width:min(780px,94vw);max-height:85dvh;overflow:auto}.studio-media-library>input{box-sizing:border-box;width:100%}.studio-media-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:8px;margin-top:10px}.studio-media-choice{display:flex;flex-direction:column;gap:5px;align-items:center;min-width:0}.studio-media-choice img{width:100%;height:100px;object-fit:contain}.studio-media-choice small{overflow-wrap:anywhere}
+
+/* Scene videos are cinematic backgrounds; editor preview retains native controls. */
+.vn-video-clean{cursor:pointer}.vn-video-clean:focus-visible{outline:2px solid #d1b475;outline-offset:-3px}.vn-video-clean::-webkit-media-controls{display:none!important}.vn-video-clean::-webkit-media-controls-enclosure{display:none!important}.vn-video-clean::-webkit-media-controls-panel{display:none!important}.vn-video-clean.vn-cutscene-media{max-height:45dvh}@media(max-width:600px){.vn-video-clean.vn-cutscene-media{max-height:38dvh}}
