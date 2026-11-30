@@ -670,3 +670,20 @@ dialog.vn-full-dialog::backdrop,dialog.studio-game-dialog.vn-full-owner::backdro
 
 /* Optional inline MP4 scene media follows the same non-cropping layout as still images. */
 .vn-video-preview{display:block;width:100%;max-height:220px;object-fit:contain;background:#111;border-radius:6px}.vn-scene-video{background:#111;object-fit:contain}.vn-asset-editor label:has(input[type=checkbox]){display:flex;align-items:center;gap:8px}.vn-asset-editor label input[type=checkbox]{width:auto;min-width:0}
+
+/* Cutscene: non-fullscreen modal over the already advanced game. */
+.vn-cutscene-dialog{box-sizing:border-box;width:min(64vw,850px);max-width:94vw;max-height:86dvh;padding:0;border:1px solid #b89a62;border-radius:16px;background:#171b22;color:#f3e7d0;overflow:auto;box-shadow:0 20px 70px #0009;z-index:10000;margin:auto}
+.vn-cutscene-dialog::backdrop{background:#080a0fb8;backdrop-filter:blur(2px)}
+.vn-cutscene-panel{display:flex;flex-direction:column;gap:10px;padding:clamp(12px,2vw,24px);text-align:center}
+.vn-cutscene-panel h2{margin:0;font-size:clamp(18px,2.4vw,27px);color:#e9cc91}
+.vn-cutscene-kicker,.vn-cutscene-count{font-size:12px;letter-spacing:1px;color:#c3ad83}
+.vn-cutscene-media{display:block;width:100%;max-height:45dvh;aspect-ratio:16/9;object-fit:contain;background:#0b0d11;border-radius:8px;margin:0 auto}
+.vn-cutscene-text,.vn-cutscene-answer{white-space:pre-wrap;overflow-wrap:anywhere;margin:0;font-size:clamp(14px,1.5vw,17px);line-height:1.65}
+.vn-cutscene-answer{color:#b9c3d2;font-size:13px}.vn-cutscene-speaker{color:#e2c180}
+.vn-cutscene-next{min-height:44px;border:1px solid #c2a26b!important;border-radius:8px!important;background:#72562f!important;color:#fff3d7!important;font-weight:700;padding:9px 20px!important;align-self:center;min-width:min(240px,100%)}
+.vn-cutscene-dialog[open].vn-cutscene-pop{animation:vn-cutscene-pop .22s ease-out}.vn-cutscene-dialog[open].vn-cutscene-fade{animation:vn-cutscene-fade .3s ease-out}
+@keyframes vn-cutscene-pop{from{opacity:0;transform:scale(.95)}to{opacity:1;transform:scale(1)}}@keyframes vn-cutscene-fade{from{opacity:0}to{opacity:1}}
+@media(max-width:1024px){.vn-cutscene-dialog{width:80vw}}@media(max-width:600px){.vn-cutscene-dialog{width:92vw;max-height:84dvh}.vn-cutscene-panel{gap:8px;padding:12px}.vn-cutscene-media{max-height:38dvh}}
+@media(prefers-reduced-motion:reduce){.vn-cutscene-dialog[open]{animation:none!important}}
+.vn-cutscene-fallback{position:fixed;inset:0;outline:100vmax solid #080a0fb8}
+.cutscene-editor input[type=checkbox]{width:auto!important;min-width:0!important;margin-right:8px}.cutscene-editor summary{cursor:pointer;color:#e4c58e}
