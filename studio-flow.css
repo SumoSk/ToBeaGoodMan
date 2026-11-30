@@ -710,10 +710,17 @@ dialog.vn-full-dialog::backdrop,dialog.studio-game-dialog.vn-full-owner::backdro
 .vn-answers>.vn-live-choice:only-child,.vn-answers:has(>.vn-player-name)>.vn-live-choice{grid-column:1/-1}
 .vn-stage .vn-live-back{display:none}
 .vn-stage:is(.vn-full,:fullscreen) .vn-live-back{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;color:#e6cf96;min-height:34px;font-size:11px;padding:4px 6px;flex:0 0 auto}
-.vn-stage:is(.vn-full,:fullscreen) .vn-nav .vn-mobile-exit{display:inline-flex!important;flex:0 0 auto}
+.vn-stage.vn-live-creator:is(.vn-full,:fullscreen) .vn-nav .vn-mobile-exit{display:inline-flex!important;flex:0 0 auto}
 .vn-live-editor{box-sizing:border-box;width:min(720px,94vw);max-width:94vw;max-height:88dvh;overflow:auto;background:#19232f;color:#eef4fa;border:1px solid #647d96;border-radius:12px;padding:12px;overscroll-behavior:contain}
 .vn-live-editor::backdrop{background:#0009}
 .vn-live-header,.vn-live-footer{display:flex;gap:8px;align-items:center;justify-content:space-between;background:#19232f;position:sticky;z-index:3;padding:8px 0}
 .vn-live-header{top:0}.vn-live-footer{bottom:0;justify-content:flex-end}.vn-live-header h2{margin:0;font-size:16px}.vn-live-fields input:not([type=checkbox]),.vn-live-fields textarea,.vn-live-fields select{max-width:100%;font-size:16px}.vn-live-fields textarea{min-height:100px}.vn-live-footer button{min-height:42px}
 .vn-cutscene-live-tools{display:none}.vn-stage:is(.vn-full,:fullscreen) .vn-cutscene-live-tools{display:flex;align-items:center;justify-content:flex-end;gap:8px}.vn-stage:is(.vn-full,:fullscreen) .vn-cutscene-live-tools .vn-live-dot{position:static}
 @media(max-width:600px){.vn-stage:is(.vn-full,:fullscreen) .vn-live-choice>.flow-play-answer{font-size:12px;min-height:44px;line-height:1.4;padding:5px 32px 5px 6px!important}.vn-stage:is(.vn-full,:fullscreen) .vn-nav .vn-live-back{font-size:10px;padding:3px 4px}.vn-live-editor{max-height:85dvh}.vn-stage:is(.vn-full,:fullscreen) .vn-live-dot{width:28px;height:28px;min-width:28px;min-height:28px}}
+
+/* The original fullscreen rules hide creator-only tools. Explicitly restore these controls only for an editable trial. */
+.vn-stage.vn-live-creator:is(.vn-full,:fullscreen) .vn-nav .vn-live-back{display:inline-flex!important;flex:0 0 auto;white-space:nowrap;align-items:center;justify-content:center;color:#e6cf96;padding:3px 6px}
+.vn-stage.vn-live-creator:is(.vn-full,:fullscreen) .vn-cutscene-live-tools .vn-live-back{display:inline-flex!important}
+.vn-stage.vn-live-creator:is(.vn-full,:fullscreen) .studio-game-result:has(>.vn-live-dot){display:block;min-height:30px}
+.vn-stage.vn-live-creator:is(.vn-full,:fullscreen) .vn-live-dot{display:inline-flex!important}
+@media(max-width:600px){.vn-stage.vn-live-creator:is(.vn-full,:fullscreen) .vn-nav .vn-live-back{font-size:10px;padding:3px 4px}.vn-stage.vn-live-creator:is(.vn-full,:fullscreen) .vn-nav .vn-mobile-exit{min-width:28px}}
