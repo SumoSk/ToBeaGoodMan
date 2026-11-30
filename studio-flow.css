@@ -724,3 +724,32 @@ dialog.vn-full-dialog::backdrop,dialog.studio-game-dialog.vn-full-owner::backdro
 .vn-stage.vn-live-creator:is(.vn-full,:fullscreen) .studio-game-result:has(>.vn-live-dot){display:block;min-height:30px}
 .vn-stage.vn-live-creator:is(.vn-full,:fullscreen) .vn-live-dot{display:inline-flex!important}
 @media(max-width:600px){.vn-stage.vn-live-creator:is(.vn-full,:fullscreen) .vn-nav .vn-live-back{font-size:10px;padding:3px 4px}.vn-stage.vn-live-creator:is(.vn-full,:fullscreen) .vn-nav .vn-mobile-exit{min-width:28px}}
+
+/* Cutscene cinematic treatment — presentation only, independent of routing. */
+.vn-cutscene-dialog,.cutscene-frame-sample{--cs-accent:#e6c88b;--cs-rgb:222,183,111;--cs-glow:.32;--cs-edge:.13}
+[data-frame="none"].vn-cutscene-dialog,[data-frame="none"].cutscene-frame-sample{--cs-accent:#b4becb;--cs-rgb:155,170,190;--cs-glow:0;--cs-edge:0}
+[data-frame="whiteGlow"].vn-cutscene-dialog,[data-frame="whiteGlow"].cutscene-frame-sample{--cs-accent:#edf4ff;--cs-rgb:220,234,255;--cs-glow:.32;--cs-edge:.13}
+[data-frame="pinkGlow"].vn-cutscene-dialog,[data-frame="pinkGlow"].cutscene-frame-sample{--cs-accent:#ffbdd7;--cs-rgb:247,127,176;--cs-glow:.36;--cs-edge:.16}
+[data-frame="blueGlow"].vn-cutscene-dialog,[data-frame="blueGlow"].cutscene-frame-sample{--cs-accent:#acd9ff;--cs-rgb:102,170,255;--cs-glow:.36;--cs-edge:.16}
+.vn-cutscene-dialog{width:min(76vw,920px);max-width:94vw;max-height:88dvh;border:1px solid rgba(var(--cs-rgb),.8);border-radius:18px;background:linear-gradient(155deg,#232731,#13161d 65%);color:#edf0f5;box-shadow:0 20px 70px #0009,0 0 22px rgba(var(--cs-rgb),var(--cs-glow)),0 0 58px rgba(var(--cs-rgb),var(--cs-edge));scrollbar-color:rgba(var(--cs-rgb),.45) transparent;overscroll-behavior:contain}
+.vn-cutscene-dialog::backdrop{background:#080a0fbd;box-shadow:inset 0 0 60px rgba(var(--cs-rgb),var(--cs-edge));backdrop-filter:blur(3px)}
+.vn-cutscene-dialog[open].vn-cutscene-pop{animation:vn-cutscene-pop .28s cubic-bezier(.2,.75,.3,1)}
+.vn-cutscene-dialog[open].vn-cutscene-fade{animation:vn-cutscene-fade .38s ease-out}
+.vn-cutscene-panel{gap:12px;padding:clamp(12px,2vw,22px);text-align:left}
+.vn-cutscene-heading{display:flex;align-items:center;justify-content:center;gap:10px;position:relative;border:0;padding:1px 0 6px;background:transparent}
+.vn-cutscene-heading h2{color:var(--cs-accent);font-size:clamp(17px,2vw,24px);font-weight:600;text-align:center;line-height:1.4}
+.vn-cutscene-heading .vn-cutscene-count{margin-left:auto;white-space:nowrap;color:#aab3c2;font-size:11px;letter-spacing:0}
+.vn-cutscene-media,.vn-video-clean.vn-cutscene-media{max-height:49dvh;aspect-ratio:16/9;border-radius:10px;border:1px solid rgba(var(--cs-rgb),.23);object-fit:contain}
+.vn-cutscene-reading{display:flex;flex-direction:column;gap:7px;padding:10px 14px;background:#0f131a7a;border:1px solid rgba(var(--cs-rgb),.13);border-radius:10px;min-width:0}
+.vn-cutscene-speaker{font-weight:700;font-size:14px;color:var(--cs-accent)}
+.vn-cutscene-text{color:#edf0f5;font-size:clamp(14px,1.35vw,17px);line-height:1.65}
+.vn-cutscene-answer{border-left:2px solid rgba(var(--cs-rgb),.6);padding-left:9px;color:#b5bdc9;font-size:12px}
+.vn-cutscene-dialogue{color:#fff3e4}
+.vn-cutscene-reading .studio-game-score-changes{margin:3px 0 0}
+.vn-cutscene-footer{display:flex;justify-content:center}
+.vn-cutscene-next{background:linear-gradient(135deg,rgba(var(--cs-rgb),.23),rgba(var(--cs-rgb),.09))!important;color:var(--cs-accent)!important;border:1px solid rgba(var(--cs-rgb),.64)!important;border-radius:9px!important;min-height:42px;font-weight:600;box-shadow:0 3px 12px #0003}
+.vn-cutscene-next:hover,.vn-cutscene-next:focus-visible{background:rgba(var(--cs-rgb),.27)!important;outline-color:var(--cs-accent)}
+.cutscene-frame-sample{border:1px solid var(--cs-accent);border-radius:8px;color:var(--cs-accent);background:#151922;text-align:center;padding:12px;margin:12px 5px 5px;box-shadow:0 0 14px rgba(var(--cs-rgb),var(--cs-glow))}
+@media(max-width:1024px){.vn-cutscene-dialog{width:86vw}}
+@media(max-width:600px){.vn-cutscene-dialog{width:92vw;max-height:87dvh;border-radius:13px}.vn-cutscene-panel{padding:10px;gap:8px}.vn-cutscene-heading{padding:0 0 3px}.vn-cutscene-heading h2{font-size:17px}.vn-cutscene-media,.vn-video-clean.vn-cutscene-media{max-height:40dvh;border-radius:7px}.vn-cutscene-reading{padding:9px;gap:5px}.vn-cutscene-text{font-size:14px;line-height:1.55}.vn-cutscene-next{min-height:40px;width:100%}.vn-cutscene-dialog::backdrop{box-shadow:inset 0 0 32px rgba(var(--cs-rgb),var(--cs-edge))}}
+@media(prefers-reduced-motion:reduce){.vn-cutscene-dialog[open]{animation:none!important}}
