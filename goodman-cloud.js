@@ -153,7 +153,9 @@ const studio={
  async revision(id,revision){const r=await adminApi("revision",{id,revision});if(!r)throw Error("ไม่พบเวอร์ชัน");return r},
  async save(id,revision,title,payload){return adminApi("save",{id,revision,title,payload})},
  async rename(id,revision,title){return adminApi("rename",{id,revision,title})},
- async remove(id,revision){return adminApi("delete",{id,revision})}
+ async remove(id,revision){return adminApi("delete",{id,revision})},
+ async mainStatus(){return adminApi("main_status")},
+ async publishMain(id,revision){return adminApi("publish_main",{id,revision})}
 };
 async function published(){const rows=await request("/rest/v1/studio_published?select=project_id,revision,payload&limit=2");if(!Array.isArray(rows)||!rows.length)throw Error("ยังไม่มีเซฟหลักที่เผยแพร่ กรุณากลับมาใหม่เมื่อเกมพร้อม");if(rows.length!==1)throw Error("ยังไม่ได้กำหนดเซฟหลักเพียงรายการเดียว");return rows[0]}
 root.GoodmanCloud={developer,player,studio,isAdmin,modal,action,node,published};
