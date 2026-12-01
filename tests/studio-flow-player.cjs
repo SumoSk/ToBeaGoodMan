@@ -34,6 +34,35 @@ try{
  await tp.setViewportSize({width:834,height:1194});
  assert.notEqual(await tp.locator(".vn-reading").evaluate(e=>getComputedStyle(e).position),"absolute");
  console.log("Tablet landscape overlay: image/video unchanged for short and long text, scrollable dialogue, portrait unchanged");
+
+ await tp.setViewportSize({width:1194,height:834});
+ await tp.addScriptTag({url:"http://127.0.0.1:8765/studio-flow.js"});
+ await tp.evaluate(()=>{globalThis.StudioDesign={database:()=>({variables:[],mechanisms:[],trial:{}})}});
+ await tp.addScriptTag({url:"http://127.0.0.1:8765/studio-flow-ui.js"});
+ await tp.evaluate(()=>{
+  const g=StudioFlow.sample();
+  const n=g.nodes.find(n=>n.id==="birth");
+  n.play.sceneImage="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jR1sAAAAASUVORK5CYII=";
+  n.play.text=Array(70).fill("Long dialogue.").join("\n\n");
+  StudioFlowUI.preview(g,"birth");
+ });
+ await tp.locator(".studio-game-dialog .vn-full-toggle").click();
+ const trial=tp.locator(".studio-game-dialog .vn-stage.vn-full"),toggle=trial.locator(".vn-reading-toggle");
+ await toggle.waitFor();
+ assert.equal(await toggle.getAttribute("aria-expanded"),"false");
+ const measure=()=>trial.locator(".vn-scene.vn-has-image").evaluate(s=>({media:s.querySelector(".vn-scene-image").getBoundingClientRect().height,reading:s.querySelector(".vn-reading").getBoundingClientRect().height,scene:s.getBoundingClientRect().height}));
+ const compact=await measure();
+ await toggle.click();
+ assert.equal(await toggle.getAttribute("aria-expanded"),"true");
+ const expanded=await measure();
+ assert.ok(expanded.reading>compact.reading+30,JSON.stringify({compact,expanded}));
+ assert.ok(Math.abs(expanded.media-compact.media)<2,JSON.stringify({compact,expanded}));
+ await toggle.click();
+ assert.equal(await toggle.getAttribute("aria-expanded"),"false");
+ const collapsed=await measure();
+ assert.ok(Math.abs(collapsed.reading-compact.reading)<2,JSON.stringify({compact,collapsed}));
+ console.log("Tablet dialogue toggle: collapsed initially, expands and collapses without resizing media");
+
 }finally{await tablet.close()}
 
 for(const viewport of [{width:1366,height:768},{width:390,height:844},{width:375,height:667}]){

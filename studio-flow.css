@@ -806,3 +806,15 @@ dialog.vn-full-dialog::backdrop,dialog.studio-game-dialog.vn-full-owner::backdro
  .flow-game.vn-stage:is([data-layout="pc"],[data-layout="auto"]):not(.vn-hide-ui) .vn-main > .vn-scene.vn-has-image > .vn-reading > .vn-prose{background:transparent;padding:2px 0 0}
  .flow-game.vn-stage:is([data-layout="pc"],[data-layout="auto"]):not(.vn-hide-ui) .vn-main > .vn-scene.vn-has-image > .vn-reading .studio-game-story{font-size:clamp(14px,1.4vw,17px);line-height:1.6;overflow-wrap:anywhere}
 }
+
+/* Tablet dialogue is compact by default; expansion changes only overlay, never playback or scene size. */
+.vn-reading-toggle{display:none!important}
+@media (min-width:768px) and (max-width:1366px) and (min-height:500px) and (orientation:landscape) and (any-pointer:coarse){
+ .flow-game.vn-stage:is([data-layout="pc"],[data-layout="auto"]):not(.vn-hide-ui) .vn-main > .vn-scene.vn-has-image > .vn-reading,
+ .flow-game.vn-stage:is([data-layout="pc"],[data-layout="auto"]):not(.vn-hide-ui):is(.vn-full,:fullscreen) .vn-main > .vn-scene.vn-has-image > .vn-reading{max-height:min(20%,110px);min-height:48px;padding:8px 100px 9px 14px;background:linear-gradient(0deg,rgba(10,12,16,.54),rgba(10,12,16,.28));box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;text-shadow:0 1px 3px #000,0 0 7px #000;border-top-color:#dfc18a40}
+ .flow-game.vn-stage:is([data-layout="pc"],[data-layout="auto"]):not(.vn-hide-ui) .vn-main > .vn-scene.vn-has-image.vn-reading-expanded > .vn-reading,
+ .flow-game.vn-stage:is([data-layout="pc"],[data-layout="auto"]):not(.vn-hide-ui):is(.vn-full,:fullscreen) .vn-main > .vn-scene.vn-has-image.vn-reading-expanded > .vn-reading{max-height:66%;padding-bottom:12px;background:linear-gradient(0deg,rgba(10,12,16,.65),rgba(10,12,16,.35))}
+ .flow-game.vn-stage:is([data-layout="pc"],[data-layout="auto"]):not(.vn-hide-ui) .vn-main > .vn-scene.vn-has-image > .vn-reading-toggle{display:inline-flex!important;position:absolute;right:8px;bottom:8px;z-index:7;align-items:center;justify-content:center;min-width:78px;min-height:44px;padding:4px 9px;font-size:13px;color:#f4dfb1;background:#14182099;border:1px solid #dfc18a88;border-radius:7px;touch-action:manipulation}
+ .flow-game.vn-stage:is([data-layout="pc"],[data-layout="auto"]):not(.vn-hide-ui) .vn-main > .vn-scene.vn-has-image > .vn-reading .vn-prose h2{font-size:clamp(17px,1.8vw,23px)!important;margin:0 0 5px;line-height:1.35}
+ .flow-game.vn-stage:is([data-layout="pc"],[data-layout="auto"]):not(.vn-hide-ui) .vn-main > .vn-scene.vn-has-image > .vn-reading > .studio-game-result{background:#1a171d55;box-shadow:none}
+}
