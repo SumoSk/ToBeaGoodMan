@@ -29,3 +29,11 @@ const mid=E.sample();mid.edges[0].play.fail=null;let m=E.startAt(mid,"work",{age
  edge.play.fail={kind:"end"};
  assert.equal(E.pick(graph,E.start(graph),"continue").node,"work");
 }
+
+{
+// Discover only configured people; unlocks, duplicate evidence and negative weights.
+const g=E.sample();g.play.advanced={people:{iris:{name:"อริส",role:"secret",introRole:"เลขา",introBio:"รู้จักกันมานาน",profileUnlocks:{fact:"ข้อมูลใหม่"},authorNotes:"secret",tags:["จีบได้"]},pakin:{name:"ภาคิน",tags:["ผู้ต้องสงสัย"]}},evidenceDefinitions:{a:{name:"A",personWeights:{pakin:3}},b:{name:"B",personWeights:{pakin:-2}}}};
+g.nodes[0].play.characterEvents=[{person:"iris"}];g.edges[0].play.conditions=[];g.edges[0].play.cutscenes={pass:[{type:"story",characterEvents:[{person:"pakin"}]}]};g.nodes[1].play.characterEvents=[{person:"iris",unlock:"fact"}];
+let s=E.start(g);assert.deepEqual(E.characterChanges(g,null,s),[{id:"iris",kind:"new"}]);assert.equal(E.characterProfiles(g,s,[])[0].role,"เลขา");assert.equal(E.characterProfiles(g,s,[])[0].authorNotes,undefined);assert.equal(E.characterProfiles(g,s,[])[0].facts.length,0);
+const next=E.pick(g,s,"continue");assert.deepEqual(E.characterChanges(g,s,next),[{id:"iris",kind:"update"},{id:"pakin",kind:"new"}]);assert.equal(E.characterProfiles(g,next,["a","a","b"])[1].links.length,2);assert.equal(E.characterProfiles(g,next,["a","a","b"])[1].weight,1);assert.equal(E.characterProfiles(g,next,[])[0].facts[0].text,"ข้อมูลใหม่");
+}
