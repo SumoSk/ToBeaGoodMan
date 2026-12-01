@@ -86,6 +86,18 @@ try{
  await stage.locator(".flow-play-answer").first().click();assert.match(await stage.locator(".vn-prose").innerText(),/เนื้อหาฉากใหม่/);console.log("Next-scene routing: retarget existing and create linked scene, original edge metadata intact");
 }finally{await editPage.close()}
 
+await page.setViewportSize({width:390,height:844});
+await page.evaluate(()=>{const g=StudioFlow.sample();g.play.advanced={people:{iris:{name:"อริส",introRole:"เลขา",introBio:"เพื่อนวัยเด็ก",tags:["จีบได้"],profileUnlocks:{secret:"ข้อมูลภายหลัง"}}}};g.edges[0].play.conditions=[];g.edges[0].play.fail=null;g.edges[0].play.cutscenes={pass:[{type:"story",title:"สนามบิน",text:"พบเลขา",characterEvents:[{person:"iris"}]}]};StudioFlowUI.preview(g,"birth")});
+const dossierStage=page.locator(".studio-game-dialog .vn-stage");
+await dossierStage.locator(".flow-play-answer").first().click();
+await dossierStage.locator(".vn-cutscene-dialog[open]").waitFor();assert.equal(await dossierStage.locator(".vn-character-dialog").count(),0);
+await dossierStage.locator(".vn-cutscene-next").click();
+const intro=dossierStage.locator(".vn-character-dialog[open]");await intro.waitFor();assert.match(await intro.innerText(),/อริส/);assert.doesNotMatch(await intro.innerText(),/ข้อมูลภายหลัง/);
+await intro.locator(".vn-character-confirm").click();await intro.waitFor({state:"detached"});
+await dossierStage.locator('[data-character-nav="true"]').click();assert.match(await dossierStage.locator(".vn-dossier-list").innerText(),/อริส/);assert.doesNotMatch(await dossierStage.locator(".vn-dossier-list").innerText(),/ข้อมูลภายหลัง/);
+await dossierStage.locator(".vn-dossier-tabs").getByRole("button",{name:"ผู้ต้องสงสัย",exact:true}).click();assert.match(await dossierStage.locator(".vn-dossier-list").innerText(),/ยังไม่มี/);
+await page.locator(".studio-game-dialog .flow-preview-bar").getByRole("button",{name:"ปิด",exact:true}).click();await page.locator(".studio-game-dialog").waitFor({state:"detached"});
+console.log("Character dossier: cutscene first, then intro, no spoiler and filter passed");
 for(const viewport of [{width:1366,height:768},{width:390,height:844},{width:375,height:667}]){
  await page.setViewportSize(viewport);
  await page.evaluate(()=>{
@@ -132,7 +144,7 @@ for(const viewport of [{width:1366,height:768},{width:390,height:844},{width:375
  assert.ok(bounds.result.bottom<=bounds.question.top+1,"Feedback must precede the question");
  assert.ok(!bounds.overflow,"Player must not overflow horizontally");
  for(const a of bounds.answers){assert.ok(a.top>=bounds.stage.top);assert.ok(a.bottom<=bounds.stage.bottom,JSON.stringify({viewport,bounds}));}
- await stage.locator(".vn-full-toggle").click();
+ const exit=stage.locator(".vn-full-toggle");if(await exit.isVisible())await exit.click();else await stage.locator(".vn-mobile-exit").click();
  await page.locator(".studio-game-dialog .flow-preview-bar").getByRole("button",{name:"ปิด",exact:true}).click();
  await page.locator(".studio-game-dialog").waitFor({state:"detached"});
  console.log("Player viewport passed",viewport);
