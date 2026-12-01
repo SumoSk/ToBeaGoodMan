@@ -821,3 +821,52 @@ dialog.vn-full-dialog::backdrop,dialog.studio-game-dialog.vn-full-owner::backdro
 
 /* Character dossier / discovery popup */
 .vn-dossier-card{align-items:flex-start;gap:12px;min-width:0}.vn-dossier-card .vn-person-info{min-width:0;flex:1;overflow-wrap:anywhere}.vn-person-placeholder{display:grid;place-items:center;flex:0 0 64px;width:64px;height:84px;border-radius:10px;border:1px solid #a99059;background:#29272d;color:#e1c58c;font-size:1.8rem}.vn-dossier-role,.vn-dossier-card small{display:block;line-height:1.45;color:#c7c4bc}.vn-dossier-tags,.vn-dossier-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:7px 0}.vn-dossier-tags span{border:1px solid #8d7855;border-radius:999px;padding:2px 8px;font-size:.75rem;color:#e1c58c}.vn-dossier-list{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}.vn-dossier-list .vn-dossier-card{padding:12px}.vn-dossier-evidence,.vn-dossier-fact{margin:6px 0;color:#dfc18a;font-size:.85rem}.vn-dossier-bio{line-height:1.6;white-space:pre-wrap}.vn-character-dialog{box-sizing:border-box;width:min(92vw,460px);max-height:85dvh;margin:auto;padding:0;border:1px solid #b69b65;border-radius:18px;background:#17171d;color:#f4f0e8;box-shadow:0 18px 70px #000a,0 0 25px #b69b6530;overflow:auto}.vn-character-dialog::backdrop{background:#07070bd9}.vn-character-panel{padding:20px;display:grid;gap:16px}.vn-character-kicker{text-align:center;color:#dfc18a;letter-spacing:.08em;font-weight:700}.vn-character-panel .vn-dossier-card{display:flex;flex-direction:column;align-items:center;background:transparent;border:0;padding:0}.vn-character-panel .vn-portrait{width:132px;height:176px;object-fit:cover;border-radius:12px;max-width:100%;flex:none}.vn-character-panel .vn-person-placeholder{width:132px;height:176px;flex:none}.vn-character-panel .vn-person-info{width:100%}.vn-character-panel .vn-person-info>strong{font-size:1.5rem;color:#e1c58c}.vn-character-confirm{background:#b69b65!important;color:#141414!important;border-radius:10px;padding:12px!important;min-height:44px}.vn-character-pulse{animation:vn-character-pulse .85s ease 2}@keyframes vn-character-pulse{50%{box-shadow:0 0 18px #d5b36c;color:#f5d890}}@media(prefers-reduced-motion:reduce){.vn-character-pulse{animation:none}}
+
+/* Dossier geometry: portrait and meters share a bounded card, independent of media dimensions. */
+.vn-stage .vn-dossier-card,.vn-stage .vn-dossier-card *,.vn-stage .vn-mission,.vn-stage .vn-hud{box-sizing:border-box;min-width:0;max-width:100%}
+.vn-stage .vn-dossier-card{width:100%;grid-template-columns:minmax(0,1fr);grid-auto-rows:auto;align-content:start;align-items:start;overflow:hidden}
+.vn-stage .vn-dossier-card .vn-portrait,.vn-stage .vn-dossier-card .vn-person-placeholder{display:block;justify-self:center;width:min(100%,132px);height:auto;aspect-ratio:3/4;max-height:180px;object-fit:cover;margin:0;flex:none}
+.vn-stage .vn-dossier-card .vn-person-placeholder{display:grid;place-items:center}
+.vn-stage .vn-dossier-card .vn-person-info{width:100%;min-width:0;max-width:100%;align-self:start;display:grid;grid-template-columns:minmax(0,1fr);gap:4px}
+.vn-stage .vn-dossier-card .vn-person-info>strong,.vn-stage .vn-dossier-card .vn-person-info>small{overflow-wrap:anywhere;white-space:normal;line-height:1.35}
+.vn-stage .vn-dossier-card .vn-meter,.vn-stage .vn-mission .vn-meter{width:100%;min-width:0;max-width:100%;margin:3px 0}
+.vn-stage .vn-meter-label,.vn-stage .vn-summary-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 7px;align-items:start;width:100%;min-width:0}
+.vn-stage .vn-meter-label>span,.vn-stage .vn-summary-row>span{min-width:0;white-space:normal;overflow-wrap:anywhere;line-height:1.4}
+.vn-stage .vn-meter-label>strong,.vn-stage .vn-summary-row>strong{min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere;text-align:right}
+.vn-stage .vn-track,.vn-stage .vn-track i{max-width:100%;min-width:0}
+.vn-stage .vn-dossier-list{grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.vn-stage .vn-dossier-list .vn-dossier-card{max-width:100%;margin:0;grid-template-columns:minmax(0,88px) minmax(0,1fr);gap:10px}
+.vn-stage .vn-character-panel{min-width:0;grid-template-columns:minmax(0,1fr)}
+.vn-stage .vn-character-panel .vn-dossier-card{display:flex;flex-direction:column;align-items:center;width:100%;max-width:100%}
+.vn-stage .vn-character-panel .vn-dossier-card .vn-portrait,.vn-stage .vn-character-panel .vn-dossier-card .vn-person-placeholder{width:132px;height:176px;max-width:100%;max-height:176px}
+.vn-stage .vn-character-dialog{max-width:calc(100% - 20px);max-height:85dvh;overflow-x:hidden}
+.vn-stage .vn-dossier-card .vn-dossier-tags{gap:4px;margin:3px 0;flex-wrap:wrap}
+.vn-stage .vn-dossier-card .vn-dossier-tags span{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.vn-stage[data-layout="phone"] .vn-side>.vn-dossier-card{grid-template-columns:minmax(0,44px) minmax(0,1fr);gap:5px;align-items:start}
+.vn-stage[data-layout="phone"] .vn-side>.vn-dossier-card .vn-portrait,.vn-stage[data-layout="phone"] .vn-side>.vn-dossier-card .vn-person-placeholder{width:100%;max-height:65px;height:auto}
+.vn-stage[data-layout="phone"] .vn-side>.vn-dossier-card .vn-person-info{gap:2px}
+.vn-stage[data-layout="phone"] .vn-side>.vn-dossier-card .vn-dossier-tags{display:none}
+@media(max-width:800px) and (orientation:portrait){
+ .flow-game.vn-stage:not([data-layout="pc"]) .vn-side{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;grid-auto-rows:auto}
+ .flow-game.vn-stage:not([data-layout="pc"]) .vn-side>.vn-dossier-card{grid-template-columns:minmax(0,42px) minmax(0,1fr);gap:5px;align-items:start}
+ .flow-game.vn-stage:not([data-layout="pc"]) .vn-side>.vn-dossier-card .vn-portrait,.flow-game.vn-stage:not([data-layout="pc"]) .vn-side>.vn-dossier-card .vn-person-placeholder{width:100%;height:auto;max-height:64px}
+ .flow-game.vn-stage:not([data-layout="pc"]) .vn-side>.vn-dossier-card .vn-person-info{gap:2px}
+ .flow-game.vn-stage:not([data-layout="pc"]) .vn-side>.vn-dossier-card .vn-dossier-tags{display:none}
+ .flow-game.vn-stage:not([data-layout="pc"]) .vn-side>.vn-dossier-card .vn-meter-label{gap:2px}
+ .flow-game.vn-stage:not([data-layout="pc"]) .vn-side>.vn-dossier-card .vn-meter-label strong{font-size:10px}
+ .flow-game.vn-stage:not([data-layout="pc"]) .vn-side>.vn-mission .vn-summary-row{grid-template-columns:minmax(0,1fr);gap:2px}
+}
+.vn-stage .vn-score-flight-layer{position:fixed;inset:0;z-index:999999;pointer-events:none;overflow:visible}
+.vn-stage .vn-score-flight{position:fixed;display:grid;justify-items:center;gap:1px;transform:translate(-50%,-50%);padding:6px 11px;max-width:min(240px,80vw);border:1px solid currentColor;border-radius:10px;background:#161b24f5;box-shadow:0 0 20px currentColor;color:#92e9bc;line-height:1.25;text-align:center;font-variant-numeric:tabular-nums}
+.vn-stage .vn-score-flight small{font-size:11px;white-space:normal;overflow-wrap:anywhere}
+.vn-stage .vn-score-flight strong{font-size:21px;font-weight:750}
+.vn-stage .vn-score-flight.vn-score-down{color:#ff9da6}
+.vn-stage .vn-score-flight.vn-score-state{color:#f1d48e}
+.vn-stage .vn-score-flight.vn-score-state strong{font-size:13px}
+.vn-stage .vn-score-hit-up{animation:vn-score-green .72s ease-out}
+.vn-stage .vn-score-hit-down{animation:vn-score-red .72s ease-out}
+.vn-stage .vn-score-hit-state{animation:vn-score-gold .72s ease-out}
+@keyframes vn-score-green{0%,50%{box-shadow:inset 0 0 0 1px #a2ffd1,0 0 14px #65f1a8;color:#c7ffe0}100%{box-shadow:none}}
+@keyframes vn-score-red{0%,50%{box-shadow:inset 0 0 0 1px #ffa4ad,0 0 14px #ff5b74;color:#ffd0d5}100%{box-shadow:none}}
+@keyframes vn-score-gold{0%,50%{box-shadow:inset 0 0 0 1px #eaca86,0 0 14px #eaca86;color:#ffe6b2}100%{box-shadow:none}}
+@media(prefers-reduced-motion:reduce){.vn-stage :is(.vn-score-hit-up,.vn-score-hit-down,.vn-score-hit-state){animation:none;outline:1px solid currentColor}}

@@ -87,17 +87,17 @@ try{
 }finally{await editPage.close()}
 
 await page.setViewportSize({width:390,height:844});
-await page.evaluate(()=>{const g=StudioFlow.sample();g.play.advanced={people:{iris:{name:"อริส",introRole:"เลขา",introBio:"เพื่อนวัยเด็ก",tags:["จีบได้"],profileUnlocks:{secret:"ข้อมูลภายหลัง"}}}};g.edges[0].play.conditions=[];g.edges[0].play.fail=null;g.edges[0].play.cutscenes={pass:[{type:"story",title:"สนามบิน",text:"พบเลขา",characterEvents:[{person:"iris"}]}]};StudioFlowUI.preview(g,"birth")});
+await page.evaluate(()=>{const g=StudioFlow.sample();g.play.advanced={people:{iris:{name:"อริส",introRole:"เลขา",introBio:"เพื่อนวัยเด็ก",tags:["จีบได้"],profileUnlocks:{secret:"ข้อมูลภายหลัง"}}}};g.edges[0].play.conditions=[];g.edges[0].play.fail=null;g.edges[0].play.cutscenes={pass:[{type:"story",title:"สนามบิน",text:"พบเลขา",characterEvents:[{person:"iris"}]},{type:"story",title:"หลังพบเลขา",text:"เดินไปที่รถ"}]};StudioFlowUI.preview(g,"birth")});
 const dossierStage=page.locator(".studio-game-dialog .vn-stage");
 await dossierStage.locator(".flow-play-answer").first().click();
 await dossierStage.locator(".vn-cutscene-dialog[open]").waitFor();assert.equal(await dossierStage.locator(".vn-character-dialog").count(),0);
 await dossierStage.locator(".vn-cutscene-next").click();
 const intro=dossierStage.locator(".vn-character-dialog[open]");await intro.waitFor();assert.match(await intro.innerText(),/อริส/);assert.doesNotMatch(await intro.innerText(),/ข้อมูลภายหลัง/);
-await intro.locator(".vn-character-confirm").click();await intro.waitFor({state:"detached"});
+await intro.locator(".vn-character-confirm").click();await intro.waitFor({state:"detached"});await dossierStage.locator(".vn-cutscene-dialog[open]").waitFor();assert.match(await dossierStage.locator(".vn-cutscene-dialog[open]").innerText(),/หลังพบเลขา/);await dossierStage.locator(".vn-cutscene-next").click();await dossierStage.locator(".vn-cutscene-dialog").waitFor({state:"detached"});
 await dossierStage.locator('[data-character-nav="true"]').click();assert.match(await dossierStage.locator(".vn-dossier-list").innerText(),/อริส/);assert.doesNotMatch(await dossierStage.locator(".vn-dossier-list").innerText(),/ข้อมูลภายหลัง/);
 await dossierStage.locator(".vn-dossier-tabs").getByRole("button",{name:"ผู้ต้องสงสัย",exact:true}).click();assert.match(await dossierStage.locator(".vn-dossier-list").innerText(),/ยังไม่มี/);
 await page.locator(".studio-game-dialog .flow-preview-bar").getByRole("button",{name:"ปิด",exact:true}).click();await page.locator(".studio-game-dialog").waitFor({state:"detached"});
-console.log("Character dossier: cutscene first, then intro, no spoiler and filter passed");
+console.log("Character dossier: exact cut timing, no spoiler and filter passed");
 for(const viewport of [{width:1366,height:768},{width:390,height:844},{width:375,height:667}]){
  await page.setViewportSize(viewport);
  await page.evaluate(()=>{
