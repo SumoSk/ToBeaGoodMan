@@ -187,4 +187,22 @@ for(const viewport of [{width:1366,height:768},{width:390,height:844},{width:119
 }
 
 
+const energyFixture=await page.evaluate(()=>{const g=StudioFlow.sample();g.title="QA · ทางออกเมื่อพลังงานเหลือน้อย";g.play.workspace="qa_energy_exit";g.play.variables.push({id:"energy_current",name:"พลังงานคงเหลือ",type:"number",initial:100,min:0,max:100});g.play.chapterEnergy={variable:"energy_current",chapters:[{id:"event",name:"งานศพ",budget:100},{id:"rest",name:"กลับบ้าน",budget:100}]};const [birth,work,death]=g.nodes;birth.title="เริ่มสำรวจ";work.title="พบผู้บริหาร";death.title="พักผ่อน";birth.play={kind:"question",chapter:"event",text:"เลือกกิจกรรม",choices:[{id:"spend",label:"สำรวจงาน",energyCost:99,effects:[]},{id:"leave",label:"กลับก่อน",energyCost:0,effects:[]}]};work.play={kind:"question",chapter:"event",text:"ตัดสินใจ",choices:[{id:"talk",label:"สอบถามต่อ",energyCost:5,effects:[]},{id:"reveal",label:"เปิดเผยตัวตน",energyCost:1,effects:[]},{id:"exit",label:"ขอตัวออกจากงาน",energyCost:0,energyFallback:true,effects:[]}]};death.play={kind:"question",end:true,chapter:"rest",text:"ถึงบ้าน",choices:[]};g.nodes.push({...death,id:"lost",title:"Game Over",play:{kind:"question",end:true,failureEnding:true,text:"แพ้",choices:[]}});g.edges=[["birth","spend","work"],["birth","leave","death"],["work","talk","death"],["work","reveal","lost"],["work","exit","death"]].map(([from,choice,to],i)=>({id:"edge"+i,from,to,type:"next",play:{choice,mode:"all",conditions:[],fail:null}}));return g});
+for(const mode of ["public","studio"]){
+ const q=await browser.newPage({viewport:{width:390,height:844}}),errors=[];q.on("pageerror",e=>errors.push(e.message));
+ if(mode==="public"){
+  await q.route("**/rest/v1/studio_published?**",route=>route.fulfill({status:200,headers:{"access-control-allow-origin":"*","access-control-allow-headers":"*"},json:[{project_id:"qa_energy",revision:1,payload:energyFixture}]}));
+  await q.goto("http://127.0.0.1:8765/public-play.html");
+ }else{
+  await q.route("**/energy-test",route=>route.fulfill({contentType:"text/html",body:'<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"></head><body><main id="trial"></main></body></html>'}));
+  await q.goto("http://127.0.0.1:8765/energy-test");
+  await q.addStyleTag({url:"http://127.0.0.1:8765/studio-flow.css"});await q.addScriptTag({url:"http://127.0.0.1:8765/studio-flow.js"});await q.evaluate(()=>{globalThis.StudioDesign={database:()=>({variables:[],mechanisms:[],trial:{}})}});await q.addScriptTag({url:"http://127.0.0.1:8765/studio-flow-ui.js"});
+  await q.evaluate(g=>StudioFlowUI.play(document.getElementById("trial"),{get:()=>g}),energyFixture);await q.getByRole("button",{name:"เริ่มทดลองเล่น",exact:true}).click();
+ }
+ const stage=q.locator(".vn-stage");const spend=stage.getByRole("button",{name:"สำรวจงาน",exact:true});assert.match(await spend.innerText(),/99/);await spend.click();
+ const exit=stage.getByRole("button",{name:"ขอตัวออกจากงาน",exact:true});await exit.waitFor();assert.equal(await exit.isEnabled(),true);assert.equal(await stage.locator(".flow-play-answer").count(),2);assert.equal(await stage.getByRole("button",{name:"เปิดเผยตัวตน",exact:true}).isEnabled(),true);
+ await stage.locator(".vn-score-flight-layer").waitFor({state:"detached"});await exit.click();await stage.locator(".vn-prose").getByText("ถึงบ้าน",{exact:true}).waitFor();assert.match(await stage.locator(".vn-chapter-label").innerText(),/กลับบ้าน/);assert.match(await stage.locator('[data-score-id="energy_current"]').first().innerText(),/100/);assert.deepEqual(errors,[]);await q.close();console.log("Energy exit and new chapter refill browser test passed",mode);
+}
+
+
 }finally{await browser.close()}})().catch(e=>{console.error(e);process.exitCode=1});
