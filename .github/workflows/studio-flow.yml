@@ -18,12 +18,14 @@ jobs:
       - run: node tests/studio-flow.cjs
       - run: node tests/studio-ai.cjs
       - run: npm install --no-save --package-lock=false playwright
-      - run: npx playwright install --with-deps chromium
+      - run: npx playwright install --with-deps chromium webkit
       - name: Start local test server
         run: |
           python3 -m http.server 8765 > /tmp/studio-server.log 2>&1 &
           for i in $(seq 1 30); do curl -fsS http://127.0.0.1:8765/story-map.html >/dev/null && exit 0; sleep 1; done
           cat /tmp/studio-server.log; exit 1
+      - name: Mobile toolbar browser tests (Chromium and WebKit)
+        run: node tests/studio-flow-toolbar.cjs
       - name: Player browser tests
         run: node tests/studio-flow-player.cjs
       - name: AI Workspace browser tests

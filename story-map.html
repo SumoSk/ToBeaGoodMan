@@ -94,6 +94,15 @@ body[data-studio-module]:not([data-studio-module="STORY"]) #compact-work{display
 @media(max-width:650px){#compact-system,#compact-work{min-height:48px}#workspace[data-studio-layout="phone"] .map-pane .viewport{height:clamp(230px,calc(100dvh - 150px),620px)!important}#workspace[data-studio-layout="phone"]>#explorer{max-height:32dvh!important}}
 
 #compact-system{overflow:visible!important}#compact-system #ls-design-nav{flex:1 1 0!important;overflow-x:auto!important;overflow-y:hidden!important;scrollbar-width:none}#compact-system #ls-design-nav::-webkit-scrollbar{display:none}#compact-system .compact-system-actions{margin-left:0}#compact-system #studio-cloud{white-space:nowrap;max-width:112px;overflow:hidden;text-overflow:ellipsis}#compact-system #ls-design-nav:has(#studio-extra-modules[open]){flex-wrap:nowrap!important;overflow-x:auto!important}
+
+/* Native top-layer popovers escape clipping by scrollable toolbar rows (iOS Safari). */
+#compact-system .compact-menu>.menu-pop,#compact-work .compact-menu>.menu-pop{margin:0!important;width:var(--menu-width,max-content)!important;max-width:calc(100vw - 16px)!important;left:var(--menu-left,8px)!important;top:var(--menu-top,45px)!important;right:auto!important;bottom:auto!important}
+@supports selector(:popover-open){
+ #compact-system .compact-menu>.menu-pop[popover]:not(:popover-open),#compact-work .compact-menu>.menu-pop[popover]:not(:popover-open){display:none!important}
+ #compact-system .compact-menu>.menu-pop:popover-open,#compact-work .compact-menu>.menu-pop:popover-open{display:block!important;position:fixed!important}
+}
+@media(max-width:650px){#compact-system .compact-menu>.menu-pop,#compact-work .compact-menu>.menu-pop{min-width:0!important;max-width:calc(100vw - 16px)!important;padding:8px}#compact-system .menu-pop button,#compact-work .menu-pop button,#compact-work .menu-pop select{min-height:44px;font-size:14px}#compact-work #story-section-bar{width:100%;max-width:100%}}
+
 </style></head><body inert><header class="app-top compact-row" id="compact-system"><div class="app-brand"><span class="brand-symbol">⌘</span><h1>Life Story <span>Studio</span></h1></div><nav id="ls-design-nav" class="ls-design-nav" aria-label="เมนูระบบ Studio">
 <details class="menu compact-menu" id="module-menu"><summary><span id='compact-module-label'>เรื่องราว</span> ▾</summary><div class="menu-pop"><button type="button" data-tab="STORY" aria-pressed="true" class="on">เรื่องราว</button><button type="button" data-tab="ENGINE" aria-pressed="false">กลไกเกม</button><button type="button" data-tab="DATABASE" aria-pressed="false">ฐานข้อมูล</button><button type="button" data-tab="AI WORKSPACE" aria-pressed="false">AI Workspace</button></div></details>
 <details class="menu compact-menu" id="file-menu"><summary>ไฟล์ ▾</summary><div class="menu-pop"><button id="import">นำเข้า JSON</button><button id="export">ส่งออกแท็บ JSON</button><button id="backup">สำรองทุกแท็บ</button><button id="reset" class="warn">คืนแม่แบบ</button><a href="index.html">กลับเกม</a></div></details>
@@ -374,12 +383,38 @@ function consume(e){e.preventDefault();e.stopImmediatePropagation()}
 
 /* Native details + fixed, viewport-clamped panels keep the canvas still. */
 function initCompactToolbar(){
- const menus=[...document.querySelectorAll(".compact-menu")],closeAll=(except=null)=>{for(const m of menus)if(m!==except)m.open=false};
- function position(m){if(!m.open)return;const s=m.querySelector(":scope > summary"),p=m.querySelector(":scope > .menu-pop"),r=s.getBoundingClientRect();if(r.right<0||r.left>innerWidth){m.open=false;return}const top=Math.max(4,Math.min(r.bottom+5,innerHeight-90)),maxH=Math.max(80,innerHeight-top-8);m.style.setProperty("--menu-top",top+"px");m.style.setProperty("--menu-height",maxH+"px");const width=Math.min(p.offsetWidth||220,innerWidth-16);m.style.setProperty("--menu-left",Math.max(8,Math.min(r.left,innerWidth-width-8))+"px")}
- $("chapter-menu").addEventListener("change",e=>{if(e.target.tagName==="SELECT")$("chapter-menu").open=false});for(const m of menus){m.addEventListener("toggle",()=>{if(m.open){closeAll(m);position(m)}});m.addEventListener("click",e=>{const b=e.target.closest?.("button,a");if(!b||b.disabled)return;if(m.id==="chapter-menu"&&["+ Chapter","+ บท"].includes(b.textContent.trim())||m.id==="view-menu"&&["minus","plus","zoom"].includes(b.id))return;m.open=false})}
+ const menus=[...document.querySelectorAll(".compact-menu")];
+ const supported=typeof HTMLElement.prototype.showPopover==="function";
+ const panels=new Map(menus.map(m=>[m,m.querySelector(":scope > .menu-pop")]));
+ function hide(m){const p=panels.get(m);if(supported&&p.matches(":popover-open"))p.hidePopover();m.open=false;m.querySelector(":scope > summary").setAttribute("aria-expanded","false")}
+ function closeAll(except=null){for(const m of menus)if(m!==except)hide(m)}
+ function position(m){
+  if(!m.open)return;const s=m.querySelector(":scope > summary"),p=panels.get(m),r=s.getBoundingClientRect(),v=root.visualViewport;
+  const vw=v?.width||root.innerWidth,vh=v?.height||root.innerHeight,left=v?.offsetLeft||0,topOffset=v?.offsetTop||0;
+  const phone=vw<=650,work=$("compact-work"),workBottom=work.getBoundingClientRect().height?work.getBoundingClientRect().bottom:r.bottom;
+  const y=Math.max(topOffset+4,Math.min((phone?Math.max(r.bottom,workBottom):r.bottom)+5,topOffset+vh-90)),maxH=Math.max(80,topOffset+vh-y-8);
+  p.style.setProperty("--menu-top",y+"px");p.style.setProperty("--menu-height",maxH+"px");
+  p.style.setProperty("--menu-width",phone?Math.max(120,vw-16)+"px":"max-content");
+  p.style.setProperty("--menu-left",(phone?left+8:Math.max(left+8,Math.min(r.left,left+vw-Math.min(360,vw-16)-8)))+"px");
+  if(supported&&!p.matches(":popover-open"))p.showPopover();
+  const width=p.getBoundingClientRect().width||Math.min(360,vw-16);
+  p.style.setProperty("--menu-left",(phone?left+8:Math.max(left+8,Math.min(r.left,left+vw-width-8)))+"px");
+ }
+ function show(m){closeAll(m);m.open=true;m.querySelector(":scope > summary").setAttribute("aria-expanded","true");position(m)}
+ for(const m of menus){
+  const p=panels.get(m),s=m.querySelector(":scope > summary");
+  if(supported)p.setAttribute("popover","manual");
+  s.setAttribute("aria-expanded","false");
+  s.addEventListener("click",e=>{e.preventDefault();if(m.open)hide(m);else show(m)});
+  m.addEventListener("toggle",()=>{if(m.open){if(!supported||!p.matches(":popover-open"))show(m)}else hide(m)});
+  m.addEventListener("click",e=>{const b=e.target.closest?.("button,a");if(!b||b.disabled)return;if(m.id==="chapter-menu"&&["+ Chapter","+ บท"].includes(b.textContent.trim())||m.id==="view-menu"&&["minus","plus","zoom"].includes(b.id))return;hide(m)});
+ }
+ $("chapter-menu").addEventListener("change",e=>{if(e.target.tagName==="SELECT")hide($("chapter-menu"))});
  for(const row of [$("compact-system"),$("ls-design-nav"),$("compact-work")])row.addEventListener("scroll",()=>{for(const m of menus)if(m.open)position(m)},{passive:true});
- root.addEventListener("resize",()=>{for(const m of menus)if(m.open)position(m)});
- document.addEventListener("keydown",e=>{if(e.key==="Escape"){const m=menus.find(m=>m.open);if(m){m.open=false;m.querySelector("summary")?.focus()}}});
+ const reposition=()=>{for(const m of menus)if(m.open)position(m)};
+ root.addEventListener("resize",reposition);root.visualViewport?.addEventListener("resize",reposition);root.visualViewport?.addEventListener("scroll",reposition);
+ document.addEventListener("pointerdown",e=>{if(!e.target.closest?.(".compact-menu"))closeAll()},true);
+ document.addEventListener("keydown",e=>{if(e.key==="Escape"){const m=menus.find(m=>m.open);if(m){hide(m);m.querySelector("summary")?.focus()}}});
  const names={STORY:"เรื่องราว",ENGINE:"กลไกเกม",DATABASE:"ฐานข้อมูล","AI WORKSPACE":"AI Workspace","TEST PLAY":"ทดลองเล่น","UI DESIGN":"ออกแบบหน้าตา",PUBLISH:"เผยแพร่",MANUAL:"คู่มือ"};
  const sync=()=>{$("compact-module-label").textContent=names[document.body.dataset.studioModule]||"เรื่องราว";if(document.body.dataset.studioModule!=="STORY")closeAll()};
  new MutationObserver(sync).observe(document.body,{attributes:true,attributeFilter:["data-studio-module"]});sync();
