@@ -160,9 +160,9 @@ for(const viewport of [{width:1366,height:768},{width:390,height:844},{width:375
  if(viewport.width===1366){
   for(const tag of ["img","video"]){
    const cut=await stage.evaluate((s,tag)=>{const d=document.createElement("dialog");d.className="vn-cutscene-dialog";d.innerHTML=`<section class="vn-cutscene-panel"><header class="vn-cutscene-heading">Cutscene</header><${tag} class="vn-cutscene-media vn-scene-image"></${tag}><div class="vn-cutscene-reading">Dialogue</div><footer class="vn-cutscene-footer"><button>Continue</button></footer></section>`;s.append(d);d.showModal();const r=d.getBoundingClientRect(),m=d.querySelector(".vn-cutscene-media"),mr=m.getBoundingClientRect(),b=d.querySelector("button").getBoundingClientRect(),result={width:r.width/innerWidth,height:r.height/innerHeight,mediaHeight:mr.height,fit:getComputedStyle(m).objectFit,buttonVisible:b.bottom<=r.bottom+1};d.close();d.remove();return result},tag);
-   assert.ok(Math.abs(cut.width-1)<.02,JSON.stringify(cut));assert.ok(Math.abs(cut.height-1)<.02,JSON.stringify(cut));assert.ok(cut.mediaHeight>viewport.height*.45,JSON.stringify(cut));assert.equal(cut.fit,"contain");assert.ok(cut.buttonVisible,JSON.stringify(cut));
+   assert.ok(Math.abs(cut.width-.8)<.02,JSON.stringify(cut));assert.ok(Math.abs(cut.height-.8)<.02,JSON.stringify(cut));assert.ok(cut.mediaHeight>viewport.height*.45,JSON.stringify(cut));assert.equal(cut.fit,"contain");assert.ok(cut.buttonVisible,JSON.stringify(cut));
   }
-  console.log("Desktop cutscene: full viewport, image and video, visible continue button passed");
+  console.log("Desktop cutscene: floating 80% viewport, image and video, visible continue button passed");
  }
  await stage.locator(".flow-play-answer").first().click();
  await stage.locator(".studio-game-result").waitFor();
