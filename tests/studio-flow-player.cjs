@@ -77,18 +77,13 @@ try{
  await editPage.evaluate(()=>{const g=StudioFlow.sample();g.edges[0].play.conditions=[];g.edges[0].play.fail=null;globalThis.editGraph=g;globalThis.beforeEdges=JSON.stringify(g.edges);StudioFlowUI.preview(g,"birth",{get:()=>g,edit:fn=>fn()})});
  await editPage.locator(".studio-game-dialog .vn-full-toggle").click();
  const stage=editPage.locator(".vn-stage.vn-full");
- await stage.locator(".vn-live-choice .vn-live-dot").first().click();
- await stage.getByRole("button",{name:"✎ แก้ฉากถัดไป · ทำงาน",exact:true}).click();
- const editor=stage.locator(".vn-live-editor[open]");
- await editor.getByLabel("ชื่อฉาก / คำถาม",{exact:true}).fill("ฉากปลายทางใหม่");
- await editor.getByLabel("ข้อความเรื่องราว / คำถาม",{exact:true}).fill("เนื้อหาปลายทางใหม่");
- await editor.getByRole("button",{name:"บันทึกการแก้ไข",exact:true}).click();
- assert.equal(await editPage.evaluate(()=>editGraph.nodes.find(n=>n.id==="work").title),"ฉากปลายทางใหม่");
- assert.equal(await editPage.evaluate(()=>JSON.stringify(editGraph.edges)===beforeEdges),true);
- assert.match(await stage.locator(".vn-prose").innerText(),/เกิด/);
- await stage.locator(".flow-play-answer").first().click();
- assert.match(await stage.locator(".vn-prose").innerText(),/เนื้อหาปลายทางใหม่/);
- console.log("Live next-scene edit: destination saved, edge unchanged, trial stays until answer selected");
+ async function openRoute(){await stage.locator(".vn-live-choice .vn-live-dot").first().click();await stage.getByRole("button",{name:/↪ แก้ฉากถัดไป/}).click();return stage.locator(".vn-live-editor[open]")}
+ const metadata=await editPage.evaluate(()=>JSON.stringify(editGraph.edges[0].play));
+ let editor=await openRoute();await editor.getByRole("button",{name:"ตาย",exact:true}).click();await editor.getByRole("button",{name:"บันทึกการเชื่อม",exact:true}).click();
+ assert.equal(await editPage.evaluate(()=>editGraph.edges[0].to),"death");assert.equal(await editPage.evaluate(()=>JSON.stringify(editGraph.edges[0].play)),metadata);
+ editor=await openRoute();await editor.getByText("＋ สร้างฉากใหม่และเชื่อม",{exact:true}).click();await editor.getByLabel("ชื่อฉากใหม่",{exact:true}).fill("ฉากใหม่");await editor.getByLabel("เนื้อเรื่อง / คำถาม",{exact:true}).fill("เนื้อหาฉากใหม่");await editor.getByLabel("คำตอบ 1",{exact:true}).fill("เดินหน้าต่อ");await editor.getByRole("button",{name:"สร้างและเชื่อมฉากใหม่",exact:true}).click();
+ assert.equal(await editPage.evaluate(()=>editGraph.nodes.find(n=>n.id===editGraph.edges[0].to).title),"ฉากใหม่");assert.equal(await editPage.evaluate(()=>JSON.stringify(editGraph.edges[0].play)),metadata);assert.equal(await editPage.evaluate(()=>editGraph.nodes.find(n=>n.id==="work").title),"ทำงาน");assert.match(await stage.locator(".vn-prose").innerText(),/เกิด/);
+ await stage.locator(".flow-play-answer").first().click();assert.match(await stage.locator(".vn-prose").innerText(),/เนื้อหาฉากใหม่/);console.log("Next-scene routing: retarget existing and create linked scene, original edge metadata intact");
 }finally{await editPage.close()}
 
 for(const viewport of [{width:1366,height:768},{width:390,height:844},{width:375,height:667}]){
