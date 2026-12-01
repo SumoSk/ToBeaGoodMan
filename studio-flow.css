@@ -870,3 +870,6 @@ dialog.vn-full-dialog::backdrop,dialog.studio-game-dialog.vn-full-owner::backdro
 @keyframes vn-score-red{0%,50%{box-shadow:inset 0 0 0 1px #ffa4ad,0 0 14px #ff5b74;color:#ffd0d5}100%{box-shadow:none}}
 @keyframes vn-score-gold{0%,50%{box-shadow:inset 0 0 0 1px #eaca86,0 0 14px #eaca86;color:#ffe6b2}100%{box-shadow:none}}
 @media(prefers-reduced-motion:reduce){.vn-stage :is(.vn-score-hit-up,.vn-score-hit-down,.vn-score-hit-state){animation:none;outline:1px solid currentColor}}
+
+/* Chapter budget and affordable-choice display. */
+.vn-stage .vn-chapter-label{font-size:11px;line-height:1.35;color:#e2c68a;font-weight:700;overflow-wrap:anywhere;margin-bottom:4px}.vn-stage .vn-energy-cost{font-size:11px;font-weight:700;color:#ebc975;white-space:nowrap;margin-left:auto;flex:none}.vn-stage .flow-play-answer.vn-energy-blocked{opacity:.45;cursor:not-allowed;filter:grayscale(.45)}.vn-stage .flow-play-answer.vn-energy-blocked .vn-energy-cost{color:#ff9da6}.vn-stage .flow-play-answer{min-width:0}.vn-stage .studio-game-choice-text{min-width:0;overflow-wrap:anywhere}
