@@ -10,6 +10,20 @@ await page.evaluate(()=>{globalThis.StudioDesign={database:()=>({variables:[],me
 await page.addScriptTag({url:"http://127.0.0.1:8765/studio-flow-ui.js"});
 
 
+/* Author registry uses actual graph metadata, not a parallel data store. */
+await page.evaluate(()=>{const g=StudioFlow.sample();g.play.advanced={people:{iris:{name:"อริส",introRole:"เลขา"},pakin:{name:"ภาคิน"}},evidenceDefinitions:{letter:{name:"จดหมาย",personWeights:{iris:2}}}};globalThis.registryGraph=g;globalThis.registryApi={get:()=>g,workOwner:()=>g.play.workspace,workspaces:()=>[],edit:fn=>fn()};globalThis.registryHost=document.createElement("section");document.body.append(registryHost);StudioFlowUI.characterTab(registryHost,registryApi)});
+assert.equal(await page.locator(".studio-registry-card").count(),2);
+await page.locator(".studio-registry-card").filter({hasText:"ภาคิน"}).click();await page.getByLabel("ลิงก์ภาพ HTTPS",{exact:true}).fill("https://example.com/pakin.png");await page.getByLabel("ลิงก์ภาพ HTTPS",{exact:true}).press("Tab");
+assert.equal(await page.evaluate(()=>registryGraph.play.advanced.people.pakin.portrait),"https://example.com/pakin.png");
+await page.evaluate(()=>StudioFlowUI.evidenceTab(registryHost,registryApi));
+assert.equal(await page.locator(".studio-registry-card").count(),1);
+await page.getByLabel("ลิงก์ภาพ HTTPS",{exact:true}).fill("https://example.com/letter.png");await page.getByLabel("ลิงก์ภาพ HTTPS",{exact:true}).press("Tab");
+assert.equal(await page.evaluate(()=>registryGraph.play.advanced.evidenceDefinitions.letter.sceneImage),"https://example.com/letter.png");
+assert.equal(await page.evaluate(()=>registryGraph.play.advanced.evidenceDefinitions.letter.personWeights.iris),2);
+await page.getByLabel("รหัสหลักฐานใหม่",{exact:true}).fill("receipt");await page.getByLabel("ชื่อหลักฐานใหม่",{exact:true}).fill("ใบเสร็จ");await page.getByRole("button",{name:"+ สร้างหลักฐาน",exact:true}).click();
+assert.equal(await page.evaluate(()=>registryGraph.play.advanced.evidenceDefinitions.receipt.name),"ใบเสร็จ");
+await page.evaluate(()=>registryHost.remove());console.log("Author character and evidence registry metadata passed");
+
 /* Real desktop preview: the HUD stays to the left, media is uncropped, long text
    scrolls independently, answers remain visible. No touch-layout changes. */
 for(const [width,height] of [[1366,768],[1920,1080],[2560,1440]]){
