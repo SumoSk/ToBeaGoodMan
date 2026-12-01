@@ -151,4 +151,40 @@ for(const viewport of [{width:1366,height:768},{width:390,height:844},{width:375
 }
 console.log("Player: desktop and iPhone viewport choices, result order and real rewards passed");
 
+const sharedFixture=await page.evaluate(()=>{
+ const g=StudioFlow.sample();g.title="THE HIDDEN HEIR — QA";g.play.workspace="qa_public_studio";g.play.variables.push({id:"intelligence",name:"ความฉลาด",type:"number",initial:50,min:0,max:100},{id:"wit",name:"ไหวพริบ",type:"number",initial:50,min:0,max:100},{id:"charm",name:"เสน่ห์",type:"number",initial:50,min:0,max:100},{id:"energy_current",name:"พลังงานคงเหลือ",type:"number",initial:50,min:0,max:100},{id:"public_cash",name:"เงินใช้จ่ายทั่วไป",type:"number",initial:1000000000},{id:"identity_risk",name:"ความเสี่ยงเปิดเผยตัวตน",type:"number",initial:0,min:0,max:100},{id:"evidence",name:"หลักฐานที่ได้",type:"list",initial:[]},{id:"iris_like",name:"อริส · ความชอบ",type:"number",initial:15,min:0,max:100},{id:"iris_bond",name:"อริส · ความผูกพัน",type:"number",initial:30,min:0,max:100},{id:"iris_trust",name:"อริส · ความไว้วางใจ",type:"number",initial:60,min:0,max:100});
+ g.play.advanced={people:{iris:{name:"อริส",age:28,introRole:"เลขาส่วนตัว",introBio:"เพื่อนในวัยเด็ก",tags:["จีบได้"],portrait:"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+j8ZkAAAAASUVORK5CYII=",profileUnlocks:{secret:"ข้อมูลที่ยังไม่เปิดเผย"}}},evidenceDefinitions:{qa:{name:"จดหมายทดสอบ",personWeights:{iris:1}}}};
+ g.nodes[1].play.scenePerson="iris";
+ g.nodes[0].play.choices[0].effects=[{variable:"intelligence",op:"add",value:5},{variable:"iris_like",op:"add",value:3},{variable:"public_cash",op:"add",value:-100},{variable:"evidence",op:"append",value:"qa"}];
+ g.edges[0].play.conditions=[];g.edges[0].play.fail=null;g.edges[0].play.cutscenes={pass:[{type:"story",title:"พบอริส",text:"อริสแนะนำตัว",characterEvents:[{person:"iris"}]},{type:"response",title:"ผลการตัดสินใจ",showScores:true},{type:"story",title:"ขึ้นรถ",text:"ฉากต่อไป"}]};
+ return g
+});
+for(const viewport of [{width:1366,height:768},{width:390,height:844},{width:1194,height:834}]){
+ for(const mode of ["public","studio"]){
+  const q=await browser.newPage({viewport});const errors=[];q.on("pageerror",e=>errors.push(e.message));
+  if(mode==="public"){
+   await q.route("**/rest/v1/studio_published?**",route=>route.fulfill({status:200,headers:{"access-control-allow-origin":"*","access-control-allow-headers":"*"},json:[{project_id:"qa",revision:1,payload:sharedFixture}]}));
+   await q.goto("http://127.0.0.1:8765/public-play.html");
+  }else{
+   await q.goto("http://127.0.0.1:8765/player-test").catch(()=>{});
+   await q.setContent('<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"></head><body><main id="trial"></main></body></html>');
+   await q.addStyleTag({url:"http://127.0.0.1:8765/studio-flow.css"});await q.addScriptTag({url:"http://127.0.0.1:8765/studio-flow.js"});
+   await q.evaluate(()=>{globalThis.StudioDesign={database:()=>({variables:[],mechanisms:[],trial:{}})}});
+   await q.addScriptTag({url:"http://127.0.0.1:8765/studio-flow-ui.js"});
+   await q.evaluate(g=>{StudioFlowUI.play(document.getElementById("trial"),{get:()=>g})},sharedFixture);
+   await q.getByRole("button",{name:"เริ่มทดลองเล่น",exact:true}).click();
+  }
+  const stage=q.locator(".vn-stage");await stage.locator(".flow-play-answer").first().click();
+  await stage.locator(".vn-cutscene-dialog[open]").waitFor();assert.match(await stage.locator(".vn-cutscene-dialog[open]").innerText(),/พบอริส/);await stage.locator(".vn-cutscene-next").click();
+  const card=stage.locator(".vn-character-dialog[open]");await card.waitFor();assert.match(await card.innerText(),/อริส/);assert.doesNotMatch(await card.innerText(),/ข้อมูลที่ยังไม่เปิดเผย/);await card.locator(".vn-character-confirm").click();await card.waitFor({state:"detached"});
+  await stage.locator(".vn-cutscene-dialog[open]").waitFor();assert.match(await stage.locator(".vn-cutscene-dialog[open]").innerText(),/ผลการตัดสินใจ/);await stage.locator(".vn-cutscene-next").click();
+  const flights=stage.locator(".vn-score-flight-layer");await flights.waitFor();assert.equal(await flights.locator('[data-score-id="intelligence"][data-destination="intelligence"]').count(),1);assert.ok(await flights.locator('[data-score-id="iris_like"]').count()===1);await flights.waitFor({state:"detached"});
+  await stage.locator(".vn-cutscene-dialog[open]").waitFor();assert.match(await stage.locator(".vn-cutscene-dialog[open]").innerText(),/ขึ้นรถ/);await stage.locator(".vn-cutscene-next").click();await stage.locator(".vn-cutscene-dialog").waitFor({state:"detached"});
+  await stage.locator('[data-character-nav="true"]').click();const dossier=stage.locator(".vn-dossier-list .vn-dossier-card");await dossier.waitFor();assert.match(await dossier.innerText(),/18%/);assert.doesNotMatch(await dossier.innerText(),/ข้อมูลที่ยังไม่เปิดเผย/);
+  assert.ok(await dossier.evaluate(el=>{const r=el.getBoundingClientRect();return [...el.querySelectorAll(".vn-meter,.vn-track,.vn-person-info")].every(m=>{const b=m.getBoundingClientRect();return b.left>=r.left-1&&b.right<=r.right+1&&b.bottom<=r.bottom+1})}),"Dossier meters must fit inside card");
+  assert.deepEqual(errors,[]);await q.close();console.log("Public/studio player parity",mode,viewport);
+ }
+}
+
+
 }finally{await browser.close()}})().catch(e=>{console.error(e);process.exitCode=1});

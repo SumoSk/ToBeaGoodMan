@@ -2,7 +2,7 @@ name: Studio flow browser
 on:
   push:
     branches: [main]
-    paths: ['studio-flow*.js', 'studio-flow.css', 'studio-design.js', 'story-map.html', 'tests/studio-flow*', '.github/workflows/studio-flow.yml']
+    paths: ['studio-flow*.js', 'studio-flow.css', 'studio-design.js', 'story-map.html', 'public-play.html', 'goodman-cloud.js', 'tests/studio-flow*', '.github/workflows/studio-flow.yml']
   workflow_dispatch:
 permissions:
   contents: read
