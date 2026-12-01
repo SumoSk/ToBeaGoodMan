@@ -27,6 +27,7 @@ jobs:
       - name: Mobile toolbar browser tests (Chromium and WebKit)
         run: node tests/studio-flow-toolbar.cjs
       - name: Player browser tests
+        if: always() && !cancelled()
         run: node tests/studio-flow-player.cjs
       - name: AI Workspace browser tests
         if: always() && !cancelled()
