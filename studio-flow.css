@@ -873,3 +873,84 @@ dialog.vn-full-dialog::backdrop,dialog.studio-game-dialog.vn-full-owner::backdro
 
 /* Chapter budget and affordable-choice display. */
 .vn-stage .vn-chapter-label{font-size:11px;line-height:1.35;color:#e2c68a;font-weight:700;overflow-wrap:anywhere;margin-bottom:4px}.vn-stage .vn-energy-cost{font-size:11px;font-weight:700;color:#ebc975;white-space:nowrap;margin-left:auto;flex:none}.vn-stage .flow-play-answer.vn-energy-blocked{opacity:.45;cursor:not-allowed;filter:grayscale(.45)}.vn-stage .flow-play-answer.vn-energy-blocked .vn-energy-cost{color:#ff9da6}.vn-stage .flow-play-answer{min-width:0}.vn-stage .studio-game-choice-text{min-width:0;overflow-wrap:anywhere}
+
+/* Player HUD V3 — compact status cards, energy cost occupies the former choice-number slot. */
+.vn-stage .vn-answers .flow-play-answer{gap:10px;align-items:center;text-align:left}
+.vn-stage .vn-answers .studio-game-choice-text{font-size:15px!important;line-height:1.45;font-weight:550;flex:1 1 auto;min-width:0;word-break:normal;overflow-wrap:anywhere}
+.vn-stage .vn-answers .vn-energy-cost{display:flex;flex:0 0 auto;flex-direction:column;justify-content:center;align-items:center;gap:1px;min-width:34px;margin:0;padding:3px 7px 3px 0;border-right:1px solid #b79e6666;color:#f1d189;font-variant-numeric:tabular-nums}
+.vn-stage .vn-cost-icon{font-size:13px;line-height:1}.vn-stage .vn-cost-value{font-size:17px;line-height:1.15;font-weight:700}
+.vn-stage .vn-nav-icon,.vn-stage .vn-nav-label{display:inline-block}.vn-stage .vn-nav-icon{margin-right:4px}
+.vn-stage .vn-side-redesign{align-content:start;gap:8px}
+.vn-stage .vn-side-redesign>.vn-hud{gap:5px;padding:6px;border-radius:9px}
+.vn-stage .vn-side-redesign .vn-hud-item{border:1px solid #b89c5c22;border-radius:5px;background:#12182188;padding:6px}
+.vn-stage .vn-side-redesign .vn-hud-item small{font-size:12px;color:#cbd0d8}.vn-stage .vn-side-redesign .vn-hud-item strong{font-size:21px;font-weight:700}
+.vn-stage .vn-status-compact{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 8px;padding:9px;border-radius:9px;align-content:start}
+.vn-stage .vn-status-compact>.vn-chapter-label,.vn-stage .vn-status-compact>.vn-panel-date,.vn-stage .vn-status-compact>.vn-risk{grid-column:1/-1;margin:0}
+.vn-stage .vn-status-compact>.vn-chapter-label{font-size:13px;line-height:1.4;color:#f0d49c;font-weight:700;border-bottom:1px solid #b49c6933;padding-bottom:4px}
+.vn-stage .vn-status-compact>.vn-panel-date{display:block!important;font-size:11px;color:#bac1cb}
+.vn-stage .vn-status-compact .vn-summary-row{display:flex!important;flex-direction:column;align-items:flex-start;gap:2px;margin:0;padding:4px 0;border-top:1px solid #b49c692a}
+.vn-stage .vn-status-compact .vn-summary-row>strong{font-size:13px;text-align:left;overflow-wrap:anywhere}
+.vn-stage .vn-current-compact{gap:8px;border-radius:9px;align-content:start;padding:9px}
+.vn-stage .vn-current-compact .vn-person-info{gap:5px}
+.vn-stage .vn-current-compact .vn-person-info>strong{font-size:15px;color:#ebd099}
+.vn-stage .vn-current-compact .vn-meter-label{font-size:12px;gap:4px}
+.vn-stage .vn-current-compact .vn-meter{margin:1px 0}
+.vn-stage .vn-current-compact .vn-dossier-role{font-size:11px}
+.vn-stage .vn-current-compact .vn-dossier-tags{margin:2px 0}
+.vn-stage .vn-current-compact .vn-dossier-evidence{font-size:11px;margin:2px 0}
+@media(min-width:801px){
+ .flow-game.vn-stage:not([data-layout="phone"]) .vn-side-redesign>.vn-hud{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .flow-game.vn-stage:not([data-layout="phone"]) .vn-side-redesign .vn-hud-item{grid-template-columns:minmax(0,1fr);justify-items:center;gap:3px}
+ .flow-game.vn-stage:not([data-layout="phone"]) .vn-side-redesign .vn-hud-item>span{display:none}
+ .flow-game.vn-stage:not([data-layout="phone"]) .vn-side-redesign .vn-hud-item small{grid-column:1;grid-row:1}
+ .flow-game.vn-stage:not([data-layout="phone"]) .vn-side-redesign .vn-hud-item strong{grid-column:1;grid-row:2}
+ .flow-game.vn-stage:not([data-layout="phone"]) .vn-answers .studio-game-choice-text{font-size:16px!important}
+}
+/* Actual phone and explicit iPhone preview: retain a two-column answer grid. */
+.flow-game.vn-stage[data-layout="phone"] .vn-side-redesign{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-auto-rows:auto;align-items:start;gap:5px;max-height:none!important;overflow:visible!important}
+.flow-game.vn-stage[data-layout="phone"] .vn-side-redesign>.vn-hud{grid-column:1/-1;padding:3px;gap:3px}
+.flow-game.vn-stage[data-layout="phone"] .vn-side-redesign .vn-hud-item{padding:4px 1px}
+.flow-game.vn-stage[data-layout="phone"] .vn-side-redesign .vn-hud-item small{font-size:10px}.flow-game.vn-stage[data-layout="phone"] .vn-side-redesign .vn-hud-item strong{font-size:17px}
+.flow-game.vn-stage[data-layout="phone"] .vn-side-redesign>.vn-status-compact{grid-column:1;gap:3px 5px;padding:5px 6px}
+.flow-game.vn-stage[data-layout="phone"] .vn-side-redesign:not(:has(>.vn-current-compact))>.vn-status-compact{grid-column:1/-1}
+.flow-game.vn-stage[data-layout="phone"] .vn-status-compact>.vn-chapter-label{font-size:11px;padding-bottom:2px}
+.flow-game.vn-stage[data-layout="phone"] .vn-status-compact .vn-summary-row>strong{font-size:11px}
+.flow-game.vn-stage[data-layout="phone"] .vn-side-redesign>.vn-current-compact{grid-column:2;display:block!important;padding:5px 6px}
+.flow-game.vn-stage[data-layout="phone"] .vn-side-redesign>.vn-current-compact>:is(.vn-portrait,.vn-person-placeholder),.flow-game.vn-stage[data-layout="phone"] .vn-current-compact :is(.vn-dossier-role,.vn-dossier-tags){display:none!important}
+.flow-game.vn-stage[data-layout="phone"] .vn-current-compact .vn-person-info{gap:2px}
+.flow-game.vn-stage[data-layout="phone"] .vn-current-compact .vn-person-info>strong{font-size:13px;margin:0}
+.flow-game.vn-stage[data-layout="phone"] .vn-current-compact .vn-meter-label{font-size:11px}
+.flow-game.vn-stage[data-layout="phone"] .vn-answers .studio-game-choice-text{font-size:13px!important;line-height:1.4}
+.flow-game.vn-stage[data-layout="phone"] .vn-answers .vn-energy-cost{min-width:26px;padding:2px 5px 2px 0}
+.flow-game.vn-stage[data-layout="phone"] .vn-cost-value{font-size:14px}.flow-game.vn-stage[data-layout="phone"] .vn-cost-icon{font-size:11px}
+.flow-game.vn-stage[data-layout="phone"] .vn-answers .flow-play-answer{gap:6px;min-height:48px}
+.flow-game.vn-stage[data-layout="phone"] .vn-nav button{min-height:54px!important;font-size:12px!important;line-height:1.15;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3px;padding:4px 1px!important}
+.flow-game.vn-stage[data-layout="phone"] .vn-nav .vn-nav-icon{font-size:17px;margin:0}
+.flow-game.vn-stage[data-layout="phone"] .vn-nav :is(.vn-live-back,.vn-mobile-exit){min-height:54px!important;font-size:12px!important;flex-direction:column!important;gap:2px}
+.flow-game.vn-stage[data-layout="phone"] .vn-nav .vn-mobile-exit{font-size:23px!important}
+@media(max-width:600px){
+ .flow-game.vn-stage:not([data-layout="pc"]) .vn-side-redesign{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-auto-rows:auto;align-items:start;gap:5px;max-height:none!important;overflow:visible!important}
+ .flow-game.vn-stage:not([data-layout="pc"]) .vn-side-redesign>.vn-hud{grid-column:1/-1;padding:3px;gap:3px}
+ .flow-game.vn-stage:not([data-layout="pc"]) .vn-side-redesign .vn-hud-item{padding:4px 1px}
+ .flow-game.vn-stage:not([data-layout="pc"]) .vn-side-redesign .vn-hud-item small{font-size:10px}.flow-game.vn-stage:not([data-layout="pc"]) .vn-side-redesign .vn-hud-item strong{font-size:17px}
+ .flow-game.vn-stage:not([data-layout="pc"]) .vn-side-redesign>.vn-status-compact{grid-column:1;gap:3px 5px;padding:5px 6px}
+ .flow-game.vn-stage:not([data-layout="pc"]) .vn-side-redesign:not(:has(>.vn-current-compact))>.vn-status-compact{grid-column:1/-1}
+ .flow-game.vn-stage:not([data-layout="pc"]) .vn-status-compact>.vn-chapter-label{font-size:11px;padding-bottom:2px}
+ .flow-game.vn-stage:not([data-layout="pc"]) .vn-status-compact .vn-summary-row>strong{font-size:11px}
+ .flow-game.vn-stage:not([data-layout="pc"]) .vn-side-redesign>.vn-current-compact{grid-column:2;display:block!important;padding:5px 6px}
+ .flow-game.vn-stage:not([data-layout="pc"]) .vn-side-redesign>.vn-current-compact>:is(.vn-portrait,.vn-person-placeholder),.flow-game.vn-stage:not([data-layout="pc"]) .vn-current-compact :is(.vn-dossier-role,.vn-dossier-tags){display:none!important}
+ .flow-game.vn-stage:not([data-layout="pc"]) .vn-current-compact .vn-person-info{gap:2px}
+ .flow-game.vn-stage:not([data-layout="pc"]) .vn-current-compact .vn-person-info>strong{font-size:13px;margin:0}
+ .flow-game.vn-stage:not([data-layout="pc"]) .vn-current-compact .vn-meter-label{font-size:11px}
+ .flow-game.vn-stage:not([data-layout="pc"]) .vn-answers .studio-game-choice-text{font-size:13px!important;line-height:1.4}
+ .flow-game.vn-stage:not([data-layout="pc"]) .vn-answers .vn-energy-cost{min-width:26px;padding:2px 5px 2px 0}
+ .flow-game.vn-stage:not([data-layout="pc"]) .vn-cost-value{font-size:14px}.flow-game.vn-stage:not([data-layout="pc"]) .vn-cost-icon{font-size:11px}
+ .flow-game.vn-stage:not([data-layout="pc"]) .vn-answers .flow-play-answer{gap:6px;min-height:48px}
+ .flow-game.vn-stage:not([data-layout="pc"]) .vn-nav button{min-height:54px!important;font-size:12px!important;line-height:1.15;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3px;padding:4px 1px!important}
+ .flow-game.vn-stage:not([data-layout="pc"]) .vn-nav .vn-nav-icon{font-size:17px;margin:0}
+ .flow-game.vn-stage:not([data-layout="pc"]) .vn-nav :is(.vn-live-back,.vn-mobile-exit){min-height:54px!important;font-size:12px!important;flex-direction:column!important;gap:2px}
+ .flow-game.vn-stage:not([data-layout="pc"]) .vn-nav .vn-mobile-exit{font-size:23px!important}
+}
+/* Empty result strip should not consume a full row; keep live-edit dot accessible. */
+.vn-stage .studio-game-result:not(:has(.vn-result-dialogue,.studio-game-score-changes)){min-height:0;padding:0!important;border:0;background:transparent;box-shadow:none}
+.vn-stage.vn-live-creator:is(.vn-full,:fullscreen) .studio-game-result:has(>.vn-live-dot):not(:has(.vn-result-dialogue,.studio-game-score-changes)){min-height:30px;padding:0!important}
