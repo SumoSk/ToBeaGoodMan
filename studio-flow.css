@@ -753,3 +753,15 @@ dialog.vn-full-dialog::backdrop,dialog.studio-game-dialog.vn-full-owner::backdro
 @media(max-width:1024px){.vn-cutscene-dialog{width:86vw}}
 @media(max-width:600px){.vn-cutscene-dialog{width:92vw;max-height:87dvh;border-radius:13px}.vn-cutscene-panel{padding:10px;gap:8px}.vn-cutscene-heading{padding:0 0 3px}.vn-cutscene-heading h2{font-size:17px}.vn-cutscene-media,.vn-video-clean.vn-cutscene-media{max-height:40dvh;border-radius:7px}.vn-cutscene-reading{padding:9px;gap:5px}.vn-cutscene-text{font-size:14px;line-height:1.55}.vn-cutscene-next{min-height:40px;width:100%}.vn-cutscene-dialog::backdrop{box-shadow:inset 0 0 32px rgba(var(--cs-rgb),var(--cs-edge))}}
 @media(prefers-reduced-motion:reduce){.vn-cutscene-dialog[open]{animation:none!important}}
+
+/* Tap the answer text to edit it or open its cutscenes; keep the wire handle separate. */
+.flow-node .flow-answer-cut-count{flex:0 0 auto;white-space:nowrap;color:#e7c583;font-size:11px;line-height:1.1;align-self:center;padding:3px 4px;border:1px solid #a58a5c66;border-radius:5px;background:#282820}
+.flow-choice-shortcut{max-width:min(720px,94vw);width:min(720px,94vw);max-height:87dvh}
+.flow-choice-action-menu{width:min(410px,92vw)}
+.flow-choice-action-menu .vn-live-fields{display:flex;flex-direction:column;gap:9px}
+.flow-choice-action-label{display:block;line-height:1.55;overflow-wrap:anywhere;font-size:16px;color:#e9d9b5}
+.flow-choice-action-menu .vn-live-fields button{width:100%;min-height:44px;text-align:left;padding:10px 12px}
+.flow-choice-cutscene-group{display:flex;flex-direction:column;gap:6px;border-top:1px solid #415366;padding-top:8px}
+.flow-cutscene-action{border-color:#9a8056!important;color:#f1d7a0!important;background:#3c3429!important}
+.flow-choice-shortcut .flow-field input[type=checkbox]{width:auto;min-width:0;margin-right:8px}
+@media(pointer:coarse){.flow-choice-action-menu .vn-live-fields button{min-height:48px}}
