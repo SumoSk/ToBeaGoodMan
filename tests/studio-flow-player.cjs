@@ -65,6 +65,32 @@ try{
 
 }finally{await tablet.close()}
 
+
+const editPage=await browser.newPage({viewport:{width:1194,height:834}});
+try{
+ await editPage.route("**/next-scene-test",route=>route.fulfill({contentType:"text/html; charset=utf-8",body:"<!doctype html><html><body></body></html>"}));
+ await editPage.goto("http://127.0.0.1:8765/next-scene-test");
+ await editPage.addStyleTag({url:"http://127.0.0.1:8765/studio-flow.css"});
+ await editPage.addScriptTag({url:"http://127.0.0.1:8765/studio-flow.js"});
+ await editPage.evaluate(()=>{globalThis.StudioDesign={database:()=>({variables:[],mechanisms:[],trial:{}})}});
+ await editPage.addScriptTag({url:"http://127.0.0.1:8765/studio-flow-ui.js"});
+ await editPage.evaluate(()=>{const g=StudioFlow.sample();g.edges[0].play.conditions=[];g.edges[0].play.fail=null;globalThis.editGraph=g;globalThis.beforeEdges=JSON.stringify(g.edges);StudioFlowUI.preview(g,"birth",{get:()=>g,edit:fn=>fn()})});
+ await editPage.locator(".studio-game-dialog .vn-full-toggle").click();
+ const stage=editPage.locator(".vn-stage.vn-full");
+ await stage.locator(".vn-live-choice .vn-live-dot").first().click();
+ await stage.getByRole("button",{name:"✎ แก้ฉากถัดไป · ทำงาน",exact:true}).click();
+ const editor=stage.locator(".vn-live-editor[open]");
+ await editor.getByLabel("ชื่อฉาก / คำถาม",{exact:true}).fill("ฉากปลายทางใหม่");
+ await editor.getByLabel("ข้อความเรื่องราว / คำถาม",{exact:true}).fill("เนื้อหาปลายทางใหม่");
+ await editor.getByRole("button",{name:"บันทึกการแก้ไข",exact:true}).click();
+ assert.equal(await editPage.evaluate(()=>editGraph.nodes.find(n=>n.id==="work").title),"ฉากปลายทางใหม่");
+ assert.equal(await editPage.evaluate(()=>JSON.stringify(editGraph.edges)===beforeEdges),true);
+ assert.match(await stage.locator(".vn-prose").innerText(),/เกิด/);
+ await stage.locator(".flow-play-answer").first().click();
+ assert.match(await stage.locator(".vn-prose").innerText(),/เนื้อหาปลายทางใหม่/);
+ console.log("Live next-scene edit: destination saved, edge unchanged, trial stays until answer selected");
+}finally{await editPage.close()}
+
 for(const viewport of [{width:1366,height:768},{width:390,height:844},{width:375,height:667}]){
  await page.setViewportSize(viewport);
  await page.evaluate(()=>{
