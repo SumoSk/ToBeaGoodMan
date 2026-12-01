@@ -1053,3 +1053,65 @@ dialog.vn-full-dialog::backdrop,dialog.studio-game-dialog.vn-full-owner::backdro
 .flow-game.vn-stage[data-layout="phone"] .vn-current-meters{gap:3px}
 @media(max-width:600px){.flow-game.vn-stage:not([data-layout="pc"]) .vn-current-head>.vn-portrait,.flow-game.vn-stage:not([data-layout="pc"]) .vn-current-head>.vn-person-placeholder,.flow-game.vn-stage:not([data-layout="pc"]) .vn-current-head .vn-dossier-role{display:none!important}.flow-game.vn-stage:not([data-layout="pc"]) .vn-current-head .vn-current-identity>strong{font-size:13px}.flow-game.vn-stage:not([data-layout="pc"]) .vn-current-meters{gap:3px}}
 @media(prefers-reduced-motion:reduce){.vn-stage .vn-side-redesign :is(.vn-track>i,.vn-hud-item){transition:none!important}}
+
+/* Landscape compact HUD V6. No controls moved into the sidebar.
+   Preserve the existing portrait / iPhone layout and the cinematic effects. */
+@media (min-width:768px) and (min-height:500px) and (orientation:landscape){
+ @container (min-width:751px){
+ .flow-game.vn-stage:not([data-layout="phone"]):not(.vn-hide-ui)>.studio-game-mast,
+ .flow-game.vn-stage:not([data-layout="phone"]):is(.vn-full,:fullscreen):not(.vn-hide-ui)>.studio-game-mast{
+  display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:6px;min-height:28px;padding:0 0 3px;margin:0;border-bottom:1px solid #8c785266
+ }
+ .flow-game.vn-stage:not([data-layout="phone"]):not(.vn-hide-ui) .studio-game-mast>.studio-game-brand{
+  display:block;flex:1 1 auto;min-width:0;font-size:14px!important;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis
+ }
+ .flow-game.vn-stage:not([data-layout="phone"]):not(.vn-hide-ui) .studio-game-mast>.studio-game-meta{
+  order:1;display:flex;gap:5px;align-items:center;flex:0 1 auto;min-width:0;margin:0;padding:0;border:0;background:none;color:#d3c39f;font-size:11px;line-height:1.25
+ }
+ .flow-game.vn-stage:not([data-layout="phone"]):not(.vn-hide-ui):has(>.vn-body:not([hidden]) .vn-status-compact>.vn-panel-date) .studio-game-mast>.studio-game-meta>span:first-child{display:none}
+ .flow-game.vn-stage:not([data-layout="phone"]):not(.vn-hide-ui) .studio-game-mast>.vn-controls{order:2;position:static;flex:0 0 auto;margin:0;gap:4px}
+ .flow-game.vn-stage:not([data-layout="phone"]):not(.vn-hide-ui) .studio-game-mast .vn-full-toggle{
+  position:static;inset:auto;width:auto;min-width:28px;height:28px;min-height:28px;padding:2px 6px;font-size:13px;line-height:1
+ }
+ .flow-game.vn-stage:not([data-layout="phone"]):not(.vn-hide-ui) .studio-game-mast .vn-controls select{min-height:28px;height:28px;padding:2px 5px;font-size:11px}
+ .flow-game.vn-stage:not([data-layout="phone"]):not(.vn-hide-ui)>.vn-body,
+ .flow-game.vn-stage:not([data-layout="phone"]):is(.vn-full,:fullscreen):not(.vn-hide-ui)>.vn-body{
+  display:grid;grid-template-columns:clamp(185px,17.5vw,248px) minmax(0,1fr);gap:7px;align-items:stretch
+ }
+ .flow-game.vn-stage:not([data-layout="phone"]):not(.vn-hide-ui)>.vn-body[hidden]{display:none!important}
+ .flow-game.vn-stage:not([data-layout="phone"]):not(.vn-hide-ui) .vn-side-redesign{gap:5px;padding:0;align-content:start;align-items:stretch;min-width:0;overflow-y:auto;scrollbar-width:thin}
+ .flow-game.vn-stage:not([data-layout="phone"]) .vn-side-redesign>.vn-hud{display:grid;grid-template-columns:minmax(0,1fr);gap:0;padding:4px 7px;min-height:0;border-radius:7px}
+ .flow-game.vn-stage:not([data-layout="phone"]) .vn-side-redesign .vn-hud-item{
+  display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto;align-items:center;justify-items:stretch;gap:4px;min-height:0;padding:3px 4px;border:0;border-radius:0;border-bottom:1px solid #b49c6922;background:transparent;box-shadow:none
+ }
+ .flow-game.vn-stage:not([data-layout="phone"]) .vn-side-redesign .vn-hud-item:last-child{border-bottom:0}
+ .flow-game.vn-stage:not([data-layout="phone"]) .vn-side-redesign .vn-hud-item>span{display:none}
+ .flow-game.vn-stage:not([data-layout="phone"]) .vn-side-redesign .vn-hud-item small{grid-column:1;grid-row:1;position:static;clip-path:none;width:auto;height:auto;overflow:visible;font-size:12px;line-height:1.35;white-space:normal;color:#d0d5de}
+ .flow-game.vn-stage:not([data-layout="phone"]) .vn-side-redesign .vn-hud-item strong{grid-column:2;grid-row:1;justify-self:end;text-align:right;font-size:16px;line-height:1.25;font-weight:700;white-space:nowrap;text-shadow:0 0 8px #d3b47733}
+ .flow-game.vn-stage:not([data-layout="phone"]) .vn-side-redesign>.vn-status-compact{display:grid;grid-template-columns:minmax(0,1fr);gap:3px;padding:6px 8px;border-radius:7px}
+ .flow-game.vn-stage:not([data-layout="phone"]) .vn-status-compact>.vn-chapter-label{font-size:12px;line-height:1.35;padding-bottom:3px;margin:0}
+ .flow-game.vn-stage:not([data-layout="phone"]) .vn-status-compact>.vn-panel-date{font-size:11px;line-height:1.3;margin:0}
+ .flow-game.vn-stage:not([data-layout="phone"]) .vn-status-compact .vn-summary-row{display:flex!important;flex-direction:row;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 5px;padding:3px 0 0;margin:0;font-size:11px;line-height:1.3}
+ .flow-game.vn-stage:not([data-layout="phone"]) .vn-status-compact .vn-summary-row>strong{font-size:12px;line-height:1.3;max-width:100%;overflow-wrap:anywhere}
+ .flow-game.vn-stage:not([data-layout="phone"]) .vn-status-compact>.vn-summary-cash{display:flex!important;flex-direction:column;align-items:flex-start;gap:1px}
+ .flow-game.vn-stage:not([data-layout="phone"]) .vn-status-compact>.vn-summary-cash>strong{font-size:13px}
+ .flow-game.vn-stage:not([data-layout="phone"]) .vn-side-redesign>.vn-current-compact{padding:6px 8px;gap:5px;border-radius:7px}
+ .flow-game.vn-stage:not([data-layout="phone"]) .vn-current-head{gap:6px}
+ .flow-game.vn-stage:not([data-layout="phone"]) .vn-current-head>:is(.vn-portrait,.vn-person-placeholder){flex:0 0 28px;width:28px!important;height:28px!important;max-width:28px!important;max-height:28px!important;border-radius:6px;font-size:14px}
+ .flow-game.vn-stage:not([data-layout="phone"]) .vn-current-identity>strong{font-size:13px;line-height:1.3}
+ .flow-game.vn-stage:not([data-layout="phone"]) .vn-current-compact :is(.vn-dossier-role,.vn-dossier-tags,.vn-dossier-evidence){display:none!important}
+ .flow-game.vn-stage:not([data-layout="phone"]) .vn-current-meters{gap:4px}
+ .flow-game.vn-stage:not([data-layout="phone"]) .vn-side-redesign .vn-meter-label{font-size:11px;line-height:1.3}
+ .flow-game.vn-stage:not([data-layout="phone"]) .vn-side-redesign .vn-track{height:6px;margin-top:2px}
+ .flow-game.vn-stage:not([data-layout="phone"]):not(.vn-hide-ui) .vn-main{gap:7px}
+ }
+}
+/* Tight fullscreen margins only for landscape play, not portrait phone. */
+@media (min-width:768px) and (min-height:500px) and (orientation:landscape){
+ .flow-game.vn-stage:is(.vn-full,:fullscreen):not([data-layout="phone"]):not(.vn-hide-ui){padding:max(4px,env(safe-area-inset-top)) max(6px,env(safe-area-inset-right)) max(5px,env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left));gap:5px}
+}
+@media (min-width:768px) and (min-height:500px) and (orientation:landscape) and (any-pointer:coarse){
+ @container (min-width:751px){
+ .flow-game.vn-stage:not([data-layout="phone"]):not(.vn-hide-ui) .studio-game-mast .vn-full-toggle{min-height:36px;min-width:36px;height:36px;font-size:16px}
+ }
+}
