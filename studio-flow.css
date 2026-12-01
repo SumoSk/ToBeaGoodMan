@@ -782,3 +782,14 @@ dialog.vn-full-dialog::backdrop,dialog.studio-game-dialog.vn-full-owner::backdro
  }
 }
 @media(min-width:801px) and (orientation:landscape){.vn-cutscene-media,.vn-video-clean.vn-cutscene-media{object-fit:contain}}
+
+/* Desktop cinematic cutscene: 80% viewport, independent of main scene image sizing. */
+@media (min-width:801px) and (min-height:550px) and (orientation:landscape){
+ .flow-game.vn-stage:not([data-layout="phone"]) .vn-cutscene-dialog{width:80vw;max-width:80vw;max-height:80dvh;box-sizing:border-box}
+ .flow-game.vn-stage:not([data-layout="phone"]) .vn-cutscene-dialog:has(.vn-cutscene-media){height:80dvh;overflow:auto}
+ .flow-game.vn-stage:not([data-layout="phone"]) .vn-cutscene-dialog:has(.vn-cutscene-media) .vn-cutscene-panel{height:100%;min-height:0;box-sizing:border-box;display:flex;gap:12px;padding:clamp(12px,1.5vw,24px);overflow:auto}
+ .flow-game.vn-stage:not([data-layout="phone"]) .vn-cutscene-dialog .vn-cutscene-panel > .vn-cutscene-media.vn-scene-image{position:static;inset:auto;display:block;box-sizing:border-box;width:100%;height:0;min-height:clamp(140px,24dvh,240px);max-height:none;aspect-ratio:auto;flex:1 1 0;align-self:stretch;object-fit:contain;object-position:center;background:#101319;margin:0;border-radius:10px}
+ .flow-game.vn-stage:not([data-layout="phone"]) .vn-cutscene-dialog :is(.vn-cutscene-heading,.vn-cutscene-footer,.vn-cutscene-live-tools){flex:0 0 auto}
+ .flow-game.vn-stage:not([data-layout="phone"]) .vn-cutscene-dialog .vn-cutscene-reading{flex:0 0 auto;max-height:24dvh;overflow:auto}
+ .flow-game.vn-stage:not([data-layout="phone"]) .vn-cutscene-dialog .vn-cutscene-next{min-height:44px;min-width:min(280px,100%)}
+}

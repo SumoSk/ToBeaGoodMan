@@ -32,6 +32,13 @@ for(const viewport of [{width:1366,height:768},{width:390,height:844},{width:375
  });
  await page.locator(".studio-game-dialog .vn-full-toggle").click();
  const stage=page.locator(".vn-stage.vn-full");
+ if(viewport.width===1366){
+  for(const tag of ["img","video"]){
+   const cut=await stage.evaluate((s,tag)=>{const d=document.createElement("dialog");d.className="vn-cutscene-dialog";d.innerHTML=`<section class="vn-cutscene-panel"><header class="vn-cutscene-heading">Cutscene</header><${tag} class="vn-cutscene-media vn-scene-image"></${tag}><div class="vn-cutscene-reading">Dialogue</div><footer class="vn-cutscene-footer"><button>Continue</button></footer></section>`;s.append(d);d.showModal();const r=d.getBoundingClientRect(),m=d.querySelector(".vn-cutscene-media"),mr=m.getBoundingClientRect(),b=d.querySelector("button").getBoundingClientRect(),result={width:r.width/innerWidth,height:r.height/innerHeight,mediaHeight:mr.height,fit:getComputedStyle(m).objectFit,buttonVisible:b.bottom<=r.bottom+1};d.close();d.remove();return result},tag);
+   assert.ok(Math.abs(cut.width-.8)<.02,JSON.stringify(cut));assert.ok(Math.abs(cut.height-.8)<.02,JSON.stringify(cut));assert.ok(cut.mediaHeight>viewport.height*.45,JSON.stringify(cut));assert.equal(cut.fit,"contain");assert.ok(cut.buttonVisible,JSON.stringify(cut));
+  }
+  console.log("Desktop cutscene: 80% viewport, image and video, visible continue button passed");
+ }
  await stage.locator(".flow-play-answer").first().click();
  await stage.locator(".studio-game-result").waitFor();
  const reward=stage.locator(".studio-game-result");
@@ -41,9 +48,9 @@ for(const viewport of [{width:1366,height:768},{width:390,height:844},{width:375
  assert.equal(await reward.locator(".studio-game-score-changes").isVisible(),true);
  const bounds=await stage.evaluate(s=>{
   const rect=x=>{const r=x.getBoundingClientRect();return {top:r.top,bottom:r.bottom,left:r.left,right:r.right}};
-  return {stage:rect(s),result:rect(s.querySelector(".studio-game-result")),scene:rect(s.querySelector(".vn-scene")),answers:[...s.querySelectorAll(".flow-play-answer")].map(rect),overflow:s.scrollWidth>s.clientWidth+1};
+  return {stage:rect(s),result:rect(s.querySelector(".studio-game-result")),scene:rect(s.querySelector(".vn-scene")),question:rect(s.querySelector(".vn-prose")),answers:[...s.querySelectorAll(".flow-play-answer")].map(rect),overflow:s.scrollWidth>s.clientWidth+1};
  });
- assert.ok(bounds.result.bottom<=bounds.scene.top+1,"Feedback must precede the question");
+ assert.ok(bounds.result.bottom<=bounds.question.top+1,"Feedback must precede the question");
  assert.ok(!bounds.overflow,"Player must not overflow horizontally");
  for(const a of bounds.answers){assert.ok(a.top>=bounds.stage.top);assert.ok(a.bottom<=bounds.stage.bottom,JSON.stringify({viewport,bounds}));}
  await stage.locator(".vn-full-toggle").click();
