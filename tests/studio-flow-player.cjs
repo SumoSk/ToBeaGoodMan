@@ -8,6 +8,34 @@ await page.addStyleTag({url:"http://127.0.0.1:8765/studio-flow.css"});
 await page.addScriptTag({url:"http://127.0.0.1:8765/studio-flow.js"});
 await page.evaluate(()=>{globalThis.StudioDesign={database:()=>({variables:[],mechanisms:[],trial:{}})}});
 await page.addScriptTag({url:"http://127.0.0.1:8765/studio-flow-ui.js"});
+
+const tablet=await browser.newContext({viewport:{width:1194,height:834},hasTouch:true,isMobile:true,deviceScaleFactor:2});
+try{
+ const tp=await tablet.newPage();
+ await tp.route("**/tablet-overlay-test",route=>route.fulfill({contentType:"text/html; charset=utf-8",body:'<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"></head><body style="margin:0"><main class="flow-game vn-stage" data-layout="auto" style="box-sizing:border-box"><div class="vn-body" style="display:flex"><div class="vn-main" style="width:100%"><article class="vn-scene vn-has-image"><img class="vn-scene-image"><div class="vn-reading"><div class="vn-prose"><p class="studio-game-story">Short text</p></div></div></article><div class="vn-answers"><button>Next</button></div></div></div><nav class="vn-nav"><button>Story</button></nav></main></body></html>'}));
+ await tp.goto("http://127.0.0.1:8765/tablet-overlay-test");
+ await tp.addStyleTag({url:"http://127.0.0.1:8765/studio-flow.css"});
+ assert.equal(await tp.evaluate(()=>matchMedia("(any-pointer:coarse)").matches),true);
+ for(const full of [false,true]){
+  await tp.locator(".vn-stage").evaluate((e,v)=>e.classList.toggle("vn-full",v),full);
+  for(const tag of ["img","video"]){
+   const metrics=await tp.locator(".vn-scene").evaluate((scene,tag)=>{
+    const old=scene.querySelector(".vn-scene-image"),media=document.createElement(tag);media.className="vn-scene-image";old.replaceWith(media);
+    const reading=scene.querySelector(".vn-reading"),story=reading.querySelector(".studio-game-story");
+    story.textContent="Short text";const shortHeight=media.getBoundingClientRect().height;
+    story.textContent=Array(60).fill("Long dialogue to scroll without resizing the image or video.").join("\n\n");
+    const a=media.getBoundingClientRect(),b=reading.getBoundingClientRect(),s=scene.getBoundingClientRect();
+    reading.scrollTop=reading.scrollHeight;
+    return {shortHeight,longHeight:a.height,sceneHeight:s.height,overlayHeight:b.height,fit:getComputedStyle(media).objectFit,position:getComputedStyle(reading).position,scrollTop:reading.scrollTop,bottomGap:s.bottom-b.bottom};
+   },tag);
+   assert.ok(metrics.longHeight>300,JSON.stringify(metrics));assert.ok(Math.abs(metrics.shortHeight-metrics.longHeight)<2,JSON.stringify(metrics));assert.equal(metrics.fit,"contain");assert.equal(metrics.position,"absolute");assert.ok(metrics.overlayHeight<=metrics.sceneHeight*.45,JSON.stringify(metrics));assert.ok(metrics.scrollTop>0,JSON.stringify(metrics));assert.ok(Math.abs(metrics.bottomGap)<3,JSON.stringify(metrics));
+  }
+ }
+ await tp.setViewportSize({width:834,height:1194});
+ assert.notEqual(await tp.locator(".vn-reading").evaluate(e=>getComputedStyle(e).position),"absolute");
+ console.log("Tablet landscape overlay: image/video unchanged for short and long text, scrollable dialogue, portrait unchanged");
+}finally{await tablet.close()}
+
 for(const viewport of [{width:1366,height:768},{width:390,height:844},{width:375,height:667}]){
  await page.setViewportSize(viewport);
  await page.evaluate(()=>{
