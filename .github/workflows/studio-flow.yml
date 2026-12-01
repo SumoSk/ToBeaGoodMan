@@ -19,8 +19,16 @@ jobs:
       - run: node tests/studio-ai.cjs
       - run: npm install --no-save --package-lock=false playwright
       - run: npx playwright install --with-deps chromium
-      - run: |
+      - name: Start local test server
+        run: |
           python3 -m http.server 8765 > /tmp/studio-server.log 2>&1 &
-          node tests/studio-flow-player.cjs
-          node tests/studio-ai-browser.cjs
-      - run: node tests/studio-flow-browser.cjs
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:8765/story-map.html >/dev/null && exit 0; sleep 1; done
+          cat /tmp/studio-server.log; exit 1
+      - name: Player browser tests
+        run: node tests/studio-flow-player.cjs
+      - name: AI Workspace browser tests
+        if: always() && !cancelled()
+        run: node tests/studio-ai-browser.cjs
+      - name: Full Studio browser tests
+        if: always() && !cancelled()
+        run: node tests/studio-flow-browser.cjs
