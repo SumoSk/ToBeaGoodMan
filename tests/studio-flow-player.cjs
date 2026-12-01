@@ -49,19 +49,19 @@ try{
  await tp.locator(".studio-game-dialog .vn-full-toggle").click();
  const trial=tp.locator(".studio-game-dialog .vn-stage.vn-full"),toggle=trial.locator(".vn-reading-toggle");
  await toggle.waitFor();
- assert.equal(await toggle.getAttribute("aria-expanded"),"false");
- const measure=()=>trial.locator(".vn-scene.vn-has-image").evaluate(s=>({media:s.querySelector(".vn-scene-image").getBoundingClientRect().height,reading:s.querySelector(".vn-reading").getBoundingClientRect().height,scene:s.getBoundingClientRect().height}));
- const compact=await measure();
- await toggle.click();
  assert.equal(await toggle.getAttribute("aria-expanded"),"true");
+ const measure=()=>trial.locator(".vn-scene.vn-has-image").evaluate(s=>({media:s.querySelector(".vn-scene-image").getBoundingClientRect().height,reading:s.querySelector(".vn-reading").getBoundingClientRect().height,scene:s.getBoundingClientRect().height}));
  const expanded=await measure();
+ await toggle.click();
+ assert.equal(await toggle.getAttribute("aria-expanded"),"false");
+ const compact=await measure();
  assert.ok(expanded.reading>compact.reading+30,JSON.stringify({compact,expanded}));
  assert.ok(Math.abs(expanded.media-compact.media)<2,JSON.stringify({compact,expanded}));
  await toggle.click();
- assert.equal(await toggle.getAttribute("aria-expanded"),"false");
- const collapsed=await measure();
- assert.ok(Math.abs(collapsed.reading-compact.reading)<2,JSON.stringify({compact,collapsed}));
- console.log("Tablet dialogue toggle: collapsed initially, expands and collapses without resizing media");
+ assert.equal(await toggle.getAttribute("aria-expanded"),"true");
+ const restored=await measure();
+ assert.ok(Math.abs(restored.reading-expanded.reading)<2,JSON.stringify({expanded,restored}));
+ console.log("Tablet dialogue toggle: expanded initially, collapses and reopens without resizing media");
 
 }finally{await tablet.close()}
 
