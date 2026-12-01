@@ -101,7 +101,7 @@ for(const viewport of [{width:1366,height:768},{width:390,height:844},{width:375
    {id:"evidence",name:"หลักฐานที่ได้",type:"list",initial:[]}
   );
   for(const node of g.nodes.filter(n=>!n.play.end)){
-   node.play.kind="question";node.title="เรื่องราวในค่ำคืนนี้";
+   node.play.kind="question";node.title="07D · เรื่องราวในค่ำคืนนี้";
    node.play.text="คุณพบเอกสารสำคัญบนโต๊ะ และต้องตัดสินใจว่าจะทำอย่างไรต่อไป";
    node.play.choices=Array.from({length:4},(_,i)=>({id:"c"+i,label:["ตรวจสอบเอกสารอย่างละเอียด","ชวนคุยเพื่อสอบถามข้อมูล","เก็บหลักฐานไว้ก่อน","เดินออกจากห้อง"][i],result:"คุณได้รับข้อมูลใหม่ พร้อมเบาะแสที่ช่วยให้เข้าใจเรื่องราวมากขึ้น",effects:[{variable:"intelligence",op:"add",value:5},{variable:"public_cash",op:"add",value:-100},{variable:"evidence",op:"append",value:"จดหมายลับ"}]}));
   }
@@ -110,6 +110,7 @@ for(const viewport of [{width:1366,height:768},{width:390,height:844},{width:375
  });
  await page.locator(".studio-game-dialog .vn-full-toggle").click();
  const stage=page.locator(".vn-stage.vn-full");
+ assert.equal(await stage.locator(".vn-prose").getByText("เรื่องราวในค่ำคืนนี้",{exact:true}).textContent(),"เรื่องราวในค่ำคืนนี้");
  if(viewport.width===1366){
   for(const tag of ["img","video"]){
    const cut=await stage.evaluate((s,tag)=>{const d=document.createElement("dialog");d.className="vn-cutscene-dialog";d.innerHTML=`<section class="vn-cutscene-panel"><header class="vn-cutscene-heading">Cutscene</header><${tag} class="vn-cutscene-media vn-scene-image"></${tag}><div class="vn-cutscene-reading">Dialogue</div><footer class="vn-cutscene-footer"><button>Continue</button></footer></section>`;s.append(d);d.showModal();const r=d.getBoundingClientRect(),m=d.querySelector(".vn-cutscene-media"),mr=m.getBoundingClientRect(),b=d.querySelector("button").getBoundingClientRect(),result={width:r.width/innerWidth,height:r.height/innerHeight,mediaHeight:mr.height,fit:getComputedStyle(m).objectFit,buttonVisible:b.bottom<=r.bottom+1};d.close();d.remove();return result},tag);
