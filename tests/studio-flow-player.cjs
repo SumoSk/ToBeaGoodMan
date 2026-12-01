@@ -9,6 +9,24 @@ await page.addScriptTag({url:"http://127.0.0.1:8765/studio-flow.js"});
 await page.evaluate(()=>{globalThis.StudioDesign={database:()=>({variables:[],mechanisms:[],trial:{}})}});
 await page.addScriptTag({url:"http://127.0.0.1:8765/studio-flow-ui.js"});
 
+
+/* Real desktop preview: the HUD stays to the left, media is uncropped, long text
+   scrolls independently, answers remain visible. No touch-layout changes. */
+for(const [width,height] of [[1366,768],[1920,1080],[2560,1440]]){
+ const pc=await browser.newPage({viewport:{width,height}});
+ try{
+ await pc.route("**/desktop-hud-test",route=>route.fulfill({contentType:"text/html",body:'<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"></head><body style="margin:0"></body></html>'}));
+ await pc.goto("http://127.0.0.1:8765/desktop-hud-test");await pc.addStyleTag({url:"http://127.0.0.1:8765/studio-flow.css"});
+ await pc.addScriptTag({url:"http://127.0.0.1:8765/studio-flow.js"});await pc.evaluate(()=>{globalThis.StudioDesign={database:()=>({variables:[],mechanisms:[],trial:{}})}});await pc.addScriptTag({url:"http://127.0.0.1:8765/studio-flow-ui.js"});
+ await pc.evaluate(()=>{const g=StudioFlow.sample();g.play.variables.push({id:"intelligence",name:"ความฉลาด",type:"number",initial:50},{id:"wit",name:"ไหวพริบ",type:"number",initial:50},{id:"charm",name:"เสน่ห์",type:"number",initial:50},{id:"public_cash",name:"เงินใช้จ่ายทั่วไป",type:"number",initial:1000000000});g.nodes[0].play.sceneImage="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%221600%22 height=%22900%22%3E%3Crect width=%221600%22 height=%22900%22 fill=%22navy%22/%3E%3C/svg%3E";g.nodes[0].play.text="ทดสอบบทสนทนา";StudioFlowUI.preview(g,"birth")});
+ await pc.locator(".studio-game-dialog .vn-full-toggle").click();const stage=pc.locator(".studio-game-dialog .vn-stage.vn-full");await stage.waitFor();await stage.locator(".vn-scene-image").evaluate(e=>e.decode());
+ const metrics=await stage.evaluate(e=>{const box=s=>e.querySelector(s).getBoundingClientRect(),side=box(".vn-side"),main=box(".vn-main"),image=box(".vn-scene-image"),reading=box(".vn-reading"),answers=box(".vn-answers"),nav=box(".vn-nav");return {side:side.width,left:side.right<=main.left,fit:getComputedStyle(e.querySelector(".vn-scene-image")).objectFit,media:image.height,ordered:image.bottom<=reading.top+2,answers:answers.bottom<=nav.top+2,overflow:e.scrollWidth>e.clientWidth+2}});
+ assert.ok(metrics.left&&metrics.side>=228&&metrics.side<=311&&metrics.fit==="contain"&&metrics.media>100&&metrics.ordered&&metrics.answers&&!metrics.overflow,JSON.stringify({width,height,...metrics}));
+ const long=await stage.evaluate(e=>{const reading=e.querySelector(".vn-reading"),story=e.querySelector(".studio-game-story");story.textContent=Array(100).fill("ข้อความทดสอบสำหรับบทสนทนายาว").join("\n");reading.scrollTop=reading.scrollHeight;return {scroll:reading.scrollTop,answers:e.querySelector(".vn-answers").getBoundingClientRect().bottom,nav:e.querySelector(".vn-nav").getBoundingClientRect().top}});
+ assert.ok(long.scroll>0&&long.answers<=long.nav+2,JSON.stringify(long));console.log("Desktop HUD and media viewport passed",width,height);
+ }finally{await pc.close()}
+}
+
 const tablet=await browser.newContext({viewport:{width:1194,height:834},hasTouch:true,isMobile:true,deviceScaleFactor:2});
 try{
  const tp=await tablet.newPage();
