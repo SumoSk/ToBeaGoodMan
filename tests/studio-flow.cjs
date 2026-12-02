@@ -46,3 +46,19 @@ g.edges[1].to="birth";g.nodes[1].play.choices[0].energyCost=20;g.nodes[1].play.k
 {
 const g=E.sample();g.play.variables.push({id:"energy",name:"พลังงาน",type:"number",initial:100,min:0,max:100});g.play.chapterEnergy={variable:"energy",chapters:[{id:"first",name:"งานศพ",budget:100}]};const n=g.nodes[0];n.play.chapter="first";n.play.kind="question";n.play.choices[0].energyCost=5;g.edges[0].play.conditions=[];g.edges[0].play.fail=null;g.nodes[2].title="GAME OVER";g.nodes[2].play.failureEnding=true;n.play.choices.push({id:"danger",label:"เปิดเผย",energyCost:1,effects:[]},{id:"exit",label:"กลับ",energyCost:0,energyFallback:true,effects:[]});g.edges.push({id:"danger",from:"birth",to:"death",type:"next",play:{choice:"danger",mode:"all",conditions:[]}},{id:"exit",from:"birth",to:"work",type:"next",play:{choice:"exit",mode:"all",conditions:[]}});assert.deepEqual(E.audit(g),[]);for(let i=0;i<5;i++){const s=E.startAt(g,"birth",{energy:i}),cs=E.playerChoices(g,s);assert.ok(cs.some(c=>c.id==="exit"&&E.available(g,s,c)));assert.ok(cs.length<=4);assert.equal(E.pick(g,s,"exit").node,"work")}const s=E.startAt(g,"birth",{energy:5});assert.equal(E.available(g,s,n.play.choices[2]),false);assert.equal(E.guaranteedLoss(g,n,n.play.choices[1]),true);console.log("Safe exhaustion exit: voluntary Game Over never blocks safe exit at energy 0–4");
 }
+
+
+// Direct stat checks: diminishing returns, independent pity and reset.
+{
+const g=E.sample();g.play.variables.push({id:"charm",name:"เสน่ห์",type:"number",initial:50,min:0,max:100},{id:"wit",name:"ไหวพริบ",type:"number",initial:50,min:0,max:100});
+const e=g.edges[0];e.play.conditions=[];e.play.chance={var:"charm"};e.play.fail={kind:"node",to:"birth"};
+assert.deepEqual(E.audit(g),[]);
+for(const [v,p] of [[0,30],[10,38],[40,62],[50,70],[60,78],[70,86],[80,90.66666666666667],[90,95.33333333333333],[100,100]])assert.ok(Math.abs(E.statChance(v)-p)<1e-9);
+for(let i=1;i<=100;i++)assert.ok(E.statChance(i)>=E.statChance(i-1));
+let s=E.start(g);let seed=0;while(((Math.imul(seed,1664525)+1013904223)>>>0)/4294967296<.99)seed++;
+for(const expected of [70,80,90]){s.world.seed=seed;s=E.pick(g,s,"continue");assert.equal(s.history.at(-1).randomCheck.chance,expected);assert.equal(s.history.at(-1).passed,false);assert.notEqual(s.world.seed,seed)}
+assert.equal(s.world.statMisses.charm,3);assert.equal(s.world.statMisses.wit,undefined);
+e.play.chance={var:"wit"};s.world.seed=seed;s=E.pick(g,s,"continue");assert.equal(s.history.at(-1).randomCheck.chance,70);assert.equal(s.world.statMisses.wit,1);
+e.play.chance={var:"charm"};s.world.seed=seed;s=E.pick(g,s,"continue");assert.equal(s.history.at(-1).randomCheck.chance,100);assert.equal(s.history.at(-1).passed,true);assert.equal(s.world.statMisses.charm,0);assert.equal(s.world.statMisses.wit,1);assert.equal(s.node,"work");
+console.log("Stat chance curve, independent pity and reset passed");
+}
