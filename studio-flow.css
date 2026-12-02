@@ -1266,3 +1266,35 @@ dialog.vn-asset-lightbox[open]{display:flex;flex-direction:column}
     box-shadow: none;
   }
 }
+
+/* Shared editor design system: block inspector, answer shortcuts and live editing. */
+.studio-edit-tabs{display:grid;gap:10px;min-width:0;margin:8px 0}
+.studio-edit-tabbar{display:flex;gap:4px;flex-wrap:wrap;padding:4px;background:#111923;border:1px solid #35475a;border-radius:10px;min-width:0}
+.studio-edit-tabbar>.studio-edit-tab{flex:1 1 auto;min-height:36px;padding:6px 9px;line-height:1.25;border:1px solid transparent;border-radius:7px;background:transparent;color:#b8c7d6;font-size:13px;font-weight:600;white-space:normal}
+.studio-edit-tabbar>.studio-edit-tab.on{background:#d9bd83;border-color:#e4c991;color:#201b13}
+.studio-edit-panel{min-width:0;display:grid;gap:7px;align-content:start}
+.studio-edit-panel[hidden]{display:none!important}
+.studio-edit-panel>.flow-rule,.studio-edit-panel>.vn-asset-editor,.studio-edit-panel>.flow-choice-editor{margin:0;min-width:0}
+.studio-edit-answer>summary{font-weight:600;color:#ead7ae;cursor:pointer;line-height:1.5;overflow-wrap:anywhere}
+.studio-edit-answer[open]>summary{margin-bottom:10px}
+.studio-edit-answer>button{max-width:100%;white-space:normal}
+.studio-edit-cut-card{display:grid;gap:5px;padding:10px;margin:8px 0;background:#22303e;border:1px solid #415366;border-radius:8px;overflow-wrap:anywhere}
+.studio-edit-cut-card>.flow-row{margin:3px 0}
+.studio-edit-panel .vn-asset-editor{display:grid;gap:7px;padding:10px;border-radius:10px;overflow:hidden}
+.studio-edit-panel .vn-asset-editor>strong{color:#e8d5ac;font-size:14px}
+.studio-edit-panel .vn-asset-editor>input[type=file][hidden]{display:none!important}
+.studio-edit-panel .flow-field textarea{min-height:110px;line-height:1.55}
+.studio-edit-panel .flow-field:has(>input[type=checkbox]){display:flex;align-items:center;gap:8px}
+.studio-edit-panel .flow-field input[type=checkbox]{width:auto;min-width:0}
+.vn-live-editor:has(.studio-edit-tabs)[open]{display:flex;flex-direction:column;overflow:hidden;width:min(720px,96vw);max-height:90dvh;padding:12px;gap:6px}
+.vn-live-editor:has(.studio-edit-tabs)>.vn-live-fields{min-height:0;overflow:auto;overscroll-behavior:contain;padding:0 2px 6px;scroll-padding-top:58px}
+.vn-live-editor:has(.studio-edit-tabs)>.vn-live-header,.vn-live-editor:has(.studio-edit-tabs)>.vn-live-footer{flex:0 0 auto;position:static}
+.vn-live-editor .studio-edit-tabbar{position:sticky;top:0;z-index:2}
+.vn-live-editor .studio-edit-tabbar>.studio-edit-tab{font-size:14px}
+@media(max-width:650px),(pointer:coarse){
+ .studio-edit-tabbar>.studio-edit-tab{min-height:44px;font-size:13px}
+ .studio-edit-panel button{min-height:44px}
+ .vn-live-editor:has(.studio-edit-tabs)[open]{width:calc(100vw - 16px);max-width:calc(100vw - 16px);max-height:90dvh;padding:10px}
+ .vn-live-editor:has(.studio-edit-tabs)>.vn-live-footer button{min-height:46px}
+ .studio-edit-panel .flow-field input:not([type=checkbox]),.studio-edit-panel .flow-field textarea,.studio-edit-panel .flow-field select{font-size:16px}
+}
