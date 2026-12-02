@@ -397,7 +397,7 @@ function chapterUpgradePanel(panel,info,confirm){
 }
 function chapterScreen(stage,g,state,kind,done,edit=null){
  const gate=state.chapterGate,ch=E.missionChapter(g,kind==="end"?gate?.id:state.chapterProgress?.id);if(!ch){done();return}
- const opening=kind==="intro",d=el("dialog",null,"vn-chapter-screen vn-chapter-compact"),panel=el("section",null,"vn-chapter-content"),hero=el("header",null,"vn-chapter-hero"),heading=el("div",null,"vn-chapter-heading"),body=el("div",null,"vn-chapter-body"),footer=el("footer",null,"vn-chapter-footer"),media=sceneVideo({...ch[opening?"opening":"closing"],videoAutoplay:true,videoLoop:false},ch.name);
+ const opening=kind==="intro",d=el("dialog",null,"vn-chapter-screen vn-chapter-compact"),panel=el("section",null,"vn-chapter-content"),scroll=el("div",null,"vn-chapter-scroll"),hero=el("div",null,"vn-chapter-hero"),heading=el("div",null,"vn-chapter-heading"),body=el("div",null,"vn-chapter-body"),footer=el("div",null,"vn-chapter-footer"),media=sceneVideo({...ch[opening?"opening":"closing"],videoAutoplay:true,videoLoop:false},ch.name);
  const headingText=el("div",null,"vn-chapter-heading-text");headingText.append(el("small",opening?"CHAPTER "+E.chapterNumber(g,ch):gate.passed?"CHAPTER COMPLETE":"CHAPTER FAILED","vn-chapter-kicker"),el("h1",ch.name));heading.append(headingText);
  if(edit){const b=button("●",()=>edit(()=>{for(const v of d.querySelectorAll("video"))v.pause();if(d.open)d.close();d.remove()}),"vn-live-dot vn-creator-only vn-chapter-edit");b.title=opening?"แก้หน้าเปิดเชปเตอร์":"แก้หน้าจบเชปเตอร์";b.setAttribute("aria-label",b.title);heading.append(b)}
  hero.append(heading);
@@ -411,7 +411,7 @@ function chapterScreen(stage,g,state,kind,done,edit=null){
  if(!opening&&!gate.passed)body.append(el("p","เริ่มเชปเตอร์ใหม่จากจุดเซฟต้นบท","vn-chapter-description"));
  const info=opening?E.upgradeInfo(g,state):null;let allocation=null;
  const confirm=button(info?"ยืนยันและเริ่มเชปเตอร์ →":opening?"เริ่มเชปเตอร์ →":gate.passed?"ดำเนินเรื่องต่อ →":"เริ่มเชปเตอร์ใหม่",()=>{if(confirm.disabled)return;for(const v of d.querySelectorAll("video"))v.pause();d.close();d.remove();done(allocation)},"on vn-chapter-confirm");
- if(info)allocation=chapterUpgradePanel(body,info,confirm);footer.append(confirm);panel.append(hero,body,footer);d.append(panel);stage.append(d);d.addEventListener("cancel",e=>e.preventDefault());d.showModal()
+ if(info)allocation=chapterUpgradePanel(body,info,confirm);footer.append(confirm);scroll.append(hero,body);panel.append(scroll,footer);d.append(panel);stage.append(d);d.addEventListener("cancel",e=>e.preventDefault());d.showModal()
 }
 function gameStage(host,snapshot,startNode,overrides={},compact=false,slot=null,publicMode=false,live=null){const stage=el("section",null,"flow-game vn-stage"+(compact?" flow-mini-game":""));host.append(stage);let layoutMode="auto",navPage="story";const full=vnFullscreen(stage,!!live);stage.dataset.layout=layoutMode;const openGroups=new Set();let state=slot?.state||null,error="",storageWarning="",statsOpen=false,allStats=false,debugOpen=false,lastChange=slot?.lastChange??(state?.history?.length?{before:state.history.at(-1).before,kind:"answer"}:null);const initial=()=>startNode?E.startAt(snapshot,startNode,overrides):E.start(snapshot,overrides),workspace=snapshot.play.workspace||"design";
 // GOODMAN_PLAYER_NAME_V1
