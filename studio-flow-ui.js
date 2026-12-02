@@ -306,21 +306,64 @@ function persistTrial(){if(!slot)return;slot.state=state;slot.lastChange=lastCha
 function backQuestion(){if(!editable||!rewind.length||stage.querySelector(".vn-score-flight-layer[data-blocking]"))return;const previous=rewind.pop();state=copy(previous.state);lastChange=copy(previous.change);nameDraft=previous.nameDraft??null;navPage="story";error="";persistTrial();render()}
 function dot(label,fn){const b=button("●",fn,"vn-live-dot vn-creator-only");b.title=label;b.setAttribute("aria-label",label);b.addEventListener("pointerdown",e=>e.stopPropagation());return b}
 function currentTarget(spec,g){if(spec.kind==="cut"){const edge=g.edges.find(e=>e.id===spec.edge),arr=edge?.play?.cutscenes?.[spec.branch];return Array.isArray(arr)?arr[spec.rawIndex]:null}const node=E.getNode(g,spec.node);return spec.choice?E.choices(node||{}).find(c=>c.id===spec.choice):node}
+/* Previous-answer media belongs to the exact traversed edge and branch, not the next node. */
+function resultMediaRoute(g,state,last,origin){
+ if(!last||state.pending)return null;
+ const n=E.getNode(g,last.node),edges=n?E.route(g,n,{id:last.choice}):[];
+ if(edges.length!==1)return null;
+ const edge=edges[0];if(!edge.play)return null;
+ if(origin?.edge===edge.id&&["pass","fail"].includes(origin.branch))return {edge:edge.id,branch:origin.branch};
+ if(!last.passed&&edge.play.fail?.kind==="wait"){
+  if(state.stopped||state.node!==edge.to)return null;
+  return {edge:edge.id,branch:"pass"};
+ }
+ return {edge:edge.id,branch:last.passed?"pass":"fail"};
+}
+function resultMediaList(edge,branch,items){
+ const raw=edge.play.cutscenes?.[branch],list=Array.isArray(raw)?copy(raw):[];
+ const keys=["sceneImage","sceneVideo","videoAutoplay","videoLoop"];
+ for(const item of items){
+  if(item.index<0){
+   if(!item.draft.sceneImage&&!item.draft.sceneVideo)continue;
+   if(cutscenesFor({play:{cutscenes:{[branch]:list}}},branch).length>=12)throw Error("คัทซีนเต็ม 12 ฉากแล้ว");
+   list.push(copy(item.draft));
+  }else{
+   const target=list[item.index];if(target?.type!=="response")throw Error("คัทซีนต้นฉบับเปลี่ยนแล้ว");
+   for(const k of keys)if(Object.hasOwn(item.draft,k))target[k]=item.draft[k];else delete target[k];
+  }
+ }
+ return list;
+}
 function editLive(spec,onClose=()=>{}){
  if(!editable)return;
  const source=live.api.get();if(source!==live.graph){alert("แท็บต้นฉบับเปลี่ยนแล้ว กรุณาเปิดทดลองเล่นใหม่");onClose(false);return}
  const original=currentTarget(spec,source);if(!original){alert("ไม่พบรายการต้นฉบับ");onClose(false);return}
  const draft=copy(original),baseline=JSON.stringify(original),d=el("dialog",null,"flow-preview-dialog vn-live-editor"),head=el("div",null,"vn-live-header"),body=el("div",null,"vn-live-fields"),foot=el("div",null,"vn-live-footer");let committed=false;
  title(head,({question:"แก้คำถาม / เรื่องราว",media:"แก้รูป / วิดีโอ",choice:"แก้ตัวเลือก",result:"แก้คำตอบก่อนหน้า",cut:"แก้คัทซีน"})[spec.kind]);head.append(button("×",()=>d.close()));d.append(head,body,foot);
- const draftApi={edit(fn){fn()}};
+ const draftApi={edit(fn){fn()}};let resultMedia=null;
  const mediaFields=(host,p)=>{imageField(host,"รูปฉาก / ภาพสำรอง",p.sceneImage||"",src=>{if(src)p.sceneImage=src;else delete p.sceneImage},65000,1280,"scenes");videoEditor(host,{play:p},draftApi)};
  if(spec.kind==="question"){mentionField(body,snapshot,"ชื่อฉาก / คำถาม",draft.title,v=>draft.title=v);mentionField(body,snapshot,"ข้อความเรื่องราว / คำถาม",draft.play.text||"",v=>draft.play.text=v,"textarea")}
  if(spec.kind==="question"||spec.kind==="media")mediaFields(body,draft.play);
  if(spec.kind==="choice"||spec.kind==="result"){mentionField(body,snapshot,"ข้อความตัวเลือก",draft.label,v=>draft.label=v,"textarea");mentionField(body,snapshot,"บทสนทนา / ผลลัพธ์",draft.result||"",v=>draft.result=v,"textarea");if(spec.kind==="choice"){energyCostField(body,snapshot,draft,x=>draft.energyCost=x);const r=el("div");body.append(r);const paint=()=>{r.replaceChildren();rules(r,snapshot,draft.effects||[],"effect",x=>{draft.effects=x;paint()})};paint();note(body,"คะแนนใหม่มีผลเมื่อเลือกครั้งต่อไป · ย้อนคำถามเพื่อทดลองผลใหม่")}}
+ if(spec.kind==="result"){
+  const last=state.history.at(-1),ref=last?.node===spec.node&&last?.choice===spec.choice?resultMediaRoute(source,state,last,lastChange?.cutsceneOrigin):null;
+  if(ref){
+   const edge=source.edges.find(e=>e.id===ref.edge),raw=edge.play.cutscenes?.[ref.branch],list=Array.isArray(raw)?raw:[],items=cutscenesFor(edge,ref.branch).filter(c=>c.type==="response").map(c=>({index:list.indexOf(c),draft:copy(c)}));
+   resultMedia={ref,baseline:JSON.stringify(edge.play),items};
+   const section=el("section",null,"flow-rule");body.append(section);title(section,"รูป / วิดีโอคัทซีนตอบสนอง");
+   note(section,"สื่อของคำตอบก่อนหน้า · ไม่เปลี่ยนภาพคำถามถัดไป · ย้อนคำถามแล้วเลือกใหม่เพื่อดูคัทซีนที่แก้");
+   if(!items.length&&cutscenesFor(edge,ref.branch).length<12){
+    const item={index:-1,draft:{type:"response",title:"",showAnswer:true,showResult:true,showScores:true,closeMode:"manual",effect:"pop",frameEffect:"goldGlow"}};items.push(item);
+    note(section,"ยังไม่มีคัทซีนตอบสนอง · หากเพิ่มรูปหรือวิดีโอ ระบบจะสร้างคัทซีนให้เมื่อบันทึก");
+   }
+   if(!items.length)note(section,"คัทซีนครบ 12 ฉากแล้ว · จัดการในแผนผัง");
+   for(const [i,item] of items.entries()){const group=el("section",null,"flow-rule");group.append(el("strong",item.draft.title||"คัทซีนตอบสนอง "+(i+1)));section.append(group);mediaFields(group,item.draft)}
+  }else note(body,"ไม่พบเส้นเชื่อมคำตอบที่ยืนยันได้ · ยังแก้ข้อความได้ตามปกติ");
+ }
  if(spec.kind==="cut"){field(body,"ชื่อคัทซีน",draft.title||"",v=>draft.title=v);characterEventEditor(body,snapshot,draft.characterEvents,x=>draft.characterEvents=x);field(body,"ตัวละคร",draft.speaker||"",v=>draft.speaker=v);field(body,"คำบรรยาย",draft.text||"",v=>draft.text=v,null,"textarea");field(body,"บทสนทนา",draft.dialogue||"",v=>draft.dialogue=v,null,"textarea");field(body,"การปิด",draft.closeMode||"manual",v=>draft.closeMode=v,[["manual","กดดำเนินเรื่องต่อ"],["3","3 วินาที"],["5","5 วินาที"],["video","เมื่อวิดีโอจบ"]]);field(body,"การปรากฏ",draft.effect||"pop",v=>draft.effect=v,[["pop","เด้งเบา ๆ"],["fade","ค่อย ๆ ปรากฏ"]]);cutsceneFrameField(body,draft.frameEffect,v=>draft.frameEffect=v);for(const [key,label] of [["showAnswer","แสดงตัวเลือก"],["showResult","แสดงผลลัพธ์"],["showScores","แสดงคะแนน"]])if(draft.type==="response"){const l=el("label",null,"flow-field"),ch=el("input");ch.type="checkbox";ch.checked=draft[key]!==false;ch.onchange=()=>draft[key]=ch.checked;l.append(ch,document.createTextNode(label));body.append(l)}mediaFields(body,draft)}
  note(body,"บันทึกลงแผนผังในเครื่อง · ฝากสื่อใหม่เมื่อบันทึกออนไลน์ · ไม่เผยแพร่อัตโนมัติ");
  function patch(target){if(spec.kind==="question"||spec.kind==="media"){if(spec.kind==="question"){target.title=draft.title;target.play.text=draft.play.text}for(const k of ["sceneImage","sceneVideo","videoAutoplay","videoLoop"])if(Object.hasOwn(draft.play,k))target.play[k]=draft.play[k];else delete target.play[k]}else if(spec.kind==="choice"||spec.kind==="result"){target.label=draft.label;target.result=draft.result;if(spec.kind==="choice"){target.effects=copy(draft.effects||[]);if(draft.energyCost!=null)target.energyCost=draft.energyCost}}else Object.assign(target,copy(draft))}
- foot.append(button("ยกเลิก",()=>d.close()),button("บันทึกการแก้ไข",()=>{document.activeElement?.blur();const g=live.api.get(),target=g===source?currentTarget(spec,g):null;if(!target||JSON.stringify(target)!==baseline)throw Error("ต้นฉบับเปลี่ยนระหว่างแก้ไข กรุณาเปิดใหม่");if(spec.kind==="question"&&!String(draft.title||"").trim())throw Error("กรอกชื่อฉาก");if((spec.kind==="choice"||spec.kind==="result")&&!String(draft.label||"").trim())throw Error("กรอกข้อความตัวเลือก");if(JSON.stringify(draft).length>95000)throw Error("ข้อมูลใหญ่เกินขีดจำกัด กรุณาใช้ลิงก์สื่อ");if(spec.kind==="choice"&&(draft.effects||[]).some(r=>!E.getVar(snapshot,r.variable)||!E.argOK(E.getVar(snapshot,r.variable),r,"effect")))throw Error("ตรวจสอบผลต่อคะแนนหรือข้อมูลให้ครบก่อนบันทึก");live.api.edit(()=>patch(target),"แก้จากหน้าเกม · "+spec.kind);snapshot=freeze(source);if(spec.choice&&state.history.at(-1)?.node===spec.node&&state.history.at(-1)?.choice===spec.choice){const last=state.history.at(-1),before=rewind.at(-1)?.state||{...state,values:last.before||state.values};last.answer=E.renderText(snapshot,before,draft.label);last.result=E.renderText(snapshot,{...state,values:last.after||state.values},draft.result||"")}if(spec.kind==="cut"&&lastChange?.cutsceneQueue){const ref=lastChange.cutsceneOrigin;if(ref?.edge===spec.edge&&ref?.branch===spec.branch){lastChange.cutsceneQueue=playbackCutscenesFor(snapshot.edges.find(e=>e.id===spec.edge),spec.branch).map(copy);lastChange.popupResult=lastChange.cutsceneQueue.some(c=>c.type==="response"&&c.showResult!==false);lastChange.popupScores=lastChange.cutsceneQueue.some(c=>c.type==="response"&&c.showScores!==false)}}persistTrial();committed=true;d.close()},"on"));
+ foot.append(button("ยกเลิก",()=>d.close()),button("บันทึกการแก้ไข",()=>{document.activeElement?.blur();const g=live.api.get(),target=g===source?currentTarget(spec,g):null;if(!target||JSON.stringify(target)!==baseline)throw Error("ต้นฉบับเปลี่ยนระหว่างแก้ไข กรุณาเปิดใหม่");if(spec.kind==="question"&&!String(draft.title||"").trim())throw Error("กรอกชื่อฉาก");if((spec.kind==="choice"||spec.kind==="result")&&!String(draft.label||"").trim())throw Error("กรอกข้อความตัวเลือก");if(JSON.stringify(draft).length>95000)throw Error("ข้อมูลใหญ่เกินขีดจำกัด กรุณาใช้ลิงก์สื่อ");if(spec.kind==="choice"&&(draft.effects||[]).some(r=>!E.getVar(snapshot,r.variable)||!E.argOK(E.getVar(snapshot,r.variable),r,"effect")))throw Error("ตรวจสอบผลต่อคะแนนหรือข้อมูลให้ครบก่อนบันทึก");let mediaPatch=null;if(resultMedia){const {ref,baseline,items}=resultMedia,edge=g.edges.find(e=>e.id===ref.edge);if(!edge||JSON.stringify(edge.play)!==baseline)throw Error("เส้นเชื่อมคัทซีนเปลี่ยนระหว่างแก้ไข กรุณาเปิดใหม่");const old=edge.play.cutscenes?.[ref.branch],list=resultMediaList(edge,ref.branch,items);if(JSON.stringify(list)!==JSON.stringify(Array.isArray(old)?old:[])){const next={...(edge.play.cutscenes||{}),[ref.branch]:list};if(JSON.stringify({...edge.play,cutscenes:next}).length>95000)throw Error("ข้อมูลเส้นใกล้ขีดจำกัด SQL · ใช้ลิงก์ Cloudinary แทนรูปฝัง");mediaPatch={edge,next}}}live.api.edit(()=>{patch(target);if(mediaPatch)mediaPatch.edge.play.cutscenes=mediaPatch.next},"แก้จากหน้าเกม · "+spec.kind);snapshot=freeze(source);if(spec.choice&&state.history.at(-1)?.node===spec.node&&state.history.at(-1)?.choice===spec.choice){const last=state.history.at(-1),before=rewind.at(-1)?.state||{...state,values:last.before||state.values};last.answer=E.renderText(snapshot,before,draft.label);last.result=E.renderText(snapshot,{...state,values:last.after||state.values},draft.result||"")}if(spec.kind==="cut"&&lastChange?.cutsceneQueue){const ref=lastChange.cutsceneOrigin;if(ref?.edge===spec.edge&&ref?.branch===spec.branch){lastChange.cutsceneQueue=playbackCutscenesFor(snapshot.edges.find(e=>e.id===spec.edge),spec.branch).map(copy);lastChange.popupResult=lastChange.cutsceneQueue.some(c=>c.type==="response"&&c.showResult!==false);lastChange.popupScores=lastChange.cutsceneQueue.some(c=>c.type==="response"&&c.showScores!==false)}}persistTrial();committed=true;d.close()},"on"));
  // A modal in the browser top layer works inside the Studio fullscreen dialog.
  stage.append(d);d.addEventListener("close",()=>{d.remove();onClose(committed);if(committed)render()},{once:true});d.showModal()
 }
