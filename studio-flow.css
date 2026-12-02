@@ -1322,3 +1322,15 @@ dialog.vn-asset-lightbox[open]{display:flex;flex-direction:column}
 @media(max-width:650px){.vn-chapter-content{gap:10px;padding-left:16px;padding-right:16px}.vn-chapter-content .vn-chapter-media{max-height:28dvh!important}.vn-chapter-gold{min-width:28px!important;width:28px!important;height:28px!important;min-height:28px!important}}
 
 .vn-mission-toast{position:absolute;z-index:9000;top:12px;left:50%;transform:translateX(-50%);width:max-content;max-width:85%;padding:10px 14px;border-radius:9px;border:1px solid #d9bd83;color:#f1d89e;background:#24231fee;box-shadow:0 4px 20px #0008;font-size:13px;pointer-events:none;text-align:center}
+
+/* Chapter board navigation remains readable outside the zoomed canvas. */
+.chapter-board-rail[hidden]{display:none!important}
+.chapter-board-rail{display:none;align-items:center;gap:6px;flex:0 0 auto;min-width:0;padding:5px 8px;background:#212632;border-bottom:1px solid #8e7849;color:#efdbad}
+.chapter-board-rail select{flex:1;min-width:0;width:0;max-width:100%;font-size:14px;min-height:40px;padding:6px;background:#151e29;color:#efdbad;border:1px solid #89784f;border-radius:6px}
+.chapter-board-rail button{flex:0 0 auto;min-height:40px;min-width:44px;padding:6px 8px;color:#efdbad;border-color:#89784f}
+.chapter-board-label{font-size:12px;white-space:nowrap}
+.chapter-board-note{font-size:12px;color:#efdbad}
+.chapter-board-jump{text-align:left;color:#efdbad!important;min-height:44px}
+.flow-chapter-divider{border-left-color:#e7c77f;filter:none}
+#workspace[data-studio-layout="phone"] .chapter-board-rail:not([hidden]),#workspace[data-studio-layout="tablet"] .chapter-board-rail:not([hidden]){display:flex}
+@media(max-width:650px){.chapter-board-rail:not([hidden]){display:flex}.chapter-board-rail select{font-size:16px}}
