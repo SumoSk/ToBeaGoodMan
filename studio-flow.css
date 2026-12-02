@@ -1320,3 +1320,5 @@ dialog.vn-asset-lightbox[open]{display:flex;flex-direction:column}
 .vn-mission-count{font-size:10px;color:#d9bd83;line-height:1}
 .vn-nav .vn-mission-ready{color:#8cd3a7!important}
 @media(max-width:650px){.vn-chapter-content{gap:10px;padding-left:16px;padding-right:16px}.vn-chapter-content .vn-chapter-media{max-height:28dvh!important}.vn-chapter-gold{min-width:28px!important;width:28px!important;height:28px!important;min-height:28px!important}}
+
+.vn-mission-toast{position:absolute;z-index:9000;top:12px;left:50%;transform:translateX(-50%);width:max-content;max-width:85%;padding:10px 14px;border-radius:9px;border:1px solid #d9bd83;color:#f1d89e;background:#24231fee;box-shadow:0 4px 20px #0008;font-size:13px;pointer-events:none;text-align:center}
