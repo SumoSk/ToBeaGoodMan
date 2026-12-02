@@ -62,3 +62,16 @@ e.play.chance={var:"wit"};s.world.seed=seed;s=E.pick(g,s,"continue");assert.equa
 e.play.chance={var:"charm"};s.world.seed=seed;s=E.pick(g,s,"continue");assert.equal(s.history.at(-1).randomCheck.chance,100);assert.equal(s.history.at(-1).passed,true);assert.equal(s.world.statMisses.charm,0);assert.equal(s.world.statMisses.wit,1);assert.equal(s.node,"work");
 console.log("Stat chance curve, independent pity and reset passed");
 }
+
+
+// Voluntary replay restores the start-of-chapter checkpoint, not a second reward.
+{
+const g=E.sample();g.play.variables.push({id:"energy",name:"energy",type:"number",initial:100,min:0,max:100},{id:"charm",name:"charm",type:"number",initial:50,min:0,max:100});
+g.play.chapterEnergy={variable:"energy",upgradeVariables:["charm"],chapters:[{id:"first",name:"first",budget:100,upgradePoints:20},{id:"second",name:"second",budget:100}]};
+g.nodes[0].play.chapter="first";g.nodes[1].play.chapter="second";g.nodes[0].play.kind="question";g.nodes[0].play.choices[0].energyCost=10;g.nodes[0].play.choices[0].effects=[{variable:"money",op:"add",value:50}];g.edges[0].play.conditions=[];g.edges[0].play.fail=null;
+g.nodes[0].play.choices.push({id:"exit",label:"exit",energyFallback:true,energyCost:0,effects:[]});g.edges.push({id:"exit",from:"birth",to:"work",type:"next",play:{choice:"exit",mode:"all",conditions:[]}});
+let s=E.start(g);s=E.confirmChapterUpgrade(g,s,{charm:20});s=E.pick(g,s,"continue");assert.equal(s.chapterGate.passed,true);assert.equal(s.values.money,50);assert.equal(s.values.energy,90);
+let replay=E.advanceChapter(g,s,true);assert.equal(replay.node,"birth");assert.equal(replay.chapterGate,undefined);assert.equal(replay.values.money,0);assert.equal(replay.values.energy,100);assert.equal(replay.values.charm,70);assert.equal(E.upgradeInfo(g,replay),null);assert.equal(replay.history.length,0);assert.equal(replay.chapterProgress.intro,true);
+replay=E.pick(g,replay,"continue");assert.equal(replay.values.money,50);assert.equal(E.advanceChapter(g,replay).node,"work");
+console.log("Voluntary chapter replay restores score, energy, history, and preserves allocated upgrade once");
+}

@@ -1416,3 +1416,18 @@ dialog.vn-asset-lightbox[open]{display:flex;flex-direction:column}
 @media(max-width:360px){.vn-chapter-compact .vn-chapter-upgrade{padding:6px}.vn-chapter-compact .vn-upgrade-line{padding:4px;gap:4px}.vn-chapter-compact .vn-upgrade-top{font-size:12px}}
 
 .vn-chapter-compact .vn-upgrade-description{font-size:11px;line-height:1.3;color:#aeb8c5;margin:0;overflow-wrap:anywhere}
+
+/* Identity danger is deliberately distinct from positive score flights. */
+.vn-stage .vn-identity-warning-layer{box-shadow:inset 0 0 0 4px #ef4444,inset 0 0 100px 14px #a30d2459}
+.vn-stage .vn-identity-warning{position:fixed;top:40%;left:50%;transform:translate(-50%,-50%);display:grid;justify-items:center;gap:6px;box-sizing:border-box;width:max-content;max-width:calc(100vw - 34px);padding:20px 24px;color:#fff4f4;background:linear-gradient(145deg,#3b1118f7,#1b1017fa);border:2px solid #ff5f68;border-radius:14px;box-shadow:0 0 35px #ff3a5355;text-align:center;animation:vn-identity-in .25s ease-out both}
+.vn-stage .vn-identity-warning[data-level="high"]{border-color:#ff303e;box-shadow:0 0 48px #ff263977}
+.vn-stage .vn-identity-warning-kicker{font-size:14px;color:#ff9da2;font-weight:800;letter-spacing:.03em}
+.vn-stage .vn-identity-warning-value{font-size:clamp(24px,5vw,40px);font-weight:900;line-height:1.25;color:#ff737b;overflow-wrap:anywhere}
+.vn-stage .vn-identity-warning small{font-size:13px;color:#ffe3e3}
+.vn-stage .vn-score-hit-risk{animation:vn-identity-hit .65s ease-out}
+@keyframes vn-identity-in{from{opacity:0;transform:translate(-50%,-50%) scale(.9)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+@keyframes vn-identity-hit{from{outline:3px solid #ff515a;box-shadow:0 0 20px #ff515a}to{outline:1px solid transparent;box-shadow:none}}
+.vn-chapter-compact .vn-chapter-footer-replay{display:grid;grid-template-columns:minmax(0,1fr);gap:5px}
+.vn-chapter-compact .vn-chapter-footer .vn-chapter-replay{display:block;min-height:44px!important;width:100%;margin:0!important;padding:6px 8px!important;border:1px solid #86744f!important;border-radius:7px;background:#202632!important;color:#f5dfb1!important;font-size:13px!important;white-space:normal;touch-action:manipulation}
+@media(min-width:760px){.vn-chapter-compact .vn-chapter-footer-replay{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.vn-stage .vn-identity-warning,.vn-stage .vn-score-hit-risk{animation:none}}
