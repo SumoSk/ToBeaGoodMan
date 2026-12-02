@@ -1334,3 +1334,7 @@ dialog.vn-asset-lightbox[open]{display:flex;flex-direction:column}
 .flow-chapter-divider{border-left-color:#e7c77f;filter:none}
 #workspace[data-studio-layout="phone"] .chapter-board-rail:not([hidden]),#workspace[data-studio-layout="tablet"] .chapter-board-rail:not([hidden]){display:flex}
 @media(max-width:650px){.chapter-board-rail:not([hidden]){display:flex}.chapter-board-rail select{font-size:16px}}
+
+/* Visible creator-only edit affordance on the full-screen chapter dialog. */
+.vn-chapter-screen .vn-chapter-edit{position:fixed!important;top:max(12px,env(safe-area-inset-top))!important;right:max(12px,env(safe-area-inset-right))!important;left:auto!important;bottom:auto!important;z-index:2!important;width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;display:grid!important;place-items:center!important;padding:0!important;border-radius:50%!important;background:#351b23!important;color:#ff666a!important;border:1px solid #e15a61!important;font-size:20px!important;box-shadow:0 2px 12px #0006}
+.vn-chapter-screen .vn-chapter-content{padding-top:max(64px,calc(env(safe-area-inset-top) + 52px))}
