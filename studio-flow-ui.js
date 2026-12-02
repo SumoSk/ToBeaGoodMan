@@ -128,7 +128,7 @@ function sceneEditor(host,g,n,api){imageField(host,"รูปฉากหลั�
 /* Present discoveries at the cut which introduces them, not at the end of the whole sequence. */
 function characterTimeline(g,previous,next,cuts){
  const old=new Map(E.characterProfiles(g,previous,[]).map(p=>[p.id,new Set(p.facts.map(f=>f.key))])),final=new Map(E.characterProfiles(g,next,[]).map(p=>[p.id,p])),out=[];
- function reveal(id,keys,afterCut){const p=final.get(id);if(!p)return;const fresh=!old.has(id),known=old.get(id)||new Set(),newFacts=keys.filter(k=>p.facts.some(f=>f.key===k)&&!known.has(k));if(!fresh&&!newFacts.length)return;newFacts.forEach(k=>known.add(k));old.set(id,known);out.push({id,kind:fresh?"new":"update",afterCut,factKeys:[...known]})}
+ function reveal(id,keys,afterCut){const p=final.get(id);if(!p)return;const fresh=!old.has(id),known=old.get(id)||new Set(),newFacts=keys.filter(k=>p.facts.some(f=>f.key===k)&&!known.has(k));if(!fresh&&!newFacts.length)return;newFacts.forEach(k=>known.add(k));old.set(id,known);if(!fresh&&id==="praew"&&newFacts.every(k=>k==="engagement"))return;out.push({id,kind:fresh?"new":"update",afterCut,factKeys:[...known]})}
  cuts.forEach((c,i)=>{const grouped=new Map();for(const e of c.characterEvents||[]){if(!grouped.has(e.person))grouped.set(e.person,[]);if(e.unlock)grouped.get(e.person).push(e.unlock)}for(const [id,keys] of grouped)reveal(id,keys,i+1)});
  for(const c of E.characterChanges(g,previous,next)){const p=final.get(c.id);if(p)reveal(c.id,p.facts.map(f=>f.key),cuts.length)}
  return out
