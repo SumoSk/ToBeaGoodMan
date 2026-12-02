@@ -147,6 +147,9 @@ async function player(getSave,applySave){
  try{await draw()}catch(e){m.msg.textContent=e.message}
 }
 const studio={
+ async masterRead(revision){return adminApi("master_read",revision?{revision}:{})},
+ async masterSave(revision,body_markdown,change_note){return adminApi("master_save",{revision,body_markdown,change_note})},
+ async masterHistory(){return adminApi("master_history")},
  async list(){return adminApi("list")},
  async read(id){const r=await adminApi("read",{id});if(!r)throw Error("ไม่พบโปรเจกต์");return r},
  async history(id){return adminApi("history",{id})},
