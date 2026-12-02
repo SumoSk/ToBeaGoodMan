@@ -1431,3 +1431,8 @@ dialog.vn-asset-lightbox[open]{display:flex;flex-direction:column}
 .vn-chapter-compact .vn-chapter-footer .vn-chapter-replay{display:block;min-height:44px!important;width:100%;margin:0!important;padding:6px 8px!important;border:1px solid #86744f!important;border-radius:7px;background:#202632!important;color:#f5dfb1!important;font-size:13px!important;white-space:normal;touch-action:manipulation}
 @media(min-width:760px){.vn-chapter-compact .vn-chapter-footer-replay{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.vn-stage .vn-identity-warning,.vn-stage .vn-score-hit-risk{animation:none}}
+
+/* Creator-only reference labels in the full-screen test, not public playback. */
+.vn-creator-reference{display:none}
+.vn-stage.vn-live-creator:is(.vn-full,:fullscreen) .vn-creator-reference{display:block;font:11px/1.4 system-ui,sans-serif;color:#e2bf85;opacity:.9;overflow-wrap:anywhere;user-select:text;-webkit-user-select:text;letter-spacing:0;margin:0 0 4px}
+.vn-stage.vn-live-creator:is(.vn-full,:fullscreen) .vn-cutscene-reading>.vn-creator-reference{font-size:11px;text-align:left}
