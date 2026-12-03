@@ -1641,3 +1641,26 @@ dialog.ms-content-tabs .studio-edit-panel{padding:3px}
  dialog.ms-content-tabs>.vn-live-header h2{font-size:12px}
  dialog.ms-content-tabs>.vn-live-fields textarea{font-size:16px;min-height:125px}
 }
+
+
+/* V80: fixed navigation and save controls for the reusable content editor. */
+dialog.ms-content-tabs>.ms-content-meta{display:flex;align-items:center;justify-content:space-between;gap:6px;flex:none;min-width:0}
+dialog.ms-content-tabs .ms-content-position{color:#a9bfd4;font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+dialog.ms-content-tabs .ms-content-hint{font-size:11px;color:#a9bfd4;flex:0 1 auto;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+dialog.ms-content-tabs .ms-content-hint[data-state=dirty]{color:#f1d18a}
+dialog.ms-content-tabs .ms-content-hint[data-state=saved]{color:#a7e6bd}
+dialog.ms-content-tabs .ms-content-hint[data-state=error]{color:#ffb4a7}
+dialog.ms-content-tabs>.vn-live-footer{display:flex;justify-content:space-between;align-items:center;gap:4px}
+dialog.ms-content-tabs .ms-content-travel,dialog.ms-content-tabs .ms-content-actions{display:flex;gap:4px;align-items:center;min-width:0}
+dialog.ms-content-tabs .ms-content-actions{margin-left:auto}
+dialog.ms-content-tabs .ms-editor-save{background:#295c48;border-color:#4c9475;font-weight:700}
+dialog.ms-content-tabs .vn-live-footer button{font-size:12px;padding:5px 8px;white-space:nowrap;min-height:34px}
+dialog.ms-content-tabs .vn-live-footer button:disabled{opacity:.4}
+@media(max-width:700px){
+ dialog.ms-content-tabs>.ms-content-meta{gap:3px}
+ dialog.ms-content-tabs .ms-content-position,dialog.ms-content-tabs .ms-content-hint{font-size:10px}
+ dialog.ms-content-tabs>.vn-live-footer{flex-wrap:nowrap}
+ dialog.ms-content-tabs .ms-content-travel,dialog.ms-content-tabs .ms-content-actions{gap:2px}
+ dialog.ms-content-tabs .vn-live-footer button{font-size:11px;padding:4px;min-height:34px}
+}
+@media(max-width:360px){dialog.ms-content-tabs>.vn-live-footer{flex-wrap:wrap}dialog.ms-content-tabs .ms-content-actions{margin-left:auto}}
