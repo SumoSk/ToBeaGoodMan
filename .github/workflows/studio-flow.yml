@@ -7,19 +7,36 @@ on:
 permissions:
   contents: read
 jobs:
-  browser:
+  engine:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
       - run: node tests/studio-flow.cjs
+  ai:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
       - run: node tests/studio-ai.cjs
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
       - run: npm install --no-save --package-lock=false playwright
       - run: npx playwright install --with-deps chromium webkit
       - name: Start local test server
+        id: server
         run: |
           python3 -m http.server 8765 > /tmp/studio-server.log 2>&1 &
           for i in $(seq 1 30); do curl -fsS http://127.0.0.1:8765/story-map.html >/dev/null && exit 0; sleep 1; done
@@ -27,11 +44,11 @@ jobs:
       - name: Mobile toolbar browser tests (Chromium and WebKit)
         run: node tests/studio-flow-toolbar.cjs
       - name: Player browser tests
-        if: always() && !cancelled()
+        if: always() && !cancelled() && steps.server.outcome == 'success'
         run: node tests/studio-flow-player.cjs
       - name: AI Workspace browser tests
-        if: always() && !cancelled()
+        if: always() && !cancelled() && steps.server.outcome == 'success'
         run: node tests/studio-ai-browser.cjs
       - name: Full Studio browser tests
-        if: always() && !cancelled()
+        if: always() && !cancelled() && steps.server.outcome == 'success'
         run: node tests/studio-flow-browser.cjs
