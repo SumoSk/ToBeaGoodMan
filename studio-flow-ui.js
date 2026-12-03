@@ -298,13 +298,13 @@ function choiceRouteFields(host,g,nodeId,choiceId){
  for(const id of [draft.pass,draft.fail])if(id&&!targets.some(x=>x[0]===id))targets.push([id,(E.getNode(g,id)?.title||id)+" · ปลายทางเดิม"]);
  const chance=el("section",null,"flow-rule");
  const paint=()=>{chance.hidden=draft.mode!=="chance";const label=draft.mode==="chance"?"ฉากเมื่อสำเร็จ":"ฉากถัดไป";pass.parentElement.firstChild.textContent=label;pass.setAttribute("aria-label",label)};
- field(host,"ลักษณะคำตอบ",draft.mode,v=>{draft.mode=v;if(v==="chance"&&!draft.stat&&stats.length)draft.stat=(stats.find(x=>/(?:^|_)charm$/.test(x.id))||stats[0]).id;stat.value=draft.stat;paint()},[["normal","ธรรมดา · ทางเดียว"],["chance","วัดค่าพลัง · สองทาง"]]);
+ field(host,"ลักษณะคำตอบ",draft.mode,v=>{draft.mode=v;stat.value=draft.stat;paint()},[["normal","ธรรมดา · ทางเดียว"],["chance","วัดค่าพลัง · สองทาง"]]);
  const pass=field(host,"ฉากถัดไป",draft.pass,v=>draft.pass=v,targets);
  host.append(chance);
  const stat=field(chance,"ค่าพลังที่ใช้วัด",draft.stat,v=>draft.stat=v,[["","— เลือกค่าพลัง —"],...stats.map(v=>[v.id,v.name])]);
  field(chance,"ฉากเมื่อไม่สำเร็จ",draft.fail,v=>draft.fail=v,targets);
  note(chance,"เลือกฉากทั้งสองทางก่อนบันทึก · คัทซีนและคะแนนแยกเส้นเดิมจะไม่ถูกลบ");
- if(e?.play.conditions?.length)note(host,"เงื่อนไขเดิมยังอยู่ · หากไม่ผ่านเงื่อนไขหรือการวัด จะไปทางไม่สำเร็จ");
+ if(e?.play.conditions?.length)note(host,"เงื่อนไขเดิมยังอยู่ · การเลือกธรรมดาจะปิดเฉพาะการสุ่มค่าพลัง ไม่ลบเงื่อนไขเดิม");
  if(e?.play.chance)note(host,"เปลี่ยนเป็นธรรมดาแล้วจะไม่สุ่ม · คัทซีนและผลคะแนนฝั่งไม่ผ่านยังเก็บไว้ แต่ต้องเลือกปลายทางใหม่เมื่อเปิดใช้สองทางอีกครั้ง");
  note(host,"ผลเส้นทางมีผลเมื่อเลือกคำตอบครั้งถัดไป · ย้อนกลับเพื่อลองใหม่ได้");
  paint();return draft
