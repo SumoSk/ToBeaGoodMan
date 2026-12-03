@@ -1531,3 +1531,42 @@ dialog.media-studio[open]{display:flex;flex-direction:column;gap:10px}
  .media-studio .ms-footer{font-size:10px}
  .media-studio .ms-status{font-size:11px;line-height:1.25}
 }
+
+
+/* Media Studio V73: denser controls, script copy on each scene. */
+dialog.media-studio[open]{padding:7px;gap:4px}
+.media-studio .ms-header,.media-studio .ms-tools,.media-studio .ms-actions,.media-studio .ms-scene-buttons,.media-studio .ms-source-bar,.media-studio .ms-mode-bar{gap:4px}
+.media-studio .ms-header h2{font-size:15px}
+.media-studio .ms-header button,.media-studio .ms-switch button,.media-studio .ms-scene-buttons>button,.media-studio .ms-source-bar>button,.media-studio .ms-mode-bar>button,.media-studio .ms-pager>button,.media-studio .ms-more[open]>button{min-height:25px;height:auto;padding:3px 7px;font-size:11px;line-height:1.3;border-radius:5px}
+.media-studio .ms-more>summary{min-height:25px;padding:3px 7px;font-size:11px;border-radius:5px}
+.media-studio .ms-tools{padding:4px;gap:4px}
+.media-studio .ms-tools .flow-field>input,.media-studio .ms-tools .flow-field>select,.media-studio .ms-tools .flow-field>button,.media-studio .ms-library .flow-field>input,.media-studio .ms-library .flow-field>select{min-height:26px;padding:3px 5px;font-size:12px;line-height:1.3}
+.media-studio .ms-split{gap:5px}
+.media-studio .ms-scenes,.media-studio .ms-library{padding:5px;gap:4px}
+.media-studio .ms-scene-actions{gap:3px}
+.media-studio .ms-scene{padding:4px;gap:5px;margin-bottom:3px}
+.media-studio .ms-group{margin:5px 0 3px;font-size:12px}
+.media-studio .ms-info{gap:2px}
+.media-studio .ms-title-row{display:flex;align-items:flex-start;gap:4px;min-width:0}
+.media-studio .ms-title-row .ms-title{flex:1;min-width:0;font-size:12px;min-height:22px;padding:2px 0;line-height:1.35}
+.media-studio .ms-copy{flex:0 0 auto;align-self:flex-start;white-space:nowrap;min-height:24px;font-size:10px;line-height:1.2;padding:3px 5px;color:#d3e6f6;background:#253a4c;border:1px solid #4c657a;border-radius:4px}
+.media-studio .ms-copy:disabled{opacity:.4}
+.media-studio .ms-target{flex:1}
+.media-studio .ms-mode-bar{padding:2px}
+.media-studio .ms-pager{padding-top:2px}
+.media-studio .ms-source-bar>button:last-child{min-width:28px}
+dialog.ms-copy-dialog{width:min(560px,92vw);max-height:80dvh;padding:10px}
+dialog.ms-copy-dialog textarea{width:100%;min-height:140px;max-height:55dvh;resize:vertical;font-size:16px;white-space:pre-wrap}
+dialog.ms-copy-dialog h3,dialog.ms-copy-dialog p{margin:4px 0}
+@media(max-width:700px){
+ dialog.media-studio[open]{padding:5px;gap:3px}
+ .media-studio .ms-header button,.media-studio .ms-switch button,.media-studio .ms-scene-buttons>button,.media-studio .ms-source-bar>button,.media-studio .ms-mode-bar>button,.media-studio .ms-pager>button,.media-studio .ms-more>summary{min-height:30px;padding:3px 5px;font-size:11px}
+ .media-studio .ms-tools .flow-field>input,.media-studio .ms-tools .flow-field>select,.media-studio .ms-tools .flow-field>button,.media-studio .ms-library .flow-field>input,.media-studio .ms-library .flow-field>select{min-height:30px;padding:3px 5px;font-size:12px}
+ .media-studio .ms-tools{gap:3px}
+ .media-studio .ms-scenes,.media-studio .ms-library{padding:4px;gap:3px}
+ .media-studio .ms-copy{min-height:26px;padding:3px 4px}
+ .media-studio .ms-title-row{flex-wrap:wrap;gap:2px}
+ .media-studio .ms-title-row .ms-title{flex:1 1 90px}
+ .media-studio .ms-section-head{gap:4px}
+ .media-studio .ms-section-head strong{font-size:12px}
+}
