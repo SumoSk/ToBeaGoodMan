@@ -141,7 +141,7 @@ function mediaStoryApply(g,rows,key,raw){
 }
 function mediaStudio(g,api){
  const d=el("dialog",null,"flow-preview-dialog media-studio"),head=el("header",null,"ms-header"),tools=el("div",null,"ms-tools"),split=el("div",null,"ms-split"),left=el("section",null,"ms-scenes"),right=el("section",null,"ms-library"),list=el("div",null,"ms-scene-list"),grid=el("div",null,"ms-grid"),status=el("p","กำลังโหลดคลังสื่อ…","flow-note ms-status"),summary=el("strong",""),chosen=new Set();
- let rows=mediaStoryRows(g),chapter=rows[0]?.group||"",filter="all",kind="",query="",mediaQuery="",items=[],busy=false,auto=true,active="",page=0,assetPage=0,assetMode="all";const pageSize=24,assetPageSize=24,recent=new Map(),catalogOrder=new Map(),renderedScenes=new Map();let libraryDirty=true,libraryReset=false,sceneCount=0,catalogStarted=false;let dirty=false,saving=false,editVersion=0,saveTimer=null,changed=false,contentOpen=false;const pendingThumbs=new WeakMap();const thumbObserver=typeof root.IntersectionObserver==="function"?new root.IntersectionObserver(entries=>{for(const entry of entries)if(entry.isIntersecting){thumbObserver.unobserve(entry.target);const load=pendingThumbs.get(entry.target);pendingThumbs.delete(entry.target);if(entry.target.isConnected)load?.()}},{rootMargin:"64px"}):null;
+ let rows=mediaStoryRows(g),chapter=rows[0]?.group||"",filter="all",kind="",query="",mediaQuery="",items=[],busy=false,auto=true,active="",page=0,assetPage=0,assetMode="all";const pageSize=24,assetPageSize=24,recent=new Map(),catalogOrder=new Map(),renderedScenes=new Map();let libraryDirty=true,libraryReset=false,sceneCount=0,catalogStarted=false;let dirty=false,saving=false,editVersion=0,saveTimer=null,changed=false,contentOpen=false,editorSaveState=null;const pendingThumbs=new WeakMap();const thumbObserver=typeof root.IntersectionObserver==="function"?new root.IntersectionObserver(entries=>{for(const entry of entries)if(entry.isIntersecting){thumbObserver.unobserve(entry.target);const load=pendingThumbs.get(entry.target);pendingThumbs.delete(entry.target);if(entry.target.isConnected)load?.()}},{rootMargin:"64px"}):null;
  const assertGraph=()=>{if(api.get()!==g)throw Error("แท็บงานเปลี่ยนแล้ว กรุณาเปิดใหม่")};
  // Resize preview URLs only; original saved media URLs are never modified.
  function previewUrl(src){try{const u=new URL(src);if(u.hostname==="res.cloudinary.com"&&/\/image\/upload\/(?:v\d+\/)?goodman\//.test(u.pathname))u.pathname=u.pathname.replace("/image/upload/","/image/upload/w_320,h_240,c_limit,q_auto,f_auto/");return u.href}catch(_){return src}}
@@ -151,7 +151,7 @@ function mediaStudio(g,api){
  function scriptText(row){if(!row)return "";const parts=[row.cut?row.answer:"",row.context].filter(v=>typeof v==="string"&&v.trim());return [...new Set(parts)].join("\n\n")}
  async function copyScript(row,btn){const value=scriptText(row);if(!value)return;const label=btn.textContent;let copied=false;
   try{if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(value);copied=true}}catch(_){}
-  if(!copied){const field=el("textarea");field.value=value;field.readOnly=true;field.style.cssText="position:absolute;left:0;top:0;width:1px;height:1px;opacity:0;pointer-events:none";d.append(field);try{field.focus();field.select();field.setSelectionRange(0,value.length);copied=!!document.execCommand("copy")}catch(_){}finally{field.remove();btn.focus()}}
+  if(!copied){const field=el("textarea");field.value=value;field.readOnly=true;field.style.cssText="position:absolute;left:0;top:0;width:1px;height:1px;opacity:0;pointer-events:none";(btn.closest("dialog")||d).append(field);try{field.focus();field.select();field.setSelectionRange(0,value.length);copied=!!document.execCommand("copy")}catch(_){}finally{field.remove();btn.focus()}}
   if(copied){btn.textContent="✓ คัดลอกแล้ว";setTimeout(()=>{if(btn.isConnected)btn.textContent=label},1200);return}
   const manual=el("dialog",null,"flow-preview-dialog ms-copy-dialog"),area=el("textarea");area.value=value;area.readOnly=true;manual.append(el("h3","คัดลอกบท"),el("p","เลือกข้อความแล้วกดคัดลอก"),area,button("ปิด",()=>manual.close()));document.body.append(manual);manual.addEventListener("close",()=>manual.remove(),{once:true});manual.showModal();area.focus();area.select();area.setSelectionRange(0,value.length);
  }
@@ -160,19 +160,19 @@ function mediaStudio(g,api){
 
  function openContent(id){
   assertGraph();if(saving)throw Error("กำลังเซฟออนไลน์ กรุณาลองอีกครั้งเมื่อเซฟเสร็จ");if(contentOpen)return;
-  const selected=rows.find(r=>r.id===id);if(!selected)throw Error("ไม่พบฉาก กรุณาเลือกใหม่");selectScene(id);clearTimeout(saveTimer);contentOpen=true;
+  let selected=rows.find(r=>r.id===id);if(!selected)throw Error("ไม่พบฉาก กรุณาเลือกใหม่");const initialId=id,initialPage=page,initialScroll=list.scrollTop;let moved=false;const ordered=visibleRows().map(r=>r.id);if(!ordered.includes(id))ordered.push(id);selectScene(id);clearTimeout(saveTimer);contentOpen=true;
   const shell=choiceShortcutDialog("แก้ไข · "+selected.label,d);shell.d.classList.add("ms-content-editor","ms-content-tabs");
-  const nav=el("nav",null,"ms-content-nav"),hint=el("small","แก้ไขต้นฉบับ · เซฟออนไลน์เมื่อกลับหน้าจัดรูป","ms-content-hint");nav.setAttribute("aria-label","หมวดแก้ไข");shell.d.insertBefore(nav,shell.body);shell.d.insertBefore(hint,shell.body);
-  let group="text",generation=0,painted=0,closed=false,refreshTimer=null,draftCommit=null,draftBusy=false,invalid=false,subview=null;
-  const entries=selected.edgeId?[["text","บท"],["answers","คำตอบ"],["media","รูป"],["route","เส้นทาง"],["cuts","คัทซีน"],["settings","ตั้งค่า"]]:selected.openingIndex!=null?[["text","บท"],["media","รูป"],["settings","ตั้งค่า"],["chapter","เชปเตอร์"]]:selected.chapter?[["text","บท"],["media","รูป"],["chapter","เชปเตอร์"],["missions","ภารกิจ"]]:[["text","บท"],...(!selected.node?.play?.end&&!selected.node?.play?.auto?[["answers","คำตอบ"]]:[]),["media","รูป"],["advanced","ตั้งค่า"]];
-  const tabs=new Map();
+  const nav=el("nav",null,"ms-content-nav"),hint=el("small","","ms-content-hint"),position=el("small","","ms-content-position"),header=shell.d.querySelector(".vn-live-header"),heading=header.querySelector("h2");nav.setAttribute("aria-label","หมวดแก้ไข");hint.setAttribute("role","status");position.setAttribute("aria-live","polite");shell.d.insertBefore(nav,shell.body);const meta=el("div",null,"ms-content-meta");meta.append(position,hint);shell.d.insertBefore(meta,shell.body);
+  let group="text",generation=0,painted=0,closed=false,refreshTimer=null,draftCommit=null,draftBusy=false,invalid=false,subview=null,editorSaving=false,pendingInput=false;
+  const entriesFor=selected=>selected.edgeId?[["text","บท"],["answers","คำตอบ"],["media","รูป"],["route","เส้นทาง"],["cuts","คัทซีน"],["settings","ตั้งค่า"]]:selected.openingIndex!=null?[["text","บท"],["media","รูป"],["settings","ตั้งค่า"],["chapter","เชปเตอร์"]]:selected.chapter?[["text","บท"],["media","รูป"],["chapter","เชปเตอร์"],["missions","ภารกิจ"]]:[["text","บท"],...(!selected.node?.play?.end&&!selected.node?.play?.auto?[["answers","คำตอบ"]]:[]),["media","รูป"],["advanced","ตั้งค่า"]];
+  const tabs=new Map();const syncEditorSave=(message=saveState.textContent,mode=saveState.dataset.state||"")=>{hint.textContent=pendingInput?"มีข้อความรอบันทึก":message;hint.dataset.state=pendingInput?"dirty":mode;hint.title=hint.textContent};editorSaveState=syncEditorSave;
   const localEdit=(fn,label)=>{assertGraph();if(!api.mediaEdit)throw Error("กรุณารีเฟรช Studio เป็นรุ่นล่าสุด");api.mediaEdit(fn,label);if(selected.cut&&/ลบคัทซีน|จัดลำดับคัทซีน|ลบคำตอบ|ลบเส้น|ลบบล็อก|ลบโหนด/.test(label||"")){chosen.clear();active="";invalid=true}generation++;markDirty();if(!draftBusy)scheduleRefresh()};
   const local={...api,edit:localEdit,node:id=>openSubview("node",id),edge:id=>openSubview("edge",id),remove:n=>{if(!api.mediaRemove)throw Error("กรุณารีเฟรช Studio เป็นรุ่นล่าสุด");const before=g.nodes.length;api.mediaRemove(n,localEdit);if(g.nodes.length!==before){draftCommit=null;shell.d.close()}},deleteEdge:id=>{if(!confirm("ลบเส้นเชื่อมนี้พร้อมคัทซีนของเส้นหรือไม่?"))return;localEdit(()=>{g.edges=g.edges.filter(e=>e.id!==id)},"ลบเส้น");subview=null;paint()}};
   function current(){return invalid?null:mediaStoryRows(g).find(x=>x.id===id)}
-  function flushDraft(){document.activeElement?.blur();if(!draftCommit)return;draftBusy=true;try{draftCommit();draftCommit=null}finally{draftBusy=false}}
-  function scheduleRefresh(){clearTimeout(refreshTimer);refreshTimer=setTimeout(()=>{if(closed||draftCommit||painted===generation)return;const dialogs=[...document.querySelectorAll("dialog[open]")];if(dialogs.at(-1)!==shell.d)return;const focus=document.activeElement;if(focus&&shell.body.contains(focus)&&focus.matches("input,textarea,select,[contenteditable=true]"))return;paint()},160)}
-  function selectGroup(key){if(key===group&&!subview)return;flushDraft();subview=null;group=key;paint(true)}
-  for(const [key,label] of entries){const b=button(label,()=>selectGroup(key),"studio-edit-tab");tabs.set(key,b);nav.append(b)}
+  function flushDraft(){document.activeElement?.blur();if(draftCommit){draftBusy=true;try{draftCommit();draftCommit=null}finally{draftBusy=false}}pendingInput=false;syncEditorSave()}
+  function scheduleRefresh(){clearTimeout(refreshTimer);refreshTimer=setTimeout(()=>{if(closed||editorSaving||draftCommit||painted===generation)return;const dialogs=[...document.querySelectorAll("dialog[open]")];if(dialogs.at(-1)!==shell.d)return;const focus=document.activeElement;if(focus&&shell.body.contains(focus)&&focus.matches("input,textarea,select,[contenteditable=true]"))return;paint()},160)}
+  function selectGroup(key){if(editorSaving||key===group&&!subview)return;flushDraft();subview=null;group=key;paint(true)}
+  function rebuildTabs(){nav.replaceChildren();tabs.clear();const entries=entriesFor(selected);if(!entries.some(([k])=>k===group))group="text";for(const [key,label] of entries){const b=button(label,()=>selectGroup(key),"studio-edit-tab");tabs.set(key,b);nav.append(b)}}
   function openSubview(kind,id){flushDraft();subview={kind,id};paint(true)}
   function embedded(host,tab){host._msTab=tab;return host}
   function drawCut(r,tab){
@@ -198,8 +198,8 @@ function mediaStudio(g,api){
    if(part==="opening"&&group==="text")shell.body.append(button("จัดการคัทซีนเปิดบท",()=>{flushDraft();chapterEditor(g,ch,local,shell.d,()=>paint(),null,false,"opening")}));
    draftCommit=()=>{if(JSON.stringify(draft)===base)return;if(JSON.stringify(ch[part]||{})!==base)throw Error("เชปเตอร์ต้นฉบับเปลี่ยนแล้ว");localEdit(()=>ch[part]=copy(draft),"แก้ภาพและบทเชปเตอร์")};
   }
-  function paint(reset=false){if(closed)return;const scroll=reset?0:shell.body.scrollTop,opened=[...shell.body.querySelectorAll("details")].map((x,i)=>x.open?i:-1);shell.body.replaceChildren();delete shell.body._msTab;painted=generation;for(const [key,b] of tabs){b.classList.toggle("on",key===group);b.setAttribute("aria-pressed",String(key===group))}
-   try{const r=current();if(!r){note(shell.body,"ฉากถูกลบหรือจัดลำดับใหม่ · กลับไปเลือกรายการอีกครั้ง");return}
+  function paint(reset=false){if(closed||editorSaving)return;const scroll=reset?0:shell.body.scrollTop,opened=[...shell.body.querySelectorAll("details")].map((x,i)=>x.open?i:-1);shell.body.replaceChildren();delete shell.body._msTab;painted=generation;for(const [key,b] of tabs){b.classList.toggle("on",key===group);b.setAttribute("aria-pressed",String(key===group))}
+   try{const r=current();updateNav(r);if(!r){note(shell.body,"ฉากถูกลบหรือจัดลำดับใหม่ · กลับไปเลือกรายการอีกครั้ง");return}
     if(subview){const back=button("‹ กลับไปหมวดเดิม",()=>{flushDraft();subview=null;paint(true)});shell.body.append(back);const host=embedded(el("div"),subview.kind==="node"?"text":"route");shell.body.append(host);if(subview.kind==="node"){const n=E.getNode(g,subview.id);if(n)nodeEditor(host,g,n,local,shell.d)}else{const e=g.edges.find(x=>x.id===subview.id);if(e)edgeEditor(host,g,e,local)}}
     else if(r.edgeId&&["answers","route","cuts"].includes(group)){const host=embedded(el("div"),group);shell.body.append(host);if(group==="answers"){editorTabMemory.set("answer:"+String(g.play.workspace||"")+":"+r.node.id,r.choiceId);nodeEditor(host,g,r.node,local,shell.d)}else{const edge=g.edges.find(e=>e.id===r.edgeId);if(edge)edgeEditor(host,g,edge,local)}}
     else if(r.cut&&r.chapter&&group==="chapter")drawChapterGroup(r.chapter,"chapter");else if(r.cut)drawCut(r,group);
@@ -208,19 +208,27 @@ function mediaStudio(g,api){
    }catch(err){note(shell.body,err.message)}
    if(!reset)[...shell.body.querySelectorAll("details")].forEach((x,i)=>{if(opened.includes(i))x.open=true});shell.body.scrollTop=scroll;
   }
-  function finish(){flushDraft();shell.d.close()}
-  shell.d.querySelector(".vn-live-header button").onclick=()=>{try{finish()}catch(err){alert(err.message)}};
+  function finish(){if(editorSaving)return;flushDraft();shell.d.close()}
+  header.querySelector("button").onclick=()=>{try{finish()}catch(err){alert(err.message)}};
   shell.d.addEventListener("cancel",ev=>{ev.preventDefault();try{finish()}catch(err){alert(err.message)}});
   shell.d.addEventListener("focusout",scheduleRefresh);document.addEventListener("close",scheduleRefresh,true);
-  shell.foot.append(button("บันทึก / กลับไปจัดรูป",finish,"on"));
-  shell.d.addEventListener("close",()=>{closed=true;clearTimeout(refreshTimer);document.removeEventListener("close",scheduleRefresh,true);contentOpen=false;rows=mediaStoryRows(g);const valid=new Set(rows.map(r=>r.id));for(const k of chosen)if(!valid.has(k))chosen.delete(k);if(!valid.has(active))active="";paintScenes();queueSave()},{once:true});
-  try{paint(true);shell.d.showModal()}catch(err){closed=true;document.removeEventListener("close",scheduleRefresh,true);shell.d.remove();contentOpen=false;queueSave();throw err}
+  const previous=button("‹ ก่อนหน้า",()=>step(-1)),next=button("ถัดไป ›",()=>step(1)),copyBtn=button("คัดลอกบท",()=>{if(editorSaving)return;const hadDraft=!!draftCommit;flushDraft();const r=current();if(r)copyScript(r,copyBtn);if(hadDraft)paint()}),cloudBtn=button("เซฟ",()=>saveHere(),"ms-editor-save"),doneBtn=button("เสร็จ",finish,"on");
+  previous.title="ฉากก่อนหน้าในรายการที่กรองไว้";next.title="ฉากถัดไปในรายการที่กรองไว้";cloudBtn.title="บันทึกโครงการออนไลน์";doneBtn.title="บันทึกการแก้ไขและกลับไปจัดรูป";
+  const travel=el("div",null,"ms-content-travel"),actions=el("div",null,"ms-content-actions");travel.append(previous,next);actions.append(copyBtn,cloudBtn,doneBtn);shell.foot.append(travel,actions);
+  function updateNav(r){const ix=ordered.indexOf(id);heading.textContent="แก้ไข · "+(r?.label||selected.label);position.textContent=(ix>=0?(ix+1)+" / "+ordered.length+" · ":"")+(r?.groupName||selected.groupName||"");previous.disabled=invalid||ix<=0;next.disabled=invalid||ix<0||ix>=ordered.length-1;copyBtn.disabled=!r;syncEditorSave()}
+  function step(delta){if(editorSaving||invalid)return;flushDraft();const ix=ordered.indexOf(id),fresh=mediaStoryRows(g);let target=null;for(let k=ix+delta;k>=0&&k<ordered.length;k+=delta){target=fresh.find(r=>r.id===ordered[k]);if(target)break}if(!target){paint();return}rows=fresh;id=target.id;selected=target;moved=true;subview=null;selectScene(id);rebuildTabs();paint(true)}
+  async function saveHere(){if(editorSaving)return;try{flushDraft()}catch(err){alert(err.message);return}editorSaving=true;shell.body.inert=nav.inert=shell.foot.inert=true;header.querySelector("button").disabled=true;
+   try{await saveMedia(false,true)}finally{editorSaving=false;shell.body.inert=nav.inert=shell.foot.inert=false;header.querySelector("button").disabled=false;paint()}}
+  shell.body.addEventListener("input",()=>{pendingInput=true;syncEditorSave()});shell.body.addEventListener("change",()=>{if(!draftCommit){pendingInput=false;syncEditorSave()}});
+
+  shell.d.addEventListener("close",()=>{closed=true;clearTimeout(refreshTimer);document.removeEventListener("close",scheduleRefresh,true);contentOpen=false;editorSaveState=null;rows=mediaStoryRows(g);const valid=new Set(rows.map(r=>r.id));for(const k of chosen)if(!valid.has(k))chosen.delete(k);if(!valid.has(active))active="";const ix=visibleRows().findIndex(r=>r.id===active);if(ix>=0)page=Math.floor(ix/pageSize);paintScenes();if(!moved&&page===initialPage&&active===initialId)list.scrollTop=initialScroll;else if(ix>=0&&d.dataset.mobileTab!=="library")renderedScenes.get(active)?.card.scrollIntoView({block:"nearest"});queueSave()},{once:true});
+  try{rebuildTabs();paint(true);shell.d.showModal()}catch(err){closed=true;document.removeEventListener("close",scheduleRefresh,true);shell.d.remove();contentOpen=false;editorSaveState=null;queueSave();throw err}
  }
  const saveState=el("small",api.mediaLinked?.()?"พร้อมบันทึก":"ยังไม่เชื่อม Cloud","ms-save-state"),saveBtn=button("เซฟ",()=>saveMedia(false),"ms-save-btn on");
  saveState.setAttribute("role","status");saveBtn.title="บันทึกโครงการออนไลน์";saveBtn.disabled=false;
- function setSaveState(text,mode){saveState.textContent=text;saveState.dataset.state=mode;saveState.title=text}
+ function setSaveState(text,mode){saveState.textContent=text;saveState.dataset.state=mode;saveState.title=text;editorSaveState?.(text,mode)}
  function queueSave(){clearTimeout(saveTimer);if(dirty&&!saving&&!contentOpen&&d.isConnected&&api.mediaLinked?.())saveTimer=setTimeout(()=>saveMedia(true),1200)}
- async function saveMedia(autoSave=false){if(saving||contentOpen||autoSave&&!dirty)return;clearTimeout(saveTimer);saving=true;saveBtn.disabled=true;const version=editVersion;setSaveState("กำลังเซฟ…","saving");let retry=false;
+ async function saveMedia(autoSave=false,fromEditor=false){if(saving||contentOpen&&!fromEditor||autoSave&&!dirty)return;clearTimeout(saveTimer);saving=true;saveBtn.disabled=true;const version=editVersion;setSaveState("กำลังเซฟ…","saving");let retry=false;
   try{assertGraph();if(!api.mediaFlush||!api.mediaSave)throw Error("กรุณารีเฟรช Studio เป็นรุ่นล่าสุด");await api.mediaFlush();
    if(!api.mediaLinked?.()){setSaveState("เก็บในเครื่องแล้ว · ยังไม่เชื่อม Cloud","dirty");if(!autoSave)alert("เก็บงานในเครื่องแล้ว กรุณาปิด Media Studio และเลือกโครงการออนไลน์จากปุ่มบันทึก");return}
    const result=await api.mediaSave({auto:autoSave,progress:v=>{setSaveState(v,"saving")}});
