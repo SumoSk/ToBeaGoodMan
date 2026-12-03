@@ -10,6 +10,30 @@ await page.evaluate(()=>{globalThis.StudioDesign={database:()=>({variables:[],me
 await page.addScriptTag({url:"http://127.0.0.1:8765/studio-flow-ui.js"});
 
 
+/* Live answer type and both route destinations: actual preview, not the graph panel. */
+{
+ const p=await browser.newPage({viewport:{width:390,height:844}});
+ try{
+ await p.route("**/live-route-test",r=>r.fulfill({contentType:"text/html; charset=utf-8",body:"<!doctype html><html><head><meta name='viewport' content='width=device-width,initial-scale=1'></head><body></body></html>"}));
+ await p.goto("http://127.0.0.1:8765/live-route-test");
+ await p.addStyleTag({url:"http://127.0.0.1:8765/studio-flow.css"});
+ await p.addScriptTag({url:"http://127.0.0.1:8765/studio-flow.js"});
+ await p.evaluate(()=>{globalThis.StudioDesign={database:()=>({variables:[],mechanisms:[],trial:{}})}});
+ await p.addScriptTag({url:"http://127.0.0.1:8765/studio-flow-ui.js"});
+ await p.evaluate(()=>{const g=StudioFlow.sample();g.play.variables.push({id:"charm",name:"เสน่ห์",type:"number",initial:100,min:0,max:100},{id:"wit",name:"ไหวพริบ",type:"number",initial:50,min:0,max:100});const e=g.edges[0];e.play.conditions=[];e.play.fail=null;e.play.cutscenes={pass:[{type:"story",title:"ฉากเดิม",text:"ผลเดิม"}]};globalThis.routeGraph=g;globalThis.routeBefore=JSON.stringify(g);StudioFlowUI.preview(g,"birth",{get:()=>g,edit:fn=>fn(),edge:()=>{throw Error("must not leave live preview")}})});
+ const stage=p.locator(".studio-game-dialog .vn-stage");
+ async function openEditor(){await stage.locator(".vn-live-choice .vn-live-dot").first().click();await stage.getByRole("button",{name:"✎ แก้คำตอบ",exact:true}).click();const d=stage.locator(".vn-live-editor[open]");await d.getByRole("button",{name:"ลักษณะคำตอบ / เส้นทาง",exact:true}).click();return d}
+ let d=await openEditor();await d.getByLabel("ลักษณะคำตอบ",{exact:true}).selectOption("chance");await d.getByLabel("ค่าพลังที่ใช้วัด",{exact:true}).selectOption("charm");await d.getByLabel("ฉากเมื่อสำเร็จ",{exact:true}).selectOption("work");await d.getByLabel("ฉากเมื่อไม่สำเร็จ",{exact:true}).selectOption("death");await d.getByRole("button",{name:"ยกเลิก",exact:true}).click();
+ assert.equal(await p.evaluate(()=>JSON.stringify(routeGraph)),await p.evaluate(()=>routeBefore));
+ d=await openEditor();await d.getByLabel("ลักษณะคำตอบ",{exact:true}).selectOption("chance");await d.getByLabel("ค่าพลังที่ใช้วัด",{exact:true}).selectOption("charm");await d.getByLabel("ฉากเมื่อสำเร็จ",{exact:true}).selectOption("work");await d.getByLabel("ฉากเมื่อไม่สำเร็จ",{exact:true}).selectOption("death");await d.getByRole("button",{name:"บันทึกการแก้ไข",exact:true}).click();
+ assert.deepEqual(await p.evaluate(()=>{const e=routeGraph.edges[0];return [e.to,e.play.fail.to,e.play.chance.var,e.play.cutscenes.pass[0].title]}),["work","death","charm","ฉากเดิม"]);
+ assert.equal(await stage.locator(".vn-choice-stat").first().textContent(),"เสน่ห์");
+ await stage.locator(".vn-live-choice .vn-live-dot").first().click();await stage.getByRole("button",{name:"⚄ วัดค่าพลัง / เส้นสำเร็จและไม่สำเร็จ",exact:true}).click();d=stage.locator(".vn-live-editor[open]");await d.getByLabel("ค่าพลังที่ใช้วัด",{exact:true}).selectOption("wit");await d.getByRole("button",{name:"บันทึกเส้นทาง",exact:true}).click();assert.equal(await stage.locator(".vn-choice-stat").first().textContent(),"ไหวพริบ");
+ assert.deepEqual(await p.evaluate(()=>{const g=routeGraph,e=g.edges[0];return [e.play.chance.var,e.play.fail.to,StudioFlow.audit(g).length]}),["wit","death",0]);
+ console.log("Live answer routing: cancel, convert, power, pass/fail destinations, preserve cutscene and refresh preview passed");
+ }finally{await p.close()}
+}
+
 /* Author registry uses actual graph metadata, not a parallel data store. */
 await page.evaluate(()=>{const g=StudioFlow.sample();g.play.advanced={people:{iris:{name:"อริส",introRole:"เลขา"},pakin:{name:"ภาคิน"}},evidenceDefinitions:{letter:{name:"จดหมาย",personWeights:{iris:2}}}};globalThis.registryGraph=g;globalThis.registryApi={get:()=>g,workOwner:()=>g.play.workspace,workspaces:()=>[],edit:fn=>fn()};globalThis.registryHost=document.createElement("section");document.body.append(registryHost);StudioFlowUI.characterTab(registryHost,registryApi)});
 assert.equal(await page.locator(".studio-registry-card").count(),2);
