@@ -1474,3 +1474,60 @@ dialog.media-studio[open]{display:flex;flex-direction:column;gap:10px}
 .media-studio .ms-status,.media-studio .ms-footer{font-size:11px;margin:0;color:#a6bad0;overflow-wrap:anywhere}
 .media-studio .ms-switch{display:none}
 @media(max-width:700px){dialog.media-studio{width:98vw;max-width:98vw;height:96dvh;max-height:96dvh;padding:7px;gap:6px}.media-studio .ms-header h2{font-size:15px}.media-studio button{min-height:42px}.media-studio .ms-tools{gap:5px;padding:5px}.media-studio .ms-tools .flow-field{flex:1 1 40%}.media-studio .ms-split{display:flex;flex-direction:column}.media-studio .ms-split>section{flex:1;min-height:0}.media-studio .ms-switch{display:flex;gap:6px}.media-studio .ms-switch button{flex:1}.media-studio[data-mobile-tab=scenes] .ms-library,.media-studio[data-mobile-tab=library] .ms-scenes{display:none}.media-studio .ms-scene{grid-template-columns:24px 82px minmax(0,1fr)}.media-studio .ms-scene.ms-cut{margin-left:6px}.media-studio .ms-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+
+/* Media Studio: compact scene selection and dedicated upload/library workflow. */
+.media-studio .ms-header{gap:6px;flex-wrap:nowrap}
+.media-studio .ms-header h2{margin:0;font-size:18px;white-space:nowrap}
+.media-studio .ms-header .ms-subtitle{margin-right:auto;font-size:11px;color:#a8bfd2}
+.media-studio .ms-header .ms-legacy{margin-left:auto;font-size:12px}
+.media-studio .ms-tools{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.35fr) auto;align-items:end;gap:6px}
+.media-studio .ms-tools>label:last-child{display:flex;align-items:center;gap:5px;font-size:11px;white-space:normal}
+.media-studio .ms-tools>label:last-child input{width:18px;height:18px;margin:0;flex:none}
+.media-studio .ms-section-head{display:flex;align-items:center;justify-content:space-between;gap:6px;min-width:0}
+.media-studio .ms-section-head strong{font-size:13px;flex-basis:auto;color:#e6eff7;white-space:nowrap}
+.media-studio .ms-section-head>strong:nth-child(2){font-size:11px;color:#a9bfd4;font-weight:500;white-space:normal;text-align:right}
+.media-studio .ms-scene-actions{display:flex;flex-direction:column;align-items:stretch;gap:6px}
+.media-studio .ms-scene-buttons,.media-studio .ms-source-bar,.media-studio .ms-mode-bar{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.media-studio .ms-scene-buttons>button{flex:1;font-size:12px}
+.media-studio .ms-more{position:relative;flex:0 0 auto}
+.media-studio .ms-more>summary{cursor:pointer;list-style:none;border:1px solid #425263;border-radius:7px;padding:8px;background:#25313f;font-size:12px;min-height:34px;display:flex;align-items:center}
+.media-studio .ms-more>summary::-webkit-details-marker{display:none}
+.media-studio .ms-more[open]{display:flex;flex-wrap:wrap;gap:4px}
+.media-studio .ms-more[open]>button{font-size:11px;padding:5px}
+.media-studio .ms-target{min-width:0;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#a9c7e0;font-size:11px}
+.media-studio .ms-source-bar>button:first-child{flex:1;background:#315c80;font-weight:650}
+.media-studio .ms-source-bar>button:last-child{flex:none;min-width:40px}
+.media-studio .ms-mode-bar{padding:3px;border-radius:8px;background:#1a2837}
+.media-studio .ms-mode-bar>button{flex:1;border:0;min-width:0;background:transparent;font-size:12px}
+.media-studio .ms-mode-bar>button.on{background:#315c80;color:#f0f7ff}
+.media-studio .ms-library>.ms-actions:not(.ms-pager){display:grid;grid-template-columns:minmax(0,0.85fr) minmax(0,1.3fr);gap:6px}
+.media-studio .ms-library>.ms-actions:not(.ms-pager) .flow-field{min-width:0}
+.media-studio .ms-library .ms-grid{grid-template-columns:repeat(auto-fill,minmax(116px,1fr))}
+.media-studio .ms-asset-button{gap:3px;background:#1b2836;padding:5px}
+.media-studio .ms-asset-button>small{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;min-height:2.5em;line-height:1.25}
+.media-studio .ms-asset-meta{display:flex;align-items:center;justify-content:space-between;gap:4px}
+.media-studio .ms-asset-meta small{color:#9bb2c7;font-size:10px}
+.media-studio .ms-asset-meta .ms-fresh{color:#b9e6c9}
+.media-studio .ms-pager{justify-content:space-between;flex-wrap:nowrap;gap:5px;padding-top:4px;border-top:1px solid #314254}
+.media-studio .ms-pager>button{font-size:11px;padding:5px 8px}
+.media-studio .ms-pager>small{white-space:nowrap;font-variant-numeric:tabular-nums}
+@media(max-width:700px){
+ dialog.media-studio[open]{gap:5px;padding:7px}
+ .media-studio .ms-header h2{font-size:16px;margin-right:auto}
+ .media-studio .ms-header .ms-subtitle{display:none}
+ .media-studio .ms-header .ms-legacy{font-size:11px;padding:5px 7px}
+ .media-studio .ms-header button{min-height:38px;font-size:12px}
+ .media-studio .ms-tools{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:5px;padding:5px}
+ .media-studio .ms-tools .flow-field{font-size:11px}
+ .media-studio .ms-tools .flow-field input,.media-studio .ms-tools .flow-field select,.media-studio .ms-tools .flow-field button{font-size:14px;min-height:38px;padding:5px 7px}
+ .media-studio[data-mobile-tab=library] .ms-tools{display:none}
+ .media-studio .ms-switch button{font-size:12px;min-height:40px;padding:5px}
+ .media-studio .ms-scenes,.media-studio .ms-library{padding:6px;gap:5px}
+ .media-studio .ms-scene-buttons>button,.media-studio .ms-more>summary{min-height:38px}
+ .media-studio .ms-library .ms-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .media-studio .ms-library .flow-field input,.media-studio .ms-library .flow-field select{font-size:14px;padding:5px 7px;min-height:38px}
+ .media-studio .ms-mode-bar>button{min-height:38px}
+ .media-studio .ms-footer{font-size:10px}
+ .media-studio .ms-status{font-size:11px;line-height:1.25}
+}
