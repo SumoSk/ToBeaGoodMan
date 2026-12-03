@@ -1584,3 +1584,18 @@ dialog.ms-copy-dialog h3,dialog.ms-copy-dialog p{margin:4px 0}
 .media-studio .ms-target-box .ms-copy{align-self:center}
 .media-studio .ms-switch button{margin:0}
 .media-studio .ms-scene button,.media-studio .ms-asset-button{margin:0}
+
+
+/* Media Studio V77: compact save status and explicit cloud save. */
+.media-studio .ms-header .ms-save-state{flex:1;min-width:0;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px;color:#a9bfd4}
+.media-studio .ms-header .ms-save-state[data-state=dirty]{color:#f1d18a}
+.media-studio .ms-header .ms-save-state[data-state=saved]{color:#a7e6bd}
+.media-studio .ms-header .ms-save-state[data-state=error]{color:#ffb4a7}
+.media-studio .ms-header .ms-save-btn{flex:none;background:#295c48;border-color:#4c9475;font-weight:700;min-width:45px}
+.media-studio .ms-header .ms-legacy{margin-left:0}
+@media(max-width:700px){
+ .media-studio .ms-header{flex-wrap:wrap;gap:3px}
+ .media-studio .ms-header h2{margin-right:0;font-size:14px}
+ .media-studio .ms-header .ms-save-state{order:5;flex:1 0 100%;max-width:100%;font-size:10px;line-height:1.3}
+ .media-studio .ms-header .ms-legacy{margin-left:auto;font-size:10px}
+}
