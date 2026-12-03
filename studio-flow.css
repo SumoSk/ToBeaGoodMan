@@ -1599,3 +1599,22 @@ dialog.ms-copy-dialog h3,dialog.ms-copy-dialog p{margin:4px 0}
  .media-studio .ms-header .ms-save-state{order:5;flex:1 0 100%;max-width:100%;font-size:10px;line-height:1.3}
  .media-studio .ms-header .ms-legacy{margin-left:auto;font-size:10px}
 }
+
+
+/* Media Studio V78: one compact entry to the original scene editors. */
+.media-studio .ms-row-actions{display:flex;align-items:center;gap:3px;flex:0 0 auto;flex-wrap:wrap}
+.media-studio .ms-edit{color:#f3dcaa;background:#3b382d;border-color:#89754e}
+.media-studio .ms-target-box{flex-wrap:wrap}
+.media-studio .ms-target-box .ms-target{flex:1 1 110px}
+dialog.ms-content-editor{width:min(780px,96vw);max-width:96vw;max-height:94dvh}
+dialog.ms-content-editor .vn-live-fields{min-height:0;overflow:auto;overscroll-behavior:contain}
+dialog.ms-content-editor .studio-edit-tabbar{position:sticky;top:0;z-index:2;background:#141e29}
+dialog.ms-content-editor .vn-live-footer{gap:5px;flex-wrap:wrap}
+@media(max-width:700px){
+ .media-studio .ms-row-actions{gap:2px}
+ .media-studio .ms-row-actions .ms-copy{font-size:10px;padding:3px 4px;min-height:25px}
+ dialog.ms-content-editor{width:98vw;max-width:98vw;max-height:96dvh;padding:7px}
+ dialog.ms-content-editor .vn-live-fields textarea{font-size:16px}
+ dialog.ms-content-editor .studio-edit-tabbar{gap:3px}
+ dialog.ms-content-editor .studio-edit-tab{font-size:12px;min-height:34px;padding:4px}
+}
