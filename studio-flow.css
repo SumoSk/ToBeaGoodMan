@@ -1618,3 +1618,26 @@ dialog.ms-content-editor .vn-live-footer{gap:5px;flex-wrap:wrap}
  dialog.ms-content-editor .studio-edit-tabbar{gap:3px}
  dialog.ms-content-editor .studio-edit-tab{font-size:12px;min-height:34px;padding:4px}
 }
+
+
+/* V79: one popup, fixed compact category tabs, independently scrolling editor. */
+dialog.ms-content-tabs[open]{display:flex;flex-direction:column;width:min(800px,96vw);height:min(790px,92dvh);max-height:92dvh;overflow:hidden;gap:5px;padding:9px}
+dialog.ms-content-tabs>.vn-live-header{position:static;flex:none;min-width:0;padding:3px 0}
+dialog.ms-content-tabs>.vn-live-header h2{font-size:14px;line-height:1.35;overflow-wrap:anywhere;min-width:0}
+dialog.ms-content-tabs>.vn-live-header button{flex:none;min-height:28px;padding:3px 8px}
+dialog.ms-content-tabs>.ms-content-nav{display:flex;flex:none;flex-wrap:wrap;gap:3px;padding:3px;border:1px solid #405266;background:#111923;border-radius:6px}
+dialog.ms-content-tabs>.ms-content-nav>button{flex:1 1 auto;min-height:30px;margin:0;padding:4px 7px;font-size:12px;border:1px solid transparent;background:transparent;color:#bfd0df;border-radius:4px;white-space:nowrap}
+dialog.ms-content-tabs>.ms-content-nav>button.on{background:#d9bd83;color:#201b13;border-color:#e4c991;font-weight:700}
+dialog.ms-content-tabs>.ms-content-hint{flex:none;font-size:10px;color:#a9bfd4}
+dialog.ms-content-tabs>.vn-live-fields{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:1px 3px}
+dialog.ms-content-tabs>.vn-live-footer{position:static;flex:none;padding:4px 0 0;border-top:1px solid #405266}
+dialog.ms-content-tabs>.vn-live-footer button{min-height:34px;margin:0}
+dialog.ms-content-tabs .studio-edit-tabbar[hidden]{display:none!important}
+dialog.ms-content-tabs .studio-edit-tabs{margin:2px 0;gap:4px}
+dialog.ms-content-tabs .studio-edit-panel{padding:3px}
+@media(max-width:700px){
+ dialog.ms-content-tabs[open]{width:calc(100vw - 10px);max-width:calc(100vw - 10px);height:94dvh;max-height:94dvh;padding:6px;gap:4px}
+ dialog.ms-content-tabs>.ms-content-nav>button{font-size:11px;padding:4px 5px;min-height:31px}
+ dialog.ms-content-tabs>.vn-live-header h2{font-size:12px}
+ dialog.ms-content-tabs>.vn-live-fields textarea{font-size:16px;min-height:125px}
+}
