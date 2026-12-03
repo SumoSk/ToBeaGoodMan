@@ -700,7 +700,7 @@ dialog.vn-full-dialog::backdrop,dialog.studio-game-dialog.vn-full-owner::backdro
 
 /* Creator-only live editor: tiny visual dot with a separate touch target. */
 .vn-live-dot{display:none!important}
-.vn-stage:is(.vn-full,:fullscreen) .vn-live-dot{display:inline-flex!important;align-items:center;justify-content:center;position:absolute;right:3px;top:3px;width:30px;height:30px;min-width:30px;min-height:30px;padding:0!important;color:#ff525f!important;background:#191c25c4!important;border:1px solid #ff657a70;border-radius:50%;font-size:14px!important;line-height:1;z-index:6;touch-action:manipulation}
+.vn-stage:is(.vn-full,:fullscreen) .vn-live-dot,.vn-stage.vn-live-creator .vn-live-choice>.vn-live-dot{display:inline-flex!important;align-items:center;justify-content:center;position:absolute;right:3px;top:3px;width:30px;height:30px;min-width:30px;min-height:30px;padding:0!important;color:#ff525f!important;background:#191c25c4!important;border:1px solid #ff657a70;border-radius:50%;font-size:14px!important;line-height:1;z-index:6;touch-action:manipulation}
 .vn-stage:is(.vn-full,:fullscreen) .vn-prose,.vn-stage:is(.vn-full,:fullscreen) .studio-game-result{position:relative;padding-right:34px!important}
 .vn-stage:is(.vn-full,:fullscreen) .vn-scene>.vn-live-dot{top:7px;right:7px}
 .vn-live-choice{display:flex;position:relative;min-width:0}
@@ -1436,3 +1436,7 @@ dialog.vn-asset-lightbox[open]{display:flex;flex-direction:column}
 .vn-creator-reference{display:none}
 .vn-stage.vn-live-creator:is(.vn-full,:fullscreen) .vn-creator-reference{display:block;font:11px/1.4 system-ui,sans-serif;color:#e2bf85;opacity:.9;overflow-wrap:anywhere;user-select:text;-webkit-user-select:text;letter-spacing:0;margin:0 0 4px}
 .vn-stage.vn-live-creator:is(.vn-full,:fullscreen) .vn-cutscene-reading>.vn-creator-reference{font-size:11px;text-align:left}
+
+/* Creator answer shortcuts also work in the non-fullscreen trial; public player has no creator controls. */
+.vn-stage.vn-live-creator:not(.vn-full):not(:fullscreen) .vn-live-choice>.flow-play-answer{padding-right:38px!important}
+.vn-stage.vn-live-creator:not(.vn-full):not(:fullscreen) .vn-live-choice>.vn-live-dot{top:50%;transform:translateY(-50%);right:3px}
