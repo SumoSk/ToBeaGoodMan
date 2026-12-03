@@ -1570,3 +1570,17 @@ dialog.ms-copy-dialog h3,dialog.ms-copy-dialog p{margin:4px 0}
  .media-studio .ms-section-head{gap:4px}
  .media-studio .ms-section-head strong{font-size:12px}
 }
+
+
+/* Media Studio V76: persistent selection without automatic pane switching. */
+.media-studio .ms-scene{cursor:pointer}
+.media-studio .ms-scene.selected{border-color:#f1d18a!important;box-shadow:inset 0 0 0 1px #f1d18a;background:#303d43}
+.media-studio .ms-selected-mark{display:block;color:#ffe0a0!important;font-size:11px;font-weight:650}
+.media-studio .ms-selected-mark[hidden]{display:none!important}
+.media-studio .ms-target-box{display:flex;align-items:center;gap:5px;min-width:0;padding:5px 6px;border:1px solid #405266;border-radius:5px;background:#192634;flex-shrink:0}
+.media-studio .ms-target-box.selected{border-color:#f1d18a;background:#303d43}
+.media-studio .ms-target-box .ms-target{white-space:normal;overflow-wrap:anywhere;text-align:left;line-height:1.35}
+.media-studio .ms-target-box.selected .ms-target{color:#ffe0a0}
+.media-studio .ms-target-box .ms-copy{align-self:center}
+.media-studio .ms-switch button{margin:0}
+.media-studio .ms-scene button,.media-studio .ms-asset-button{margin:0}
