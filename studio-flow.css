@@ -1683,3 +1683,15 @@ dialog.ms-content-tabs .vn-live-footer button:disabled{opacity:.4}
 
 /* No-glow preset must also disable the legacy fixed inner glow. */
 .vn-stage dialog.vn-cutscene-dialog[data-frame="none"][open]{box-shadow:0 12px 50px #0009;border-color:#59616d}.vn-stage .vn-cutscene-dialog[data-frame="none"][open] .vn-cutscene-panel::after{box-shadow:none}
+
+/* Universal editor: same V80 content dialog, accessible top actions. */
+dialog.ms-content-tabs .vn-live-header .ms-editor-save{background:#295c48;border-color:#4c9475;color:#e7fff1;font-weight:700}
+dialog.ms-content-tabs .vn-live-header .ms-editor-delete{background:#522c35;border-color:#a75c65;color:#ffd4d4}
+dialog.ms-content-tabs .vn-live-header .ms-editor-delete[hidden]{display:none!important}
+dialog.ms-content-tabs>.vn-live-header{gap:5px}
+dialog.ms-content-tabs>.vn-live-header h2{flex:1;min-width:0}
+.vn-stage .vn-controls .vn-universal-edit{background:#295c48;border-color:#6fbd9b;color:#edfff5;font-weight:700;white-space:nowrap}
+.universal-inspector-actions{display:flex;flex-wrap:wrap;gap:5px;margin:4px 0 8px}
+.universal-inspector-actions>button{flex:1 1 auto}
+.universal-inspector-actions>button.warn{color:#ffc1c1;border-color:#9f505b;background:#49282e}
+@media(max-width:700px){dialog.ms-content-tabs>.vn-live-header button{font-size:11px;padding:4px 6px;min-height:34px}.vn-stage .vn-controls .vn-universal-edit{padding:4px 7px;font-size:11px;min-height:32px}}
