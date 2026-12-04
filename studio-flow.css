@@ -1675,6 +1675,11 @@ dialog.ms-content-tabs .vn-live-footer button:disabled{opacity:.4}
 @property --eflib-angle{syntax:"<angle>";initial-value:0deg;inherits:false}
 @keyframes eflib-beam{to{--eflib-angle:360deg}}
 @keyframes eflib-pulse{0%,100%{opacity:.42}50%{opacity:1}}
+@supports ((mask-composite:exclude) or (-webkit-mask-composite:xor)){
 .vn-stage .vn-cutscene-dialog[open]:is([data-frame="beamGold"],[data-frame="beamBlue"]) .vn-cutscene-panel::after,.eflib-sample:is([data-frame="beamGold"],[data-frame="beamBlue"])::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:3px;pointer-events:none;z-index:6;background:conic-gradient(from var(--eflib-angle,0deg),transparent 0deg,transparent 245deg,var(--cs-accent) 305deg,#fff 330deg,transparent 360deg);-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);mask-composite:exclude;animation:eflib-beam 3s linear infinite}
+}
 .vn-stage .vn-cutscene-dialog[open]:is([data-frame="pulsePink"],[data-frame="pulseRed"]) .vn-cutscene-panel::after,.eflib-sample:is([data-frame="pulsePink"],[data-frame="pulseRed"])::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 24px rgba(var(--cs-rgb),.7);z-index:6;animation:eflib-pulse 2.8s ease-in-out infinite}
 @media(prefers-reduced-motion:reduce){.vn-stage .vn-cutscene-dialog[open] .vn-cutscene-panel::after,.eflib-sample::after{animation:none!important}}
+
+/* No-glow preset must also disable the legacy fixed inner glow. */
+.vn-stage dialog.vn-cutscene-dialog[data-frame="none"][open]{box-shadow:0 12px 50px #0009;border-color:#59616d}.vn-stage .vn-cutscene-dialog[data-frame="none"][open] .vn-cutscene-panel::after{box-shadow:none}
