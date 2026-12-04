@@ -1711,3 +1711,42 @@ dialog.ms-content-tabs>.vn-live-header h2{flex:1;min-width:0}
  line-height:1.25!important;white-space:nowrap!important;pointer-events:auto!important;touch-action:manipulation!important;
  box-shadow:0 2px 9px #0009!important;opacity:1!important;visibility:visible!important
 }
+
+/* Compact shared editor: fixed header, compact rows and grouped details. */
+.ue-answer-list{display:flex;flex-direction:column;gap:5px;min-width:0}
+.ue-answer-heading{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:3px 1px;color:#f0ddb6;font-size:14px}
+.ue-answer-heading small{color:#a9bfd4;font-size:11px;font-weight:400}
+.ue-answer-card{display:block;min-width:0;border:1px solid #46566b;border-radius:6px;background:#202b38;overflow:hidden}
+.ue-answer-row{display:grid;grid-template-columns:18px minmax(0,1fr) auto auto;gap:5px;align-items:center;padding:5px 6px;min-width:0}
+.ue-answer-number{color:#a9bfd4;font-size:12px;text-align:center}
+.ue-answer-info{min-width:0;display:flex;flex-direction:column;gap:2px}
+.ue-answer-info strong{font-size:13px;line-height:1.35;overflow-wrap:anywhere;color:#eef3fb;font-weight:600}
+.ue-answer-meta{font-size:10px;color:#aabdd2;line-height:1.3;overflow-wrap:anywhere}
+.ue-answer-row>button{margin:0!important;padding:4px 6px!important;min-height:32px!important;font-size:11px!important;white-space:nowrap!important}
+.ue-answer-row>.ue-answer-delete{background:#512e36!important;border:1px solid #96606c!important;color:#ffd3d8!important}
+.ue-answer-row>.ue-answer-edit{background:#32465e;color:#e4efff;border:1px solid #526e8c}
+.ue-answer-row>.ue-answer-edit.on{background:#285942;border-color:#64ac84;color:#e4ffef}
+.ue-answer-fields{display:flex;flex-direction:column;gap:5px;padding:7px;border-top:1px solid #48586b;background:#17212d;min-width:0}
+.ue-answer-fields .flow-field{margin:0}
+.ue-answer-advanced,.ue-compact-section{margin:3px 0;border:1px solid #435267;border-radius:6px;background:#202b38;min-width:0}
+.ue-answer-advanced>summary,.ue-compact-section>summary{padding:7px 8px;cursor:pointer;color:#e9d7b1;font-size:12px;font-weight:600;line-height:1.35;overflow-wrap:anywhere}
+.ue-answer-advanced[open],.ue-compact-section[open]{padding-bottom:4px}
+.ue-answer-advanced>*:not(summary){margin:4px 6px}
+.ue-section-body{padding:4px 7px;min-width:0}
+.ue-answer-add{width:100%;min-height:32px;margin-top:2px!important}
+.ue-group-chooser{display:flex;flex-direction:column;gap:4px;padding:6px;border:1px solid #475970;border-radius:6px;background:#202b38;margin-bottom:5px}
+.ue-group-chooser>strong{font-size:12px;color:#f0ddb6}
+.ue-group-chooser .flow-field{margin:0}
+.ue-group-detail{min-width:0}
+dialog.ms-content-tabs>.vn-live-header{flex-wrap:nowrap;gap:4px}
+dialog.ms-content-tabs>.vn-live-header h2{font-size:13px;line-height:1.3;min-width:0;overflow-wrap:anywhere}
+dialog.ms-content-tabs>.ms-content-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;padding:3px}
+dialog.ms-content-tabs>.ms-content-nav>button{min-width:0;white-space:normal;line-height:1.2;min-height:29px;padding:3px 2px;font-size:11px}
+dialog.ms-content-tabs>.vn-live-fields{padding:4px 2px;min-width:0}
+dialog.ms-content-tabs .flow-field{margin:4px 0;gap:3px;min-width:0}
+dialog.ms-content-tabs .flow-field>textarea{min-height:76px;max-height:42dvh;resize:vertical}
+dialog.ms-content-tabs .flow-field>input:not([type=checkbox]),dialog.ms-content-tabs .flow-field>select{min-height:31px;padding:4px 6px;min-width:0}
+dialog.ms-content-tabs .flow-rule{padding:6px;margin:5px 0}
+dialog.ms-content-tabs .vn-asset-editor video,dialog.ms-content-tabs .vn-asset-editor img,dialog.ms-content-tabs .ue-section-body img{max-height:150px;object-fit:contain}
+@media(min-width:760px){dialog.ms-content-tabs>.ms-content-nav{grid-template-columns:repeat(8,minmax(0,1fr))}dialog.ms-content-tabs>.ms-content-nav>button{font-size:12px}.ue-answer-row{padding:6px 8px;gap:7px}.ue-answer-row>button{font-size:12px!important}}
+@media(max-width:700px){dialog.ms-content-tabs .flow-field>textarea{min-height:84px;font-size:16px}dialog.ms-content-tabs .flow-field>input:not([type=checkbox]),dialog.ms-content-tabs .flow-field>select{font-size:16px}}
