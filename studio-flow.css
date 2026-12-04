@@ -1286,16 +1286,16 @@ dialog.vn-asset-lightbox[open]{display:flex;flex-direction:column}
 .studio-edit-panel .flow-field textarea{min-height:110px;line-height:1.55}
 .studio-edit-panel .flow-field:has(>input[type=checkbox]){display:flex;align-items:center;gap:8px}
 .studio-edit-panel .flow-field input[type=checkbox]{width:auto;min-width:0}
-.vn-live-editor:has(.studio-edit-tabs)[open]{display:flex;flex-direction:column;overflow:hidden;width:min(720px,96vw);max-height:90dvh;padding:12px;gap:6px}
-.vn-live-editor:has(.studio-edit-tabs)>.vn-live-fields{min-height:0;overflow:auto;overscroll-behavior:contain;padding:0 2px 6px;scroll-padding-top:58px}
-.vn-live-editor:has(.studio-edit-tabs)>.vn-live-header,.vn-live-editor:has(.studio-edit-tabs)>.vn-live-footer{flex:0 0 auto;position:static}
+.vn-live-editor:not(.ms-content-tabs):has(.studio-edit-tabs)[open]{display:flex;flex-direction:column;overflow:hidden;width:min(720px,96vw);max-height:90dvh;padding:12px;gap:6px}
+.vn-live-editor:not(.ms-content-tabs):has(.studio-edit-tabs)>.vn-live-fields{min-height:0;overflow:auto;overscroll-behavior:contain;padding:0 2px 6px;scroll-padding-top:58px}
+.vn-live-editor:not(.ms-content-tabs):has(.studio-edit-tabs)>.vn-live-header,.vn-live-editor:not(.ms-content-tabs):has(.studio-edit-tabs)>.vn-live-footer{flex:0 0 auto;position:static}
 .vn-live-editor .studio-edit-tabbar{position:sticky;top:0;z-index:2}
 .vn-live-editor .studio-edit-tabbar>.studio-edit-tab{font-size:14px}
 @media(max-width:650px),(pointer:coarse){
  .studio-edit-tabbar>.studio-edit-tab{min-height:44px;font-size:13px}
  .studio-edit-panel button{min-height:44px}
- .vn-live-editor:has(.studio-edit-tabs)[open]{width:calc(100vw - 16px);max-width:calc(100vw - 16px);max-height:90dvh;padding:10px}
- .vn-live-editor:has(.studio-edit-tabs)>.vn-live-footer button{min-height:46px}
+ .vn-live-editor:not(.ms-content-tabs):has(.studio-edit-tabs)[open]{width:calc(100vw - 16px);max-width:calc(100vw - 16px);max-height:90dvh;padding:10px}
+ .vn-live-editor:not(.ms-content-tabs):has(.studio-edit-tabs)>.vn-live-footer button{min-height:46px}
  .studio-edit-panel .flow-field input:not([type=checkbox]),.studio-edit-panel .flow-field textarea,.studio-edit-panel .flow-field select{font-size:16px}
 }
 
@@ -1750,3 +1750,39 @@ dialog.ms-content-tabs .flow-rule{padding:6px;margin:5px 0}
 dialog.ms-content-tabs .vn-asset-editor video,dialog.ms-content-tabs .vn-asset-editor img,dialog.ms-content-tabs .ue-section-body img{max-height:150px;object-fit:contain}
 @media(min-width:760px){dialog.ms-content-tabs>.ms-content-nav{grid-template-columns:repeat(8,minmax(0,1fr))}dialog.ms-content-tabs>.ms-content-nav>button{font-size:12px}.ue-answer-row{padding:6px 8px;gap:7px}.ue-answer-row>button{font-size:12px!important}}
 @media(max-width:700px){dialog.ms-content-tabs .flow-field>textarea{min-height:84px;font-size:16px}dialog.ms-content-tabs .flow-field>input:not([type=checkbox]),dialog.ms-content-tabs .flow-field>select{font-size:16px}}
+
+/* Shared editor geometry is independent of the tab's DOM or content length.
+   Keep the same outer box and scroll only its content, even in nested fullscreen dialogs. */
+dialog.vn-live-editor.ms-content-tabs[open]{
+ --ue-width:min(800px,96vw);
+ --ue-height:min(790px,92vh);
+ --ue-height:min(790px,92dvh);
+ box-sizing:border-box!important;position:fixed!important;inset:0!important;margin:auto!important;
+ width:var(--ue-width)!important;min-width:var(--ue-width)!important;max-width:var(--ue-width)!important;
+ height:var(--ue-height)!important;min-height:var(--ue-height)!important;max-height:var(--ue-height)!important;
+ display:grid!important;grid-template-columns:minmax(0,1fr);
+ grid-template-rows:auto auto auto minmax(0,1fr) auto;
+ align-items:stretch;align-content:stretch;overflow:hidden!important;
+ transform:none!important;transition:none!important;animation:none!important;
+}
+dialog.vn-live-editor.ms-content-tabs[open]>.vn-live-header,
+dialog.vn-live-editor.ms-content-tabs[open]>.ms-content-nav,
+dialog.vn-live-editor.ms-content-tabs[open]>.ms-content-meta,
+dialog.vn-live-editor.ms-content-tabs[open]>.vn-live-footer{
+ position:static!important;min-width:0;max-width:100%;box-sizing:border-box;
+}
+dialog.vn-live-editor.ms-content-tabs[open]>.vn-live-header h2{
+ min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+dialog.vn-live-editor.ms-content-tabs[open]>.vn-live-fields{
+ min-width:0!important;min-height:0!important;max-width:100%!important;
+ overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior:contain;
+ scrollbar-gutter:stable;box-sizing:border-box;align-self:stretch;
+}
+dialog.vn-live-editor.ms-content-tabs[open]>.vn-live-fields>*{min-width:0;max-width:100%;box-sizing:border-box}
+@media(max-width:700px){
+ dialog.vn-live-editor.ms-content-tabs[open]{
+  --ue-width:calc(100vw - 10px);
+  --ue-height:94vh;--ue-height:94dvh;
+ }
+}
