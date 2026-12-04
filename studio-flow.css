@@ -1698,3 +1698,16 @@ dialog.ms-content-tabs>.vn-live-header h2{flex:1;min-width:0}
 
 /* Existing red dots open the shared full editor; no duplicate floating green button. */
 .flow-game.vn-stage.vn-live-creator:is(.vn-full,:fullscreen) .vn-controls .vn-universal-edit{display:none!important}
+
+/* Explicit authoring controls: independent of the old red-dot layout. */
+.vn-stage>.vn-full-edit-left{display:none!important}
+.flow-game.vn-stage.vn-live-creator:is(.vn-full,:fullscreen)>.vn-full-edit-left,
+.vn-stage.vn-live-creator .vn-cutscene-dialog[open]>.vn-cut-full-edit-left{
+ display:inline-flex!important;align-items:center;justify-content:center;position:fixed!important;
+ top:max(8px,env(safe-area-inset-top))!important;left:max(8px,env(safe-area-inset-left))!important;right:auto!important;bottom:auto!important;
+ z-index:2147483000!important;min-height:38px!important;width:auto!important;min-width:0!important;
+ margin:0!important;padding:7px 12px!important;border:1px solid #a4e9b9!important;border-radius:8px!important;
+ background:#215c3f!important;color:#fff!important;font-size:13px!important;font-weight:700!important;
+ line-height:1.25!important;white-space:nowrap!important;pointer-events:auto!important;touch-action:manipulation!important;
+ box-shadow:0 2px 9px #0009!important;opacity:1!important;visibility:visible!important
+}
