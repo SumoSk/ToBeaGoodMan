@@ -1695,3 +1695,10 @@ dialog.ms-content-tabs>.vn-live-header h2{flex:1;min-width:0}
 .universal-inspector-actions>button{flex:1 1 auto}
 .universal-inspector-actions>button.warn{color:#ffc1c1;border-color:#9f505b;background:#49282e}
 @media(max-width:700px){dialog.ms-content-tabs>.vn-live-header button{font-size:11px;padding:4px 6px;min-height:34px}.vn-stage .vn-controls .vn-universal-edit{padding:4px 7px;font-size:11px;min-height:32px}}
+
+/* Fullscreen authoring shortcut lives outside the hidden player mast. */
+.vn-stage>.vn-full-editor-float{display:none!important}
+.flow-game.vn-stage.vn-live-creator:is(.vn-full,:fullscreen)>.vn-full-editor-float{display:inline-flex!important;position:fixed;top:max(8px,env(safe-area-inset-top));right:max(8px,env(safe-area-inset-right));z-index:30;align-items:center;justify-content:center;min-height:34px;padding:5px 10px;border:1px solid #6fbd9b;border-radius:7px;background:#295c48;color:#edfff5;font-size:12px;font-weight:700;line-height:1.2;white-space:nowrap;box-shadow:0 2px 8px #0006;touch-action:manipulation}
+.flow-game.vn-stage.vn-live-creator:is(.vn-full,:fullscreen):has(>.vn-full-editor-float)>.studio-game-mast{padding-right:92px}
+.flow-game.vn-stage.vn-live-creator:is(.vn-full,:fullscreen):has(>.vn-full-editor-float) .vn-controls{right:92px}
+.flow-game.vn-stage.vn-live-creator:is(.vn-full,:fullscreen) .vn-controls .vn-universal-edit{display:none!important}
